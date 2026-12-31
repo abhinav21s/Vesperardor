@@ -1,0 +1,99 @@
+body {
+  color: #ffe6c4;
+  font: 15px system-ui;
+}
+#root {
+  height: 100dvh;
+  overflow: hidden;
+}
+canvas {
+  touch-action: pinch-zoom !important;
+  animation: dawn 1.6s ease-out;
+}
+@keyframes dawn {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  canvas {
+    animation: none;
+  }
+}
+aside,
+footer {
+  position: fixed;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+aside {
+  top: 16px;
+  right: 16px;
+}
+footer {
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+button,
+summary,
+section,
+footer,
+select {
+  background: #18141ae8;
+  color: inherit;
+  border: 1px solid #cca87970;
+  padding: 0.72rem 1rem;
+  border-radius: 6px;
+  font: inherit;
+}
+button,
+summary,
+select {
+  cursor: pointer;
+}
+summary {
+  list-style: none;
+}
+section {
+  position: absolute;
+  right: 0;
+  top: 54px;
+  width: min(266px, 78vw);
+}
+label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1.1rem 0;
+}
+input {
+  accent-color: #eeac62;
+}
+.hint {
+  pointer-events: none;
+  animation: leave 1s 5s forwards;
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+main {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  height: 100%;
+  background: radial-gradient(ellipse at bottom, #733d2b, #191520 70%);
+}
+h1 {
+  font: 2rem Georgia;
+  letter-spacing: 0.13em;
+}
+main {
+  background:
+    linear-gradient(#141019ab, #141019ee),
+    url(/threshold.jpg) center/cover;
+}

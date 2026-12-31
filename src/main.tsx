@@ -1,0 +1,198 @@
+import { Component, useEffect, useState, useRef, type ReactNode } from "react";
+import { createRoot } from "react-dom/client";
+import { Canvas } from "@react-three/fiber";
+import { create } from "zustand";
+import { Travel } from "./route";
+import { Cache, districts, load, type District } from "./stream";
+import { World } from "./world";
+import { wind } from "./wind";
+import "./style.css";
+
+const cache = new Cache<number[]>();
+function useLayout(d: District, enabled: boolean) {
+  const [data, set] = useState<number[]>();
+  const [error, fail] = useState(false);
+  const [attempt, retry] = useState(0);
+  useEffect(() => {
+    if (!enabled) return;
+    let active = true;
+    const lease = cache.acquire(d.id, (s) => load(d, s));
+    lease.promise.then(
+      (v) => {
+        if (active) set(v);
+      },
+      () => {
+        if (active) fail(true);
+      },
+    );
+    return () => {
+      active = false;
+      lease.release();
+    };
+  }, [d, enabled, attempt]);
+  return {
+    data,
+    error,
+    again: () => {
+      fail(false);
+      retry(attempt + 1);
+    },
+  };
+}
+const levels = { Low: 0.65, Medium: 1, High: 1.5 };
+const useSettings = create(() => ({
+  quality: "Medium" as keyof typeof levels,
+  reduced: matchMedia("(prefers-reduced-motion: reduce)").matches,
+}));
+function Controls() {
+  const { quality, reduced } = useSettings();
+  const audio = useRef<ReturnType<typeof wind> | null>(null);
+  const [on, toggle] = useState(false),
+    [volume, change] = useState(0.4),
+    [broken, fail] = useState(false);
+  useEffect(() => {
+    const update = () =>
+      audio.current?.volume(on && !document.hidden ? volume : 0);
+    update();
+    document.addEventListener("visibilitychange", update);
+    return () => document.removeEventListener("visibilitychange", update);
+  }, [on, volume]);
+  useEffect(
+    () => () => {
+      void audio.current?.close();
+    },
+    [],
+  );
+  async function sound() {
+    try {
+      if (!on) await (audio.current ??= wind()).resume();
+      toggle(!on);
+    } catch {
+      fail(true);
+    }
+  }
+  return (
+    <aside>
+      <button disabled={broken} onClick={sound}>
+        {broken ? "Sound unavailable" : on ? "Mute" : "Enable sound"}
+      </button>
+      <details>
+        <summary>Settings</summary>
+        <section>
+          <small>Entrance blockout · temporary wind</small>
+          <label>
+            Volume
+            <input
+              type="range"
+              max="1"
+              step=".05"
+              value={volume}
+              onChange={(e) => change(+e.target.value)}
+            />
+          </label>
+          <label>
+            Quality
+            <select
+              value={quality}
+              onChange={(e) =>
+                useSettings.setState({
+                  quality: e.target.value as keyof typeof levels,
+                })
+              }
+            >
+              {Object.keys(levels).map((k) => (
+                <option key={k}>{k}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Reduced motion
+            <input
+              type="checkbox"
+              checked={reduced}
+              onChange={() => useSettings.setState({ reduced: !reduced })}
+            />
+          </label>
+          <small>
+            Scroll or swipe to travel. At the overlook, scroll sideways or use
+            Shift + wheel.
+          </small>
+        </section>
+      </details>
+    </aside>
+  );
+}
+function Fallback() {
+  return (
+    <main>
+      <h1>Vesperardor</h1>
+      <p>Static preview · 3D view unavailable. Check WebGL 2 support.</p>
+      <button onClick={() => location.reload()}>Retry</button>
+    </main>
+  );
+}
+class Boundary extends Component<{ children: ReactNode }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? <Fallback /> : this.props.children;
+  }
+}
+function App() {
+  const [travel] = useState(() => new Travel());
+  const first = useLayout(districts[0], true),
+    next = useLayout(districts[1], !!first.data);
+  const [lost, lose] = useState(false);
+  const [supported] = useState(() => {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return !!gl;
+  });
+  const { quality, reduced } = useSettings();
+  const bad = first.error ? first : next.error ? next : null;
+  if (lost || !supported) return <Fallback />;
+  return (
+    <>
+      {first.data && (
+        <Canvas
+          camera={{ fov: 66, near: 0.08, far: 245 }}
+          dpr={Math.min(devicePixelRatio, levels[quality])}
+          onCreated={({ gl }) =>
+            gl.domElement.addEventListener(
+              "webglcontextlost",
+              () => lose(true),
+              { once: true },
+            )
+          }
+        >
+          <World
+            first={first.data}
+            next={next.data}
+            travel={travel}
+            reduced={reduced}
+          />
+        </Canvas>
+      )}
+      <Controls />
+      {bad ? (
+        <footer role="alert">
+          Unable to load {first.error ? "entrance" : "Ember Avenue"}.{" "}
+          <button onClick={bad.again}>Retry</button>
+        </footer>
+      ) : !next.data ? (
+        <footer role="status">
+          Loading {first.data ? "Ember Avenue" : "entrance"}…
+        </footer>
+      ) : (
+        <footer className="hint">Scroll or swipe to explore</footer>
+      )}
+    </>
+  );
+}
+createRoot(document.getElementById("root")!).render(
+  <Boundary>
+    <App />
+  </Boundary>,
+);

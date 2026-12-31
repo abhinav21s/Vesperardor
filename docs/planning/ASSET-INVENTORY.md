@@ -1,0 +1,85 @@
+# Vesperardor — Asset inventory and production tracker
+
+All master inventory packages are **planned**, not actual files. Do not assume an asset exists, has a license, or has been optimized. Create specific rows for actual assets and verify rights and visual/performance quality before shipping. Use [asset requirements](../11-asset-requirements.md), [performance budgets](../10-performance-optimization.md) and relevant [district specifications](../../README.md#district-specifications).
+
+## Master inventory
+
+| ID | Asset package | Use | Initial priority | Status |
+|---|---|---|---|---|
+| ENV-01 | Approach cavern rock, mineral surfaces, paving | Entrance | P0 | Planned |
+| ENV-02 | Paired guardian statues with LOD | Entrance, lore motifs | P0 | Planned |
+| ENV-03 | Animated monumental gate and mechanism | Entrance | P0 | Planned |
+| ENV-04 | Distant skyline / cavern roof / palace silhouette | Reveal, city, final overlook | P0 | Planned |
+| ARC-01 | Shared basalt modular kit: walls, arches, columns, doors/windows, paving, stairs, rails, roofs, balconies | All city districts | P0 | Planned |
+| ARC-02 | Bridge, ramps, stone supports | Avenue, gardens, sanctuary, palace, secret routes | P0 | Planned |
+| MAT-01 | Original stone, bronze, fabric, ceramic PBR materials, trim sheets | Shared | P0 | Planned |
+| PROP-01 | Lantern, banner, basket, bench, ceramics, everyday props | Shared city | P0 | Planned |
+| HUM-01 | Shared humanoid rigs, faces, wardrobe and beard/hair variants | Citizens; vertical slice | P0 | Planned |
+| HUM-02 | Walk, idle, greet, sit, carry, converse, work, instrument, scholar clips | Animated citizens | P0/P1 | Planned |
+| DRG-01 | Varkhen mount, rig, LOD, gait, saddle and rider clips/socket | Avenue, transit | P0 | Planned |
+| DRG-02 | Tharok cargo dragon, harness, carriage | Market, transit | P1 | Planned |
+| DRG-03 | Sylrake domestic dragon, rest/walk/climb clips | Homes, plaza, gardens | P1 | Planned |
+| DRG-04 | Aetherwing, flight/glide/perch/stretch clips, far LOD | Reveal, sanctuary, overlook | P0/P2 | Planned |
+| DRG-05 | Aquarak aquatic dragon, swim/surface clips | Gardens, hidden lake | P2/P3 | Planned |
+| DRG-06 | Nethral cavern dragon, floor/wall crawl clips | Forbidden passages | P3 | Planned |
+| DRG-07 | Hero Elder Drakon, breathing/head/eye motion | Forgotten Realm | P3 | Planned |
+| DRG-08 | Optional Flicker drakes, miniature glide | Gardens, Forgotten Realm | P3 | Planned |
+| MKT-01 | Stall, fabric canopy variants, baskets/display props | Marketplace | P1 | Planned |
+| MKT-02 | Emberfruit, Moonroot, Ashberries, Crystal Melon, Flame Pepper, Cavern Pear, Golden Sporefruit, Obsidian Gourd, Lantern Blossom, Veilroot | Market and gardens | P1 | Planned |
+| RES-01 | Residential wall-carved/freestanding homes, furniture, rugs, household utensils | Residential | P1 | Planned |
+| REC-01 | Fountain, seating, board-game props, traditional toys, instruments, platform | Recreation | P1 | Planned |
+| ART-01 | Pottery, loom, carving, jewelry, furniture, manuscript/instrument tools and props | Artisans, market | P1 | Planned |
+| GRD-01 | Terrace modules, irrigation, soil, adapted plants/fungi, crop growth variants | Gardens | P1 | Planned |
+| TRN-01 | Broad bays, ramps, resting/feed/water stations, saddle racks | Transport | P1 | Planned |
+| SAN-01 | Natural ledges, nest sites, observation platforms, huge rocks/water | Sanctuary | P2 | Planned |
+| TMP-01 | Ceremonial hall, pillars, sculptures, glyphs, murals, sacred flame | Temple | P2 | Planned |
+| PAL-01 | Elevated palace exterior, towers, terraces, bridges, facade | Palace / skyline | P2 (silhouette P0) | Planned |
+| PAL-02 | Throne, hall columns, ceiling, ceremonial banners and textiles | Throne hall | P2 | Planned |
+| PAL-03 | Shelves, manuscripts, ladders, lamps, desks, scholarly props | Library | P2 | Planned |
+| PAL-04 | Council table, original maps, seating; historical artworks/artifacts | Council/gallery | P2 | Planned |
+| PAL-05 | Palace gardens, water, seating, balcony and courtyard | Palace/return | P2 | Planned |
+| SEC-01 | Concealed doorway rig, mechanism, stairs, ancient maps/sculptures | Secret chamber | P3 | Planned |
+| SEC-02 | Branch A/B tunnels, bridges, ruins, glyphs, mineral features and waterfall | Forbidden passages | P3 | Planned |
+| HID-01 | Ancient tree/crystal hero, eroded ruins, organic rock forms | Forgotten Realm | P3 | Planned |
+| HID-02 | Luminous plants, lake, waterfalls, crystals, spores | Forgotten Realm | P3 | Planned |
+| RTN-01 | Connecting stairs/tunnels, transition geometry and courtyard reuse | Return passage | P3 | Planned |
+| FX-01 | Ember, dust, fire, lava, smoke, water, banner shaders | Shared | P0/P1 | Planned |
+| FX-02 | Crystal glow, spore effects and cool atmosphere | Hidden realm | P3 | Planned |
+| AUD-01 | Original intense opening score, intro/gate ambience/cues | Opening | P0 | Planned |
+| AUD-02 | Original zone music variants/stems, closing reprise | All zones | P1–P3 | Planned |
+| AUD-03 | Original environmental loops, creature calls, footsteps, chatter, mechanisms, water and other effects | All zones | P0–P3 | Planned |
+| TECH-01 | Lightmaps, route metadata, proxies, manifests, optimized GLB/KTX2 variants | Every chunk | P0–P3 | Planned |
+
+P0 = foundation/vertical slice, P1 = living city, P2 = monumental districts, P3 = hidden world/return. Priorities are proposals linked to [ROADMAP](ROADMAP.md).
+
+## Individual asset entry (copy per actual file)
+
+| Field | Value |
+|---|---|
+| ID / package / variant | |
+| Description / assigned district | |
+| Artist/creator or authorized source | |
+| License, rights confirmation, attribution | |
+| Source path and runtime path | |
+| Status (planned/blocked/blockout/in production/imported/validated/approved) | |
+| Dimensions / pivot / runtime world scale | |
+| GLB bytes, triangle counts per LOD | |
+| Texture format, resolutions, material count, bytes | |
+| Rig/clip names, sockets, animation constraints | |
+| Required for chunk readiness? | |
+| Visual inspection and test results | |
+| Known issues and replacement plan | |
+
+Maintain a record of original music ownership/permission and licenses for all imported materials. Reject any asset with unclear distribution rights. Log measured sizes and performance after export, not planned numbers as if measured.
+
+## Actual study assets · 2027-01-01
+
+Original project code and renders authored by Codex for this workspace. No external art, samples or attribution requirements identified. All are temporary blockouts, with no production approval. No GLB, rig, texture maps, baked lighting, additional LOD or music files were supplied or imported.
+
+| ID | Source and delivery | Review / replacement |
+|---|---|---|
+| TEST-01 | src/study.ts, merged vertex-colored geometry in JS, metre scale, world origin, local sliding panels | [Approach](../review/approach.jpg), [court](../review/court.jpg). Replace with ENV-01–04, ARC-01–02, MAT-01, PROP-01, PAL-01 and FX-01. |
+| TEST-02 | src/world.tsx, moving citizen and horned mount with rider group named saddle, JS | [Street](../review/street.jpg). Sliding stand-ins without gait or facial detail. Need HUM-01–02 and DRG-01 plus airborne DRG-04. |
+| TEST-03 | src/wind.ts, three seconds of filtered random noise generated in memory on activation | No audio download. Replace with AUD-01–03 after mastering and rights review. |
+| TEST-04 | src/route.ts, src/stream.ts, public/entrance.json (48 B), public/ember-avenue.json (51 B) | Required station data per chunk. Replace with full TECH-01 manifests and calibrated clearance volumes. |
+| TEST-05 | public/threshold.jpg, 49,328 B, 900 × 540 JPEG from Playwright canvas capture | Static WebGL fallback only. Replace after art review. Six additional UI review captures in docs/review are outside runtime. |
