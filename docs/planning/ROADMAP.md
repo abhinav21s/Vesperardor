@@ -31,7 +31,7 @@ This roadmap is a phased implementation plan, not a claim that work has already 
 ## Phase 3 — Polished entrance vertical slice
 
 Implement [entrance](../districts/entrance.md) and a portion of [Ember Avenue](../districts/ember-avenue.md).
-- Approved hero guardians, approach, animated gate, city relief, recognizable palace silhouette, original sound activation/music, citizens and at least one Varkhen rider.
+- Approved exterior volcanic approach, hero guardians, animated mountain gate, vaulted descent, city relief, recognizable palace silhouette, original sound activation/music, citizens and at least one Varkhen rider.
 - Real textured modular architecture, baked lighting, far city layers, carefully composed opening and route continuity.
 - Compare working scene with concept; profile cold/streamed load, p95 frame time, draw calls, resource memory and visual quality on reference devices.
 **Gate:** deliberate visual benchmark, believable world activity, actual 3D depth and route quality, measured performance on named devices. If art is still blockout, do not advance as if polished.

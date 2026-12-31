@@ -1,8 +1,8 @@
 import { Vector3, LineCurve3, MathUtils as M } from "three";
 
 const nodes = {
-  start: [0, 5.7, 0],
-  threshold: [0, 5.7, -30],
+  start: [0, 21.7, 22],
+  threshold: [0, 21.7, -8],
   overlook: [0, 5.7, -38],
   west: [-5, 5.7, -38],
   east: [5, 5.7, -38],
@@ -15,7 +15,7 @@ function edge(from: NodeId, to: NodeId, axis: "x" | "y" = "y") {
     new Vector3(...nodes[from]),
     new Vector3(...nodes[to]),
   );
-  return { from, to, axis, curve, length: curve.getLength() };
+  return { from, to, axis, curve, length: curve.v1.distanceTo(curve.v2) };
 }
 export const graph = [
   edge("start", "threshold"),
@@ -71,7 +71,7 @@ export function gesture(
     meters: Math.abs(pixels) < 0.5 ? 0 : M.clamp(pixels * 0.01, -4, 4),
   };
 }
-const junction = graph[0].length + graph[1].length;
+export const junction = graph[0].length + graph[1].length;
 const limit = graph
   .filter((e) => e.axis === "y")
   .reduce((a, b) => a + b.length, 0);
@@ -87,7 +87,7 @@ export function halfWidth(d: number) {
   return (
     2.6 +
     (terrace - 2.6) * M.smoothstep(d, junction - 6, junction - 2) -
-    (terrace - 1.4) * M.smoothstep(d, junction + 2, 58)
+    (terrace - 1.4) * M.smoothstep(d, junction + 2, junction + 20)
   );
 }
 export class Travel {

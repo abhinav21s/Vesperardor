@@ -3,7 +3,7 @@
 ## Artistic acceptance
 
 - The city is geographically connected, not a group of unrelated slides. Every building/prop has a purpose, consistent scale and material logic.
-- Entrance cinematography delivers darkness, tunnel, paired monumental guardians, gate and a spectacular reveal; intro can be skipped, sound can remain off.
+- Entrance cinematography delivers darkness, an exterior volcanic landscape, paired monumental guardians, gate, underground descent and a spectacular reveal rendered in real time; intro can be skipped, sound can remain off.
 - The art resembles deliberate handcrafted fantasy: credible texture/materials, expressive silhouettes, controlled composition, nuanced lighting, variation, no generic AI aesthetic or visible temporary primitives in a production milestone.
 - Moving citizens appear natural, calm and approachable. Male appearance/clothing and female hairstyles/roles follow [05](05-citizens-and-culture.md). No duplicate-clone crowd, obvious foot sliding, synchronized loops or clipping.
 - Every animal is dragon-inspired; mount/rider gait and creature anatomy are believable. No ordinary fauna.

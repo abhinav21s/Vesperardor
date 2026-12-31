@@ -33,7 +33,7 @@ test("branch return, clamps and reverse", () => {
   settle();
   assert.equal(t.distance, 20);
   t.ready = true;
-  t.move({ horizontal: false, meters: 17 });
+  t.move({ horizontal: false, meters: 44 });
   settle();
   t.move({ horizontal: true, meters: 12 });
   settle();
@@ -43,16 +43,15 @@ test("branch return, clamps and reverse", () => {
   assert.equal(v.x, -5);
   t.move({ horizontal: false, meters: -100 });
   settle();
-  assert.equal(v.z, 0);
+  assert.equal(v.z, 22);
 });
 test("eye line and moving lane clearance", () => {
   for (const e of graph)
     for (let i = 0; i <= 200; i++) {
       const { x, y, z } = e.curve.getPointAt(i / 200);
-      assert.ok(
-        Math.abs(y - 1.7 - Math.min(4, Math.max(0, (58 + z) / 5))) < 0.01,
-      );
-      if (Math.abs(z + 30) < 1) assert.ok(opening(-z) * 4 > Math.abs(x) + 0.5);
+      assert.ok(Math.abs(y - 1.7 - ground(z)) < 0.01);
+      if (Math.abs(z + 8) < 1)
+        assert.ok(opening(22 - z) * 4 > Math.abs(x) + 0.5);
       if (z < -58) assert.ok(Math.abs(x) < 2);
       if (z === -38) assert.ok(Math.abs(x) < 7);
     }
@@ -95,9 +94,54 @@ test("lateral and vertical limits hold through the full route in both directions
         const z = -point.z;
         assert.ok(point.x * sign > 1.39);
         assert.ok(Math.abs(point.x) <= (z <= 32 ? 2.6 : z >= 58 ? 1.41 : 5));
-        assert.ok(point.y - Math.min(4, Math.max(0, (58 - z) / 5)) > 0.94);
+        assert.ok(point.y - ground(-z) > 0.94);
       }
     }
     assert.equal(point.x, 2.6 * sign);
+  }
+});
+
+function ground(z: number) {
+  return (
+    Math.min(4, Math.max(0, (58 + z) / 5)) +
+    Math.min(16, Math.max(0, ((38 + z) * 16) / 30))
+  );
+}
+import { sequence, duration } from "../src/sequence";
+test("the camera crosses fully open doors before reaching the underground handoff", () => {
+  let last = 0;
+  for (let i = 0; i <= duration * 60; i++) {
+    const { distance, opening } = sequence(i / 60);
+    assert.ok(distance >= last);
+    if (distance > 29.5) assert.equal(opening, 1);
+    last = distance;
+  }
+  assert.equal(last, 64);
+});
+test("all exported models carry indexed geometry and required joints", () => {
+  for (const [name, count] of Object.entries({
+    watcher: 1,
+    keeper: 1,
+    weaver: 8,
+    varkhen: 12,
+    aetherwing: 13,
+  })) {
+    const bytes = readFileSync("public/" + name + ".glb");
+    assert.equal(bytes.toString("ascii", 0, 4), "glTF");
+    const json = JSON.parse(
+      bytes.toString("utf8", 20, 20 + bytes.readUInt32LE(12)),
+    );
+    assert.ok(json.extensionsRequired.includes("EXT_meshopt_compression"));
+    assert.equal(json.skins[0].joints.length, count);
+    const mesh = json.meshes[0].primitives[0];
+    assert.ok(json.accessors[mesh.indices].count > 15000);
+    for (const key of [
+      "NORMAL",
+      "POSITION",
+      "WEIGHTS_0",
+      "JOINTS_0",
+      "TEXCOORD_0",
+    ])
+      assert.ok(key in mesh.attributes);
   }
 });

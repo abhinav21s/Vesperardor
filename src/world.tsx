@@ -2,7 +2,12 @@ import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as T from "three";
 import { Travel, gesture, opening } from "./route";
-import { entrance, avenue, door } from "./study";
+import { avenue } from "./study";
+import { exterior, tunnel, leaf } from "./exterior";
+import { weather } from "./surface";
+import { Fire, Cloth, Sky } from "./elements";
+import { Population, type Cast } from "./cast";
+import { duration, sequence } from "./sequence";
 
 function input(el: HTMLCanvasElement, t: Travel) {
   let x = 0,
@@ -77,116 +82,96 @@ function Model({ object }: { object: T.Group }) {
   );
   return <primitive object={object} />;
 }
-function Figures() {
-  const person = useRef<T.Group>(null!),
-    mount = useRef<T.Group>(null!);
-  const time = useRef(0);
-  useFrame((_, dt) => {
-    const t = (time.current += Math.min(dt, 0.1));
-    for (const [i, o] of [person.current, mount.current].entries()) {
-      const phase = t * (i ? 0.11 : 0.09) + i * 2;
-      o.position.z = -76 + 12 * Math.cos(phase);
-      o.position.x = (i ? 4 : -5) + 1.2 * Math.sin(phase);
-      o.rotation.y = Math.atan2(1.2 * Math.cos(phase), -12 * Math.sin(phase));
-      o.position.y = 0.035 * Math.sin(t * 5 + i);
-    }
-  });
-  function body(y: number, color: string) {
-    return (
-      <group position-y={y}>
-        <mesh position-y={1}>
-          <cylinderGeometry args={[0.23, 0.34, 0.93, 8]} />
-          <meshStandardMaterial color={color} />
-        </mesh>
-        <mesh position-y={1.62}>
-          <sphereGeometry args={[0.19, 10, 8]} />
-          <meshStandardMaterial color="#b78059" />
-        </mesh>
-      </group>
-    );
-  }
-  return (
-    <>
-      <group ref={person}>
-        {body(0, "#bf5534")}
-        {[-1, 1].map((s) => (
-          <mesh key={s} position={[s * 0.13, 0.32, 0]}>
-            <cylinderGeometry args={[0.12, 0.08, 0.64]} />
-            <meshStandardMaterial color="#292038" />
-          </mesh>
-        ))}
-      </group>
-      <group ref={mount}>
-        {[
-          [0, 1, 0, 0.57, 0.57, 1.22],
-          [0, 1.55, 1, 0.34, 0.57, 0.36],
-          [0, 1.86, 1.42, 0.34, 0.27, 0.65],
-          [0, 0.85, -1.38, 0.22, 0.19, 1],
-        ].map(([x, y, z, a, b, c], i) => (
-          <mesh key={i} position={[x, y, z]} scale={[a, b, c]}>
-            <sphereGeometry args={[1, 12, 8]} />
-            <meshStandardMaterial color="#325059" />
-          </mesh>
-        ))}
-        {[-1, 1].map((s) => (
-          <group key={s}>
-            <mesh position={[s * 0.24, 2.18, 1.19]} rotation-x={-0.55}>
-              <coneGeometry args={[0.11, 0.69]} />
-              <meshStandardMaterial color="#ccac70" />
-            </mesh>
-            {[-1, 1].map((f) => (
-              <mesh key={f} position={[s * 0.31, 0.5, f * 0.65]}>
-                <cylinderGeometry args={[0.19, 0.11, 1]} />
-                <meshStandardMaterial color="#283f42" />
-              </mesh>
-            ))}
-          </group>
-        ))}
-        <group name="saddle">{body(0.95, "#c38a3e")}</group>
-      </group>
-    </>
-  );
-}
 export function World({
   first,
+  cast,
+  intro,
+  finish,
   next,
   reduced,
   travel,
 }: {
   first: number[];
+  cast: Cast;
+  intro: boolean;
+  finish: () => void;
   next?: number[];
   reduced: boolean;
   travel: Travel;
 }) {
   const gl = useThree((s) => s.gl);
-  const hall = useMemo(() => entrance(first), [first]);
-  const city = useMemo(() => next && avenue(next), [next]);
-  const doors = useMemo(() => [door(-1), door(1)], []);
+  const hall = useMemo(() => exterior(first), [first]);
+  const city = useMemo(() => next && weather(avenue(next)), [next]);
+  const doors = useMemo(() => [leaf(-1), leaf(1)], []);
+  const passage = useMemo(tunnel, []);
+  const outdoors = useRef<T.Group>(null!);
+  const sun = useRef<T.DirectionalLight>(null!);
+  const ambient = useRef<T.HemisphereLight>(null!);
+  const timer = useRef(0);
   const lamp = useRef<T.PointLight>(null!);
   const stats = useRef({ time: 0, frames: [] as number[], last: 0 });
-  useEffect(() => input(gl.domElement, travel), [gl, travel]);
-  useFrame(({ camera }, delta) => {
+  useEffect(
+    () => (intro ? undefined : input(gl.domElement, travel)),
+    [gl, travel, intro],
+  );
+  useFrame(({ camera, scene }, delta) => {
     const m = stats.current;
     const dt = Math.min(0.1, delta);
     m.time += dt;
     travel.ready = !!city;
+    if (intro && city && !document.hidden) timer.current += dt;
+    const cue = sequence(timer.current);
+    if (intro) {
+      travel.goal = travel.distance = cue.distance;
+      if (timer.current >= duration) finish();
+    }
     travel.tick(dt, camera.position);
+    const approach = intro ? cue.approach : 0;
+    camera.position.z += approach * 30;
+    camera.position.x -= approach * 11;
+    camera.position.y += approach * 9;
+
     const d = travel.distance;
+    const smooth = T.MathUtils.smoothstep;
+    const inside = smooth(d, 28, 37),
+      reveal = smooth(d, 54, 66);
+    outdoors.current.visible = d < 36;
+    passage.visible = d < 69;
+    if (city) city.visible = d > 44;
+    const fog = scene.fog as T.Fog;
+    fog.near = 10 - 8 * inside + 7 * reveal;
+    const shade = smooth(d, 20, 32);
+    fog.far = 136 - 112 * shade + 154 * reveal;
+    fog.color
+      .set(0xc78473)
+      .lerp(new T.Color(0x19131a), shade)
+      .lerp(new T.Color(0x684859), reveal);
+    (scene.background as T.Color).copy(fog.color);
+    sun.current.target.position.z = -80 * reveal;
+    sun.current.target.updateMatrixWorld();
+    sun.current.position.z = 24 - 80 * reveal;
+    sun.current.intensity = 3.4 * (1 - inside) + 1.8 * reveal;
+    ambient.current.intensity = 1.62 - 1.41 * inside + 0.98 * reveal;
     const tilt = reduced
       ? 0
-      : 0.175 * Math.exp(-(((d - 16) / 8) ** 2)) +
-        0.085 * T.MathUtils.smoothstep(d, 26, 35) -
-        0.14 * T.MathUtils.smoothstep(d, 36, 42) +
-        0.12 * T.MathUtils.smoothstep(d, 51, 62);
+      : 0.16 +
+        0.24 * smooth(d, 0, 14) -
+        0.41 * smooth(d, 15, 28) -
+        0.47 * smooth(d, 28, 35) +
+        0.56 * smooth(d, 55, 64) -
+        0.14 * smooth(d, 64, 70) +
+        0.12 * smooth(d, 77, 88);
     camera.rotation.set(
       tilt + travel.pitch + (reduced ? 0 : travel.height * 0.23),
-      travel.yaw,
+      travel.yaw + 0.31 * approach,
       0,
       "YXZ",
     );
-    doors.forEach((o, i) => (o.position.x = (i ? 1 : -1) * 4.35 * opening(d)));
+    const gap = intro ? cue.opening : opening(d);
+    doors.forEach((o, i) => (o.position.x = (i ? 1 : -1) * 4.35 * gap));
     lamp.current.position.set(0, camera.position.y + 2, camera.position.z - 3);
-    lamp.current.intensity = 60 + (reduced ? 0 : 4 * Math.sin(m.time * 3));
+    lamp.current.intensity =
+      60 + 80 * inside + (reduced ? 0 : 4 * Math.sin(m.time * 3));
     m.frames.push(delta * 1000);
     if (m.frames.length > 240) m.frames.shift();
     if (m.time - m.last > 0.25) {
@@ -194,6 +179,10 @@ export function World({
       const samples = [...m.frames].sort((a, b) => a - b);
       gl.domElement.dataset.profile = JSON.stringify({
         d,
+        intro,
+        seconds: timer.current,
+        gap,
+        cityVisible: city?.visible,
         x: camera.position.x,
         lift: travel.height,
         pitch: camera.rotation.x,
@@ -214,32 +203,53 @@ export function World({
     <>
       <color attach="background" args={["#695063"]} />
       <fog attach="fog" args={["#79586a", 12, 185]} />
-      <hemisphereLight args={["#ffdfd5", "#9088ac", 1.2]} />
+      <hemisphereLight ref={ambient} args={["#eeddfb", "#97787b", 1.4]} />
       <directionalLight
-        position={[25, 35, 22]}
-        color="#ffdbad"
-        intensity={2.1}
+        ref={sun}
+        castShadow
+        position={[-38, 58, 24]}
+        color="#ffd6ac"
+        shadow-mapSize={[1024, 1024]}
+        shadow-camera-left={-36}
+        shadow-camera-right={36}
+        shadow-camera-top={42}
+        shadow-camera-bottom={-42}
+        shadow-normalBias={0.055}
+      />
+      <pointLight
+        position={[0, 14, -24]}
+        intensity={95}
+        color="#fb8c47"
+        distance={14}
       />
       <pointLight ref={lamp} color="#ff923a" distance={19} />
       {[-1, 1].map((s) => (
         <pointLight
           key={s}
-          position={[s * 5, 8, -22]}
-          color="#ff812e"
-          intensity={150}
-          distance={16}
+          position={[s * 7, 24, 1]}
+          color="#ff8835"
+          intensity={230}
+          distance={19}
         />
       ))}
-      <Model object={hall} />
-      {doors.map((o) => (
-        <Model key={o.uuid} object={o} />
-      ))}
-      {city && (
+      <Model object={passage} />
+      <group ref={outdoors}>
+        <Sky />
+        <Model object={hall} />
+        <primitive object={cast.watcher} position={[-10.7, 21.84, -3]} />
+        <primitive object={cast.keeper} position={[10.7, 21.84, -3]} />
+        <Fire stations={first} />
+        {doors.map((o) => (
+          <Model key={o.uuid} object={o} />
+        ))}
+      </group>
+      {city && next && (
         <>
           <Model object={city} />
-          <Figures />
+          <Cloth stations={next} />
         </>
       )}
+      <Population cast={cast} />
     </>
   );
 }

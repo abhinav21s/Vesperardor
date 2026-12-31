@@ -2,7 +2,8 @@ import { Component, useEffect, useState, useRef, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { Canvas } from "@react-three/fiber";
 import { create } from "zustand";
-import { Travel } from "./route";
+import { loadCast, type Cast } from "./cast";
+import { Travel, junction } from "./route";
 import { Cache, districts, load, type District } from "./stream";
 import { World } from "./world";
 import { wind } from "./wind";
@@ -79,7 +80,7 @@ function Controls() {
       <details>
         <summary>Settings</summary>
         <section>
-          <small>Entrance blockout · temporary wind</small>
+          <small>Mountain approach · temporary wind</small>
           <label>
             Volume
             <input
@@ -128,7 +129,10 @@ function Fallback() {
   return (
     <main>
       <h1>Vesperardor</h1>
-      <p>Static preview · 3D view unavailable. Check WebGL 2 support.</p>
+      <p>
+        3D view unavailable. Enable hardware acceleration and WebGL 2, then
+        retry.
+      </p>
       <button onClick={() => location.reload()}>Retry</button>
     </main>
   );
@@ -144,6 +148,26 @@ class Boundary extends Component<{ children: ReactNode }> {
 }
 function App() {
   const [travel] = useState(() => new Travel());
+  const [intro, showIntro] = useState(true);
+  const [cast, setCast] = useState<Cast>();
+  const [failed, setFailed] = useState(false);
+  const [tries, setTries] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    loadCast(controller.signal).then(
+      (models) => {
+        if (!controller.signal.aborted) setCast(models);
+      },
+      () => {
+        if (!controller.signal.aborted) setFailed(true);
+      },
+    );
+    return () => controller.abort();
+  }, [tries]);
+  function finish() {
+    travel.goal = travel.distance = junction;
+    showIntro(false);
+  }
   const first = useLayout(districts[0], true),
     next = useLayout(districts[1], !!first.data);
   const [lost, lose] = useState(false);
@@ -153,12 +177,19 @@ function App() {
     return !!gl;
   });
   const { quality, reduced } = useSettings();
+  useEffect(() => {
+    if (intro && reduced && next.data && cast) {
+      travel.goal = travel.distance = junction;
+      showIntro(false);
+    }
+  }, [intro, reduced, next.data, cast, travel]);
   const bad = first.error ? first : next.error ? next : null;
   if (lost || !supported) return <Fallback />;
   return (
     <>
-      {first.data && (
+      {first.data && cast && (
         <Canvas
+          shadows={quality !== "Low"}
           camera={{ fov: 66, near: 0.08, far: 245 }}
           dpr={Math.min(devicePixelRatio, levels[quality])}
           onCreated={({ gl }) =>
@@ -170,6 +201,9 @@ function App() {
           }
         >
           <World
+            cast={cast}
+            intro={intro}
+            finish={finish}
             first={first.data}
             next={next.data}
             travel={travel}
@@ -178,15 +212,31 @@ function App() {
         </Canvas>
       )}
       <Controls />
-      {bad ? (
+      {failed ? (
+        <footer role="alert">
+          Model loading failed{" "}
+          <button
+            onClick={() => {
+              setFailed(false);
+              setTries(tries + 1);
+            }}
+          >
+            Retry
+          </button>
+        </footer>
+      ) : bad ? (
         <footer role="alert">
           Unable to load {first.error ? "entrance" : "Ember Avenue"}.{" "}
           <button onClick={bad.again}>Retry</button>
         </footer>
-      ) : !next.data ? (
+      ) : !next.data || !cast ? (
         <footer role="status">
           Loading {first.data ? "Ember Avenue" : "entrance"}…
         </footer>
+      ) : intro ? (
+        <button className="skip" onClick={finish}>
+          Skip intro
+        </button>
       ) : (
         <footer className="hint">
           <span className="desktop">

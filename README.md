@@ -3,11 +3,11 @@
 
 Vesperardor is an original, cinematic, scroll-explorable underground fantasy civilization. The visitor is a moving camera, never a playable character. A fiery, ancient city of dragon-inspired creatures and living citizens leads to a hidden realm beneath the royal palace. The intended deliverable is a performant browser experience, not a game, slideshow, landing page or static concept gallery.
 
-**Working scale study** — The entrance and first stretch of Ember Avenue are runnable. All geometry, motion and wind are temporary. See [review frames](docs/review/) and [verification log](docs/planning/PROGRESS.md).
+**Real-time entrance study** — A 30-second 3D opening leads from the mountain causeway through the gate and descending vault to Ember Avenue. Use Skip intro or reduced motion to start at the overlook. Art and wind remain under review. See [3D requirements](docs/step-impl.md). See [review frames](docs/review/) and [verification log](docs/planning/PROGRESS.md).
 
 Use Node 22.18 or compatible and run **npm ci** followed by **npm run dev**. Open the local URL on a WebGL 2 browser. Scroll to travel forward and back. Scroll horizontally or hold Shift while scrolling to move sideways anywhere. Hold Alt and scroll up or down to raise or lower the camera. Drag with the left mouse button to look around. On touch screens, swipe vertically to travel, sideways to move across, or vertically in the rightmost fifth to adjust height.
 
-Run **npm run lint**, **npm test**, **npm run build**, then **npm run e2e**. The browser suite starts its own production preview and writes review frames. It expects installed Microsoft Edge by default. Set PLAYWRIGHT_CHANNEL to chrome for installed Chrome. Read the canvas data-profile attribute in browser developer tools for rolling metrics.
+The five original Meshopt GLBs are checked in under public. Run **npm run models** to rebuild them from tools/sculpt.mjs on Node 22. All reference artwork stays in docs/review. Run **npm run lint**, **npm test**, **npm run build**, then **npm run e2e**. The browser suite starts its own production preview and writes review frames. It expects installed Microsoft Edge by default. Set PLAYWRIGHT_CHANNEL to chrome for installed Chrome. Read the canvas data-profile attribute in browser developer tools for rolling metrics.
 
 ## Start here
 

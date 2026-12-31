@@ -29,7 +29,7 @@ Show irregular stone blocks, worn edges, tool marks, repairs, mineral stains, so
 
 Each planned camera section has foreground, middle ground and distant layers, recognizable silhouettes, focal points, natural framing and enough negative space to read the scene. Use warm/cool contrast and atmospheric perspective; foreground objects establish parallax. A view should function at every reachable camera position, not only a single screenshot angle.
 
-- Entrance: silhouette first, delayed scale reveal, warm light spills through gate.
+- Entrance: volcanic ridges in silhouette, guardian scale reveal, bronze mountain gate, dim descending vault and warm light at the city end. The [concept](review/concept.png) is a review reference only.
 - Avenue and market: street-level human scale, layered activity, controlled density.
 - Residences and gardens: quieter framing, warm windows and softer light.
 - Sanctuary: long sightlines and occasional huge moving silhouettes.

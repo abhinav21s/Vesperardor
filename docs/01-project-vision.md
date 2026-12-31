@@ -13,13 +13,13 @@ The purpose is emotional exploration: anticipation at the approach, awe at the r
 - World time is independent of navigation; citizens walk, artisans work, mounts travel, dragons fly, lava/water move and lanterns flicker even if the camera stops.
 - Every animal, including small fauna, is dragon-inspired. Characters are original and culturally coherent. Men should look brave and polite rather than angry or terrifying; clothing and hairstyles follow [05](05-citizens-and-culture.md).
 - A concealed palace chamber leads through branching suspenseful passages inhabited by moving draconic reptiles, into a dramatically distinct hidden realm and back through a return passage. No puzzles required, jump scares, attacks or harm.
-- The opening is cinematic, with original intense music once the visitor activates audio, approaching through darkness, revealing paired giant guardians, opening monumental gates and unveiling the city.
+- The opening is cinematic, with original intense music once the visitor activates audio, emerging from darkness to an exterior volcanic causeway, revealing paired giant guardians, opening the mountain gates and descending through a vaulted passage before unveiling the city.
 - Keep the visible interface minimal. Only practical controls such as sound, skip intro, graphics, fullscreen and reduced motion. Scroll is the sole spatial navigation mechanism; skip intro is an optional accessibility shortcut.
 - Maintain geographic continuity, believable movement, artist-directed quality and performance on supported browsers. Clearly communicate unsupported-device fallback.
 
 ## Scope
 
-The full experience comprises the approach, gate, overlook, avenue, market, residences, recreation grounds, artisans, gardens, dragon transit and sanctuary, temple, royal palace and interiors, secret chamber, forbidden routes, Forgotten Realm, return and final panorama. Districts are physically connected; no page-based navigation. A standard route runs through major public spaces with optional side lanes reached by horizontal scrolling.
+The full experience comprises the exterior approach, gate, underground descent, overlook, avenue, market, residences, recreation grounds, artisans, gardens, dragon transit and sanctuary, temple, royal palace and interiors, secret chamber, forbidden routes, Forgotten Realm, return and final panorama. Districts are physically connected; no page-based navigation. A standard route runs through major public spaces with optional side lanes reached by horizontal scrolling.
 
 Do not add a user account, backend, leaderboard, monetization, social mechanics or online multiplayer to the baseline.
 

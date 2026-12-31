@@ -54,3 +54,17 @@ Test wheel, swipe, stop, reverse, failed loads and clearance. Target desktop Edg
 ## D-014 · 2027-01-01 · Continuous lateral and vertical adjustment
 
 User requested left/right and up/down camera movement beyond forward/back. Supersedes the overlook-only restriction and forced recentering of D-013. Preserve the selected fraction of the safe corridor, ±2.6 m through the hall, ±5 m at the overlook and ±1.4 m on the street. Offset eye level by −0.75 to +1.5 m. Alt + wheel and a right-edge swipe control height. Optional mouse drag changes bounded yaw and pitch only. No free flight or keyboard locomotion.
+
+## D-015 · 2027-01-01 · Real-time mountain entrance
+
+[Revised instructions](../step-impl.md) govern scene construction. The mountain, doors, vault, cast and avenue share one WebGL scene. All reference art stays in docs/review. The unsupported-device screen provides recovery instructions without substituting a picture for the world. The exterior and descent replace D-012's tunnel-first sketch. D-014 controls remain available after the 30-second opening. Reduced motion or skip hands off at the overlook.
+
+| Route distance | World eye position | Action |
+|---|---|---|
+| 0 | (0, 21.7, 22) | Outer reversible limit after the cinematic lead-in |
+| 30 | (0, 21.7, −8) | Exterior gate, open before crossing |
+| 64 | (0, 5.7, −38) | Overlook after 34 m of sloped vault |
+| 84.4 | (0, 1.7, −58) | Avenue |
+| 98.4 | (0, 1.7, −72) | Current end |
+
+Blender was unavailable. Use reproducible original lofted meshes, GLTFExporter, glTF Transform and Meshopt for this pass. Runtime joint rotations drive the skins. Architecture uses merged surfaces, an instanced flame mesh, moving cloth, shared procedural material maps and directional shadows. The five small GLBs are loaded as one required set with abort and retry. Future production exports need artist review, per-district residency, multiple LODs and dedicated material maps.

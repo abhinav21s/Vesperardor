@@ -7,7 +7,10 @@ async function at(page: Page, d: number, x = 0) {
   await expect
     .poll(async () => {
       const p = await profile(page);
-      return [p.d, Math.round(p.x * 1000) / 1000];
+      return [
+        Math.round(p.d * 1000) / 1000,
+        Math.round(p.x * 1000) / 1000 || 0,
+      ];
     })
     .toEqual([d, x]);
 }
@@ -22,32 +25,32 @@ test("threshold study", async ({ page }) => {
     if (m.type() === "error") console.log(m.text());
   });
   await page.goto("/");
-  await at(page, 0);
+  await page.getByText("Skip intro").waitFor();
   const shot = async (name: string) =>
     page.screenshot({ path: "docs/review/" + name + ".jpg", quality: 88 });
-  await page.waitForTimeout(1800);
+  const afterSecond = async (n: number) =>
+    expect
+      .poll(async () => (await profile(page)).seconds, { timeout: 30000 })
+      .toBeGreaterThan(n);
+  await afterSecond(2);
   await shot("approach");
-  await page.locator("canvas").screenshot({
-    path: "test-results/threshold.jpg",
-    quality: 85,
-    style: "aside,footer{visibility:hidden}",
-  });
   await page.mouse.move(400, 300);
-  await page.mouse.wheel(300, 0);
-  await at(page, 0, 2.6);
-  await page.mouse.wheel(-260, 0);
-  await at(page, 0);
-  await scroll(page, 4);
-  await at(page, 16);
+  await page.mouse.wheel(400, 0);
+  expect((await profile(page)).intro).toBe(true);
+  await afterSecond(5.5);
   await shot("court");
-  await scroll(page, 5);
-  await page.mouse.wheel(0, 200);
-  await at(page, 38);
+  await afterSecond(14);
+  await shot("opening");
+  expect((await profile(page)).cityVisible).toBe(false);
+  await afterSecond(22);
+  await shot("descent");
+  await afterSecond(27);
+  await at(page, 64);
   await shot("overlook");
   await page.keyboard.down("Shift");
   await page.mouse.wheel(0, -350);
   await page.keyboard.up("Shift");
-  await at(page, 38, -3.5);
+  await at(page, 64, -3.5);
   await shot("west");
   const touch = await page.context().newCDPSession(page);
   for (const [type, x] of [
@@ -59,14 +62,14 @@ test("threshold study", async ({ page }) => {
       type,
       touchPoints: x ? [{ x, y: 260 }] : [],
     });
-  await at(page, 38, -1.5);
+  await at(page, 64, -1.5);
   await page.mouse.move(400, 300);
   await page.mouse.wheel(-200, 0);
-  await at(page, 38, -3.5);
+  await at(page, 64, -3.5);
   await page.mouse.wheel(400, 0);
-  await at(page, 38, 0.5);
+  await at(page, 64, 0.5);
   await page.mouse.wheel(-50, 0);
-  await at(page, 38);
+  await at(page, 64);
   await page.getByText("Enable sound").click();
   await page.getByText("Mute").click();
   await page.getByText("Settings").click();
@@ -75,10 +78,10 @@ test("threshold study", async ({ page }) => {
   await page.getByText("Settings").click();
   await page.mouse.move(400, 300);
   await scroll(page, 7);
-  await at(page, 66);
+  await at(page, 92);
   const before = await profile(page);
   await page.waitForTimeout(10100);
-  await at(page, 66);
+  await at(page, 92);
   const after = await profile(page);
   expect(after.time).toBeGreaterThan(before.time);
   await shot("street");
@@ -101,8 +104,8 @@ test("threshold study", async ({ page }) => {
       ];
     }),
   );
-  await scroll(page, -12);
-  await at(page, 18);
+  await scroll(page, -19);
+  await at(page, 16);
   await shot("reverse");
   await page.setViewportSize({ width: 390, height: 760 });
   const session = await page.context().newCDPSession(page);
@@ -115,7 +118,7 @@ test("threshold study", async ({ page }) => {
       type,
       touchPoints: y ? [{ x: 150, y }] : [],
     });
-  await at(page, 20);
+  await at(page, 18);
   await page
     .locator("canvas")
     .evaluate((el) =>
@@ -124,7 +127,7 @@ test("threshold study", async ({ page }) => {
         .getExtension("WEBGL_lose_context")!
         .loseContext(),
     );
-  await page.getByText(/Static preview/).waitFor();
+  await page.getByText(/3D view unavailable/).waitFor();
   expect(errors).toEqual([]);
 });
 test("missing district stops travel and can retry", async ({ page }) => {
@@ -133,21 +136,25 @@ test("missing district stops travel and can retry", async ({ page }) => {
   });
   await page.goto("/");
   await page.getByRole("alert").waitFor();
-  await at(page, 0);
+  await at(page, 0, -11);
   await page.mouse.move(300, 300);
   await scroll(page, 9);
-  await at(page, 20);
+  await at(page, 0, -11);
   await page.getByText("Retry").click();
   await expect.poll(async () => (await profile(page)).chunks).toBe(2);
   await page.mouse.move(300, 300);
-  await scroll(page, 3);
-  await at(page, 32);
+  await page.getByText("Skip intro").click();
+  await at(page, 64);
 });
 
 test("change height, drag to look and move sideways beyond the gate", async ({
   page,
 }) => {
   await page.goto("/");
+  await page.getByText("Skip intro").click();
+  await at(page, 64);
+  await page.mouse.move(410, 300);
+  await scroll(page, -16);
   await at(page, 0);
   await page.mouse.move(420, 310);
   await page.keyboard.down("Alt");
@@ -162,13 +169,13 @@ test("change height, drag to look and move sideways beyond the gate", async ({
   await expect
     .poll(async () => (await profile(page)).pitch)
     .toBeGreaterThan(0.35);
-  expect((await profile(page)).yaw).toBeLessThan(-0.4);
+  await expect.poll(async () => (await profile(page)).yaw).toBeLessThan(-0.4);
   await at(page, 0);
   await page.screenshot({ path: "docs/review/look.jpg" });
-  await scroll(page, 16);
-  await at(page, 64);
+  await scroll(page, 23);
+  await at(page, 92);
   await page.mouse.wheel(-200, 0);
-  await at(page, 64, -1.4);
+  await at(page, 92, -1.4);
   const session = await page.context().newCDPSession(page);
   for (const [type, y] of [
     ["touchStart", 390],
@@ -180,5 +187,18 @@ test("change height, drag to look and move sideways beyond the gate", async ({
       touchPoints: y ? [{ x: 795, y }] : [],
     });
   await expect.poll(async () => (await profile(page)).lift).toBe(1);
-  await at(page, 64, -1.4);
+  await at(page, 92, -1.4);
+});
+test("required GLB failure can recover with reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.route("**/watcher.glb", (r) => r.fulfill({ status: 503 }), {
+    times: 1,
+  });
+  await page.goto("/");
+  await page.getByText(/Model loading failed/).waitFor();
+  await page.getByText("Retry").click();
+  await at(page, 64);
+  expect((await profile(page)).intro).toBe(false);
 });

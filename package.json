@@ -8,27 +8,31 @@
     "preview": "vite preview",
     "lint": "eslint src tests",
     "test": "tsx --test tests/*.test.ts",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "models": "node tools/sculpt.mjs"
   },
   "dependencies": {
+    "@react-three/fiber": "^9.3.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "three": "^0.180.0",
-    "@react-three/fiber": "^9.3.0",
     "zustand": "^5.0.8"
   },
   "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@playwright/test": "^1.55",
+    "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.180.0",
-    "@types/node": "^22",
-    "typescript": "^5.9",
-    "vite": "^7",
     "@vitejs/plugin-react": "^5",
     "eslint": "^9",
-    "typescript-eslint": "^8",
+    "meshoptimizer": "^0.24.0",
+    "prettier": "^3",
     "tsx": "^4",
-    "@playwright/test": "^1.55",
-    "prettier": "^3"
+    "typescript": "^5.9",
+    "typescript-eslint": "^8",
+    "vite": "^7"
   }
 }

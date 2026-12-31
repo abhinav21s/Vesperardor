@@ -11,7 +11,7 @@
 | 0 — Preproduction | Scale study ready for review | Concept/scale/asset availability review |
 | 1 — Engine foundation | Prototype tested | Extend resource and fallback tests |
 | 2 — Navigation/streaming | Two-chunk prototype tested | Curved junctions, eviction and device tests |
-| 3 — Entrance vertical slice | Not started | Actual walkthrough and measured profile |
+| 3 — Entrance vertical slice | Exterior and animation study in review | Actual walkthrough and measured profile |
 | 4 — Population/creatures | Not started | Rig/animation and performance review |
 | 5 — Living city | Not started | Connected district walk-through |
 | 6 — Sanctuary/temple/palace | Not started | Visual/functional review |
@@ -72,3 +72,13 @@ Changed files include root index.html, package.json and lock, .gitignore, tsconf
 D-014 updates src/route.ts, src/world.tsx, src/main.tsx, src/style.css, both tests, README, navigation spec and review frames. Lateral travel now works along the entire approach and avenue. Height and mouse viewing angles adjust independently. See [look](../review/look.jpg), [west](../review/west.jpg) and [street](../review/street.jpg).
 
 npm run lint, npm test (7/7), strict build (large JS warning) and npm run e2e (3/3 in Edge 159) passed after correcting the height counter name and return test distance. Tested reverse, lateral bounds, mouse drag, wheel modifiers and simulated touch. Low quality stationary street on Intel UHD at 585 × 351 measured 7.3 ms p95, 18 calls, 20,108 triangles and 319,123 B cold transfer. Physical touch and other browsers remain untested. Next review the wider views with production guardian and tunnel assets.
+
+## 2027-01-01 · Real-time exterior and cast · in review
+
+[Revised brief](../step-impl.md) · [D-015](DECISIONS.md) · [model audit](ASSET-INVENTORY.md)
+
+- Changes include package.json and lockfile, tools/sculpt.mjs, five public GLBs and entrance.json, src/{main,world,cast,elements}.tsx, src/{route,stream,sequence,surface,study,exterior}.ts, style.css, both tests, review captures, README, specifications 01–03, 07, 12, entrance and planning logs. The user's step-impl edits remain intact.
+- Compared the [reference](../review/concept.webp) with the [approach](../review/approach.jpg), [guardians](../review/court.jpg), [doorway](../review/opening.jpg), [descent](../review/descent.jpg), [overlook](../review/overlook.jpg), [side view](../review/west.jpg), [street](../review/street.jpg), [reverse](../review/reverse.jpg) and [upward view](../review/look.jpg). The disk, robed figures and causeway read at distance. Reworked cliff seams and removed a sightline to the sky through the vault. Rock profiles still repeat, guardians lack fine carving, street activity is sparse and buildings share too many details. The cinematic and explorable environment use meshes throughout.
+- npm run lint, npm test (9/9), strict npm run build and npm run e2e -- --reporter=line (4/4) passed. Vite warns about a 1.21 MB minified JS chunk, 339.98 kB gzip. Checks cover model structure, passage and lane clearance, natural handoff, skip, reduced motion, separate JSON and GLB retries, context loss, sound UI, stopping and reversing, wheel, drag and emulated touch. Fixed arc length rounding and waited for damping in the drag assertion. git diff --check passed for implementation files excluding the user's CRLF brief.
+- Local cold transfer 1,225,486 B. Headless Edge 159, Windows Intel UHD Graphics via D3D11, low preset stationary at route metre 92, 585 × 351 buffer. Rolling 240 frames averaged 6.94 ms, p95 7.70 ms, 12 calls, 79,396 triangles, 19 geometries and 12 textures. No full-route GPU timing or measured memory. Other browsers, physical touch and high preset unverified.
+- Original orchestral take could not be saved locally by the Sound helper. No score was integrated or auditioned. Wind remains temporary. The real-time scene is unfinished. Next refine the cliff and guardian sculpts, materials, wing and walk cycles, rider attachment, district streaming and lighting before expanding beyond this slice.

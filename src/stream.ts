@@ -1,10 +1,10 @@
 export const districts = [
   {
     id: "entrance",
-    bounds: [-16, -40, -38, 16, 30, 6],
+    bounds: [-165, -40, -70, 165, 115, 65],
     entry: "start",
     exit: "overlook",
-    range: [-3, 28],
+    range: [0, 51],
   },
   {
     id: "ember-avenue",

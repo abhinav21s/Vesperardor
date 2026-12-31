@@ -2,7 +2,7 @@
 
 ## Geography
 
-The city occupies a series of basalt shelves in an enormous cavern. Its entrance lies at the front of the lower terrace, the commercial and residential city occupies the middle level, and the royal palace stands on an elevated geological formation overlooking them. Natural pillars support the cavern visually. Slow geothermal channels run around and below the streets; bridges cross them with credible supports, parapets and accessible slopes. A clean underground river feeds agriculture and domestic water systems; lava is confined to separate channels. A cavern roof and distant rock masses establish that the world is underground.
+The city occupies a series of basalt shelves in an enormous cavern. Its exterior gate opens in the volcanic mountain face above the lower terrace. A vaulted descent connects the gate to the terrace, the commercial and residential city occupies the middle level, and the royal palace stands on an elevated geological formation overlooking them. Natural pillars support the cavern visually. Slow geothermal channels run around and below the streets; bridges cross them with credible supports, parapets and accessible slopes. A clean underground river feeds agriculture and domestic water systems; lava is confined to separate channels. A cavern roof and distant rock masses establish that the world is underground.
 
 The following layout is an authored proposal to be block-tested and refined, not a surveyed map. Keep the palace visible from selected public terraces and recognize landmark silhouettes from the final balcony.
 
@@ -21,12 +21,12 @@ The following layout is an authored proposal to be block-tested and refined, not
                 |            |
             [MARKET]--------[EMBER AVENUE]
                                    |
-                       [CITY REVEAL / GATE]
+                       [CITY REVEAL / DESCENT]
                                    |
-                          [OUTER APPROACH]
+                          [EXTERIOR GATE / CAUSEWAY]
 ```
 
-The default forward journey is approach → entrance gate → overlook → avenue → market → residential → recreation → artisans → gardens → transportation → sanctuary → temple → palace → secret chamber → forbidden passages → Forgotten Realm → return → palace courtyard/final overlook. Horizontal branches add adjacent lanes, courtyards and interiors; the route graph may revisit junctions. A single connected spatial world is required even when chunks stream separately.
+The default forward journey is exterior causeway → mountain gate → underground passage → overlook → avenue → market → residential → recreation → artisans → gardens → transportation → sanctuary → temple → palace → secret chamber → forbidden passages → Forgotten Realm → return → palace courtyard/final overlook. Horizontal branches add adjacent lanes, courtyards and interiors; the route graph may revisit junctions. A single connected spatial world is required even when chunks stream separately.
 
 ## District connections
 

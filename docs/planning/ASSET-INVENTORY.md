@@ -84,3 +84,19 @@ Original project code and renders authored by Codex for this workspace. No exter
 | TEST-04 | src/route.ts, src/stream.ts, public/entrance.json (48 B), public/ember-avenue.json (51 B) | Required station data per chunk. Replace with full TECH-01 manifests and calibrated clearance volumes. |
 | TEST-05 | public/threshold.jpg, 49,328 B, 900 × 540 JPEG from Playwright canvas capture | Static WebGL fallback only. Replace after art review. Six additional UI review captures in docs/review are outside runtime. |
 | TEST-06 | docs/review/look.jpg and refreshed review frames, original local Edge captures | D-014 camera evidence only. No new runtime art. |
+
+## Mountain study · 2027-01-01
+
+All rows are authored studies for review, pending production approval. Codex generated the meshes from original profiles in [tools/sculpt.mjs](../../tools/sculpt.mjs) for this project. No third-party model or texture files. Run npm run models to regenerate the Meshopt-compressed GLBs in metres. One vertex-colored material per mesh, runtime animation, no embedded clips or texture images. All five are required by this version.
+
+| File or source | Bytes | Triangles | Review |
+|---|---:|---:|---|
+| public/watcher.glb | 256436 | 13576 | West guardian with tapered crown, static root |
+| public/keeper.glb | 256440 | 13576 | East guardian with flared crown, static root |
+| public/weaver.glb | 139928 | 7744 | Eight joints, walking variants and seated rider. Needs different faces, clothing and hand deformation |
+| public/varkhen.glb | 109016 | 6208 | Twelve joints, four leg chains, neck, tail and saddle socket. Refine foot contact and riding pose |
+| public/aetherwing.glb | 119340 | 6880 | Thirteen joints, articulated wings. Requires additional membrane joints and a distinct flight silhouette |
+| src/exterior.ts, study.ts, elements.tsx, surface.ts | bundled | view dependent | Real-time geometry and shared 512² color, normal and roughness data. Need sculpted cliff strata, lightmaps, material-specific maps, mechanism and flame polish |
+| docs/review/concept.png and concept.webp | review only | — | OpenAI ImageGen original exterior study and WebP copy. Never loaded by the app |
+
+TEST-01 entrance, TEST-02 primitive figures and TEST-05 static fallback are retired from rendering. TEST-01 avenue still uses simplified architectural masses. TEST-03 temporary wind remains. TEST-04 layout files and route changed under D-015. Review captures are test output. No production-approved models, sound masters, vegetation, waterfall or interior packages in this pass.

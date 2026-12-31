@@ -49,7 +49,7 @@ Use requestAnimationFrame/R3F frame loop. GSAP may choreograph opening and gate 
 
 ## Cinematic cues
 
-Opening: darkness → tunnel → guardian tilt → gate opening → elevated city reveal. Allow skip intro; after completion the camera begins at a valid path node. Reversing across gate and hidden-door cues must preserve spatial validity (e.g., doors remain open for safe crossing, or reversible animation gates crossing until clear). Main districts reveal focal points and move down to human scale; palace arcs reveal grand architecture; secret descent and Forgotten Realm transition use carefully staged orientation and lighting. Keep camera near standing eye level in streets with occasional intentional elevated views.
+Opening: darkness → exterior mountain approach → guardian tilt → gate opening → descending vault → elevated city reveal. Allow skip intro; after completion the camera begins at a valid path node. Reversing across gate and hidden-door cues must preserve spatial validity (e.g., doors remain open for safe crossing, or reversible animation gates crossing until clear). Main districts reveal focal points and move down to human scale; palace arcs reveal grand architecture; secret descent and Forgotten Realm transition use carefully staged orientation and lighting. Keep camera near standing eye level in streets with occasional intentional elevated views.
 
 ## Independent world time and verification
 

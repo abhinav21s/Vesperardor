@@ -7,7 +7,7 @@ const stone = 0x4a4755,
   gold = 0xe2a454,
   light = 0xffb757;
 // Merge static solids per chunk, keeping emissive window and lamp cores separate.
-function kit() {
+export function kit() {
   const solids: T.BufferGeometry[] = [],
     lights: T.BufferGeometry[] = [];
   function add(
@@ -67,100 +67,41 @@ function kit() {
     }
     return group;
   }
-  return { box, pillar, finish };
-}
-export function entrance(stations: number[]) {
-  const { box: b, pillar: p, finish } = kit();
-  b(dark, 0, 3.4, -16, 24, 1, 44);
-  for (let i = 0; i < 28; i++)
-    for (let j = -2; j <= 2; j++)
-      b(
-        i % 3 === 0 ? stone : 0x403e4b,
-        j * 4,
-        3.94,
-        3.25 - i * 1.5,
-        3.98,
-        0.12,
-        1.47,
-      );
-  for (const s of [-1, 1]) {
-    b(trim, s * 2, 4.01, -16, 0.085, 0.02, 44);
-    b(dark, s * 10.7, 11, -13, 2, 17, 35);
-    for (const d of stations) {
-      const x = s * 9;
-      b(stone, x, 7, -d, 1.6, 6, 1.5);
-      for (const y of [4.5, 9.6, 10]) b(trim, x, y, -d, 2, 0.24, 1.8);
-      if (d < 22) {
-        b(dark, s * 4, 4.7, -d, 0.72, 1.4, 0.72);
-        p(trim, s * 4, 5.5, -d, 0.6, 0.25, 0.32);
-        p(light, s * 4, 5.97, -d, 0.07, 0.36, 0.65);
-      }
-    }
-    // Distinct staff and mantle silhouettes.
-    const x = s * 6.5;
-    b(stone, x, 4.9, -26, 4, 1.8, 4);
-    b(trim, x, 5.75, -26, 4.15, 0.18, 4.15);
-    p(0x575363, x, 8.7, -26, 1.05, 1.84, 5.8);
-    p(trim, x, 9, -26, 1.45, 1.5, 0.3);
-    p(stone, x, 11.45, -26, 1.45, 2.06, 1.5);
-    p(gold, x, 12.13, -26, 1.13, 1.45, 0.25);
-    p(0x817066, x, 13, -26, 0.94, 0.7, 1.7);
-    p(dark, x, 13.71, -26, 1, 1.03, 0.5);
-    p(trim, x, 14.34, -26, s > 0 ? 0.23 : 0.92, 1, 0.9);
-    for (const a of [-1, 1]) {
-      p(stone, x + a * 1.65, 10, -26, 0.51, 0.44, 3.2, a * 0.12);
-      b(dark, x + a * 0.37, 13.12, -25.19, 0.45, 0.11, 0.16, a * 0.08);
-      p(gold, x + a * 0.88, 14.18, -26, 0.02, 0.25, s > 0 ? 1.9 : 1, -a * 0.38);
-      b(trim, x + a * 0.72, 10.9, -24.32, 0.16, 2.2, 0.16, -a * 0.56);
-    }
-    p(trim, x - s * 1.95, 9.35, -24.92, 0.11, 0.14, 7);
-    p(gold, x - s * 1.95, 13.38, -24.92, 0, 0.38, 1.2);
-    b(stone, s * 7.5, 11, -31, 7, 16, 1.5);
-    b(trim, s * 4.2, 9, -29.68, 0.44, 10, 0.45);
-    b(dark, s * 8.5, 5, -34, 1, 2, 8);
-  }
-  b(dark, 0, 21, -13, 24, 4, 36);
-  b(stone, 0, 16.5, -30, 9, 5, 1.5);
-  for (const d of stations)
-    for (let i = 0; i < 19; i++) {
-      const a = ((i + 0.5) * Math.PI) / 19;
-      b(
-        i % 2 ? stone : 0x585260,
-        9 * Math.cos(a),
-        10 + 9 * Math.sin(a),
-        -d,
-        1.18,
-        1.51,
-        1.5,
-        a,
-      );
-    }
-  return finish();
-}
-export function door(s: number) {
-  const { box: b, finish } = kit();
-  b(dark, s * 2, 9, -30, 4, 10, 0.6);
-  for (const x of [0.13, 0.46, 3.72]) b(trim, s * x, 9, -29.64, 0.16, 10, 0.18);
-  for (const y of [4.4, 5, 8.8, 13, 13.6])
-    b(trim, s * 2, y, -29.59, 4, 0.22, 0.16);
-  for (const size of [2.1, 1.78, 0.7])
-    for (let i = 0; i < 16; i++) {
-      const a = ((i + 0.5) * Math.PI) / 16 - Math.PI / 2;
-      b(
-        size === 0.7 ? light : gold,
-        s * size * Math.cos(a),
-        8.8 + size * Math.sin(a),
-        -29.44,
-        0.09,
-        size * 0.194,
-        0.17,
-        s * a,
-      );
-    }
-  return finish();
+  return { box, pillar, add, finish };
 }
 export function avenue(stations: number[]) {
-  const { box: b, pillar: p, finish } = kit();
+  const { box: b, pillar: p, add, finish } = kit();
+  // Arched bays face the avenue. Wedge stones are extruded along the facade normal.
+  function arch(x: number, y: number, z: number, r: number, width: number) {
+    const count = 11;
+    for (let j = 0; j < count; j++) {
+      const a = (j * Math.PI) / count + 0.006,
+        end = ((j + 1) * Math.PI) / count - 0.006;
+      const shape = new T.Shape();
+      const outer = r + width * (j === 5 ? 1.35 : 1);
+      shape.moveTo(r * Math.cos(a), r * Math.sin(a));
+      for (const [angle, size] of [
+        [a, outer],
+        [end, outer],
+        [end, r],
+      ])
+        shape.lineTo(size * Math.cos(angle), size * Math.sin(angle));
+      shape.closePath();
+      const g = new T.ExtrudeGeometry(shape, {
+        depth: 0.41,
+        bevelEnabled: false,
+      });
+      g.translate(0, 0, -0.205).rotateY(-Math.PI / 2);
+      add(indexed(g), j === 5 ? gold : j % 2 ? 0x736060 : 0x877060, x, y, z);
+    }
+  }
+  function indexed(g: T.BufferGeometry) {
+    if (!g.index)
+      g.setIndex(
+        Array.from({ length: g.attributes.position.count }, (_, i) => i),
+      );
+    return g;
+  }
   const ramp = new T.BoxGeometry(16, 0.6, Math.hypot(20, 4) + 0.14);
   ramp.rotateX(-Math.atan(0.2)).translate(0, 1.7, -48);
   b(dark, 0, -0.54, -87, 22, 1, 58);
@@ -216,17 +157,43 @@ export function avenue(stations: number[]) {
     b(light, s * 10, -9.94, -50, 1.8, 0.2, 28);
     for (const [i, z] of stations.entries()) {
       const h = [11, 8, 15, 10, 18][s > 0 ? i : 4 - i];
-      b(stone, s * 13, h / 2, -z, 8, h, 9.8);
+      b(i % 2 ? stone : 0x63565c, s * 13, h / 2, -z, 8, h, 9.8);
+      for (const [w, y] of [
+        [9.2, h - 0.4],
+        [9.6, h - 0.1],
+        [9.1, h + 0.25],
+      ])
+        b(y > h ? trim : dark, s * 13, y, -z, w, 0.27, 10.1);
+      for (const f of [-4.25, -1.48, 1.48, 4.25]) {
+        p(0x75625a, s * 8.1, 1.68, -z + f, 0.2, 0.28, 3.36);
+        for (const y of [0.24, 0.55, 2.55, 2.83])
+          p(trim, s * 8.1, y, -z + f, 0.38, 0.38, 0.14);
+      }
+      for (const f of [-2.88, 0, 2.88]) arch(s * 8.1, 2.48, -z + f, 1.16, 0.24);
+      b(dark, s * 8.4, 4.05, -z, 1.92, 0.34, 9.9);
+      b(trim, s * 8.39, 4.24, -z, 2, 0.1, 9.85);
+      for (const y of [4.42, 5.14]) b(trim, s * 7.53, y, -z, 0.12, 0.11, 9.84);
+      for (let j = -12; j <= 12; j++)
+        p(dark, s * 7.53, 4.77, -z + j * 0.39, 0.05, 0.074, 0.76);
+      for (const f of [-3, 3]) {
+        b(0x583730, s * 8.54, 0.59, -z + f, 0.81, 1.18, 2.13);
+        for (let j = -3; j <= 3; j++)
+          b(trim, s * 8.1, 0.61, -z + f + 0.29 * j, 0.045, 1, 0.032);
+      }
       for (let y = 2; y < h; y += 3) {
         b(trim, s * 12, y + 1, -z, 7, 0.24, 10);
         for (const f of [-3, 0, 3]) {
           b(dark, s * 8.9, y, -z + f, 0.3, 1.8, 1.5);
-          b(light, s * 8.72, y, -z + f, 0.15, 1.35, 0.75);
+          b(light, s * 8.72, y, -z + f, 0.15, 1.35, 0.85);
+          b(dark, s * 8.6, y, -z + f, 0.08, 1.4, 0.073);
+          for (const dy of [-0.66, 0.31, 0.7])
+            b(trim, s * 8.59, y + dy, -z + f, 0.12, 0.09, 1.1);
+          if (y > 3) arch(s * 8.67, y + 0.52, -z + f, 0.52, 0.16);
         }
       }
-      for (const f of [-4, 4]) p(dark, s * 8.2, 3, -z + f, 0.4, 0.54, 6);
-      b(0x832f35, s * 7.75, 5, -z, 0.15, 3.8, 2);
-      b(trim, s * 7.75, 3.34, -z, 0.17, 0.12, 2);
+      for (const f of [-4.5, 4.5])
+        p(dark, s * 8.2, 5.58, -z + f, 0.15, 0.21, 2.78);
+
       b(trim, s * 8.4, 6.9, -z, 1.7, 0.17, 2.2);
       b(dark, s * 8.3, 1.31, -z, 0.32, 2.62, 2.1);
       b(trim, s * 8.1, 1.3, -z, 0.12, 2.6, 0.08);
