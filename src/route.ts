@@ -79,34 +79,66 @@ function ease(a: number, b: number, dt: number) {
   const v = M.damp(a, b, 12, dt);
   return Math.abs(b - v) < 0.001 ? b : v;
 }
-// Each axis is a single reversible chain. Signed distance uniquely identifies
-// the visited branch, including when reversing mid-gesture.
+
+// Keep clear of the braziers, open gate jambs and moving mount lane.
+// The terrace widens to the authored west/east endpoints.
+export function halfWidth(d: number) {
+  const terrace = graph[4].length;
+  return (
+    2.6 +
+    (terrace - 2.6) * M.smoothstep(d, junction - 6, junction - 2) -
+    (terrace - 1.4) * M.smoothstep(d, junction + 2, 58)
+  );
+}
 export class Travel {
   distance = 0;
-  side = 0;
   goal = 0;
-  offset = 0;
+  side = 0;
+  private lane = 0;
+  private desiredLane = 0;
+  height = 0;
+  private desiredHeight = 0;
+  yaw = 0;
+  pitch = 0;
+  private targetYaw = 0;
+  private targetPitch = 0;
   ready = false;
   move({ horizontal, meters }: ReturnType<typeof gesture>) {
-    if (!meters) return;
     if (horizontal) {
-      if (!this.ready || Math.abs(this.distance - junction) > 2.1) return;
-      this.goal = junction;
-      this.offset = M.clamp(this.offset + meters, -5, 5);
-    } else {
-      this.offset = 0;
-      this.goal = M.clamp(this.goal + meters, 0, this.ready ? limit : 20);
-    }
+      this.desiredLane = M.clamp(
+        this.desiredLane + meters / halfWidth(this.distance),
+        -1,
+        1,
+      );
+    } else this.goal = M.clamp(this.goal + meters, 0, this.ready ? limit : 20);
+  }
+  lift(meters: number) {
+    this.desiredHeight = M.clamp(
+      this.desiredHeight + meters * 0.25,
+      -0.75,
+      1.5,
+    );
+  }
+  look(dx: number, dy: number) {
+    this.targetYaw = M.clamp(this.targetYaw - dx * 0.004, -0.95, 0.95);
+    this.targetPitch = M.clamp(this.targetPitch - dy * 0.004, -0.65, 0.8);
   }
   tick(dt: number, point: Vector3) {
-    if (!this.offset || this.distance === junction)
-      this.side = ease(this.side, this.offset, dt);
-    if (!this.side) this.distance = ease(this.distance, this.goal, dt);
-    let d = this.side ? 5 + this.side : this.distance;
+    this.distance = ease(this.distance, this.goal, dt);
+    this.lane = ease(this.lane, this.desiredLane, dt);
+    this.side = this.lane * halfWidth(this.distance);
+    this.height = ease(this.height, this.desiredHeight, dt);
+    this.yaw = ease(this.yaw, this.targetYaw, dt);
+    this.pitch = ease(this.pitch, this.targetPitch, dt);
+    let d = this.distance;
     for (const e of graph) {
-      if (e.axis !== (this.side ? "x" : "y")) continue;
-      if (d <= e.length + 1e-6)
-        return e.curve.getPointAt(Math.min(1, d / e.length), point);
+      if (e.axis !== "y") continue;
+      if (d <= e.length + 1e-6) {
+        e.curve.getPointAt(Math.min(1, d / e.length), point);
+        point.x += this.side;
+        point.y += this.height;
+        return point;
+      }
       d -= e.length;
     }
     throw Error("Route overflow");

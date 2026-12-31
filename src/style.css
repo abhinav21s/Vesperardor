@@ -97,3 +97,27 @@ main {
     linear-gradient(#141019ab, #141019ee),
     url(/threshold.jpg) center/cover;
 }
+canvas {
+  cursor: grab;
+}
+canvas:active {
+  cursor: grabbing;
+}
+.hint {
+  text-align: center;
+  white-space: normal;
+  width: max-content;
+  max-width: 80vw;
+  line-height: 1.55;
+}
+.mobile {
+  display: none;
+}
+@media (pointer: coarse) {
+  .desktop {
+    display: none;
+  }
+  .mobile {
+    display: inline;
+  }
+}

@@ -78,3 +78,26 @@ test("shared load survives one release, evicts on last release", async () => {
   assert.notEqual(c.promise, b.promise);
   c.release();
 });
+test("lateral and vertical limits hold through the full route in both directions", () => {
+  for (const sign of [-1, 1]) {
+    const t = new Travel(),
+      point = new Vector3();
+    t.ready = true;
+    t.move(gesture(400 * sign, 0));
+    t.lift(100 * sign);
+    for (let i = 0; i < 120; i++) t.tick(1 / 60, point);
+    assert.equal(point.x, 2.6 * sign);
+    assert.equal(t.height, sign > 0 ? 1.5 : -0.75);
+    for (const end of [100, 0]) {
+      t.move({ horizontal: false, meters: end ? 100 : -100 });
+      for (let i = 0; i < 1600; i++) {
+        t.tick(1 / 1000, point);
+        const z = -point.z;
+        assert.ok(point.x * sign > 1.39);
+        assert.ok(Math.abs(point.x) <= (z <= 32 ? 2.6 : z >= 58 ? 1.41 : 5));
+        assert.ok(point.y - Math.min(4, Math.max(0, (58 - z) / 5)) > 0.94);
+      }
+    }
+    assert.equal(point.x, 2.6 * sign);
+  }
+});

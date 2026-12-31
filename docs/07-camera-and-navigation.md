@@ -6,6 +6,12 @@ The visitor is a camera, not a character. Vertical scroll advances/reverses forw
 
 A natural small camera turn, upward reveal, downward descent or lateral pan may be authored along a route. The visitor never needs to manually rotate the camera. Do not force continuing movement after a stop. Reduced-motion mode shortens and softens transitions, avoids dramatic tilts and provides stable horizon; avoid camera bob and fast rotation.
 
+### Entrance and avenue prototype controls
+
+Scroll to travel forward and back. Scroll horizontally or hold Shift while scrolling to move sideways anywhere. Hold Alt and scroll up or down to raise or lower the camera. Drag with the left mouse button to look around. On touch screens, swipe vertically to travel, sideways to move across, or vertically in the rightmost fifth to adjust height.
+
+Travel follows the same lateral fraction of the available width through transitions. Mouse drag changes orientation only. Optional height and viewing adjustments are bounded and require no extra controls for the default tour.
+
 ## Route graph
 
 Use a typed, world-space, connected route graph. Nodes represent junctions or points of interest and edges contain authored position spline, orientation targets/quaternions, length, district dependencies, entry/exit transforms, main/lateral travel mapping, movement limits and cinematic cue ranges. Use arc-length sampling on Catmull-Rom curves (or equivalent). Store route progress in meters or normalized edge distance with conversion; use sampled lengths to maintain consistent speed. Do not independently transform adjacent chunks into incompatible coordinate systems.

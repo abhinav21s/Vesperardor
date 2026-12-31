@@ -5,7 +5,7 @@ Vesperardor is an original, cinematic, scroll-explorable underground fantasy civ
 
 **Working scale study** — The entrance and first stretch of Ember Avenue are runnable. All geometry, motion and wind are temporary. See [review frames](docs/review/) and [verification log](docs/planning/PROGRESS.md).
 
-Use Node 22.18 or compatible and run **npm ci** followed by **npm run dev**. Open the local URL on a WebGL 2 browser. Scroll down toward the gate, then scroll sideways or use Shift + wheel where the ramp begins. Vertical input brings you back through the center and continues along the route. Swipe on touch screens. Scroll up to return.
+Use Node 22.18 or compatible and run **npm ci** followed by **npm run dev**. Open the local URL on a WebGL 2 browser. Scroll to travel forward and back. Scroll horizontally or hold Shift while scrolling to move sideways anywhere. Hold Alt and scroll up or down to raise or lower the camera. Drag with the left mouse button to look around. On touch screens, swipe vertically to travel, sideways to move across, or vertically in the rightmost fifth to adjust height.
 
 Run **npm run lint**, **npm test**, **npm run build**, then **npm run e2e**. The browser suite starts its own production preview and writes review frames. It expects installed Microsoft Edge by default. Set PLAYWRIGHT_CHANNEL to chrome for installed Chrome. Read the canvas data-profile attribute in browser developer tools for rolling metrics.
 
@@ -45,4 +45,3 @@ The specifications are modular: read the shared requirements once, then revisit 
 Vite, React, TypeScript, Three.js, React Three Fiber, selective Drei utilities, GSAP where beneficial, Zustand for low-frequency shared state, Blender, glTF/GLB, Meshopt, KTX2/Basis Universal, Web Audio API, optional Howler.js. Static hosting and CDN-friendly assets. No backend, login or database in the baseline.
 
 Create the application directories only when implementing the first phase. Do not imply a successful build until it has actually been run.
-

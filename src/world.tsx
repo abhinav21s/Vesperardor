@@ -6,31 +6,61 @@ import { entrance, avenue, door } from "./study";
 
 function input(el: HTMLCanvasElement, t: Travel) {
   let x = 0,
-    y = 0;
+    y = 0,
+    lifting = false;
   function wheel(e: WheelEvent) {
     if (e.ctrlKey || e.metaKey) return;
     e.preventDefault();
-    t.move(
-      gesture(e.deltaX, e.deltaY, e.shiftKey, e.deltaMode, el.clientHeight),
+    const g = gesture(
+      e.deltaX,
+      e.deltaY,
+      e.shiftKey,
+      e.deltaMode,
+      el.clientHeight,
     );
+    if (e.altKey) t.lift(-g.meters);
+    else t.move(g);
+  }
+  function down(e: PointerEvent) {
+    if (e.pointerType === "mouse" && e.button === 0)
+      el.setPointerCapture(e.pointerId);
+  }
+  function drag(e: PointerEvent) {
+    if (
+      e.pointerType === "mouse" &&
+      el.hasPointerCapture(e.pointerId) &&
+      e.buttons === 1
+    )
+      t.look(e.movementX, e.movementY);
   }
   function start(e: TouchEvent) {
-    x = e.touches[0].clientX;
-    y = e.touches[0].clientY;
+    const first = e.touches[0];
+    if (!first) return;
+    x = first.clientX;
+    y = first.clientY;
+    lifting = x >= el.clientWidth * 0.8;
   }
   function move(e: TouchEvent) {
-    if (e.touches.length === 1)
-      t.move(
-        gesture((x - e.touches[0].clientX) * 2, (y - e.touches[0].clientY) * 2),
-      );
-    start(e);
+    if (e.touches.length !== 1) return;
+    const touch = e.touches[0];
+    const g = gesture((x - touch.clientX) * 2, (y - touch.clientY) * 2);
+    if (lifting && !g.horizontal) t.lift(g.meters);
+    else t.move(g);
+    x = touch.clientX;
+    y = touch.clientY;
   }
+  el.addEventListener("pointerdown", down);
+  el.addEventListener("pointermove", drag);
   el.addEventListener("wheel", wheel, { passive: false });
   el.addEventListener("touchstart", start);
+  el.addEventListener("touchend", start);
   el.addEventListener("touchmove", move);
   return () => {
+    el.removeEventListener("pointerdown", down);
+    el.removeEventListener("pointermove", drag);
     el.removeEventListener("wheel", wheel);
     el.removeEventListener("touchstart", start);
+    el.removeEventListener("touchend", start);
     el.removeEventListener("touchmove", move);
   };
 }
@@ -142,12 +172,18 @@ export function World({
     travel.ready = !!city;
     travel.tick(dt, camera.position);
     const d = travel.distance;
-    camera.rotation.x = reduced
+    const tilt = reduced
       ? 0
       : 0.175 * Math.exp(-(((d - 16) / 8) ** 2)) +
         0.085 * T.MathUtils.smoothstep(d, 26, 35) -
         0.14 * T.MathUtils.smoothstep(d, 36, 42) +
         0.12 * T.MathUtils.smoothstep(d, 51, 62);
+    camera.rotation.set(
+      tilt + travel.pitch + (reduced ? 0 : travel.height * 0.23),
+      travel.yaw,
+      0,
+      "YXZ",
+    );
     doors.forEach((o, i) => (o.position.x = (i ? 1 : -1) * 4.35 * opening(d)));
     lamp.current.position.set(0, camera.position.y + 2, camera.position.z - 3);
     lamp.current.intensity = 60 + (reduced ? 0 : 4 * Math.sin(m.time * 3));
@@ -158,7 +194,10 @@ export function World({
       const samples = [...m.frames].sort((a, b) => a - b);
       gl.domElement.dataset.profile = JSON.stringify({
         d,
-        x: travel.side,
+        x: camera.position.x,
+        lift: travel.height,
+        pitch: camera.rotation.x,
+        yaw: camera.rotation.y,
         time: m.time,
         p95: samples[Math.floor(samples.length * 0.95)],
         mean: samples.reduce((a, b) => a + b, 0) / samples.length,

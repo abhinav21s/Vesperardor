@@ -7,7 +7,7 @@ async function at(page: Page, d: number, x = 0) {
   await expect
     .poll(async () => {
       const p = await profile(page);
-      return [p.d, p.x];
+      return [p.d, Math.round(p.x * 1000) / 1000];
     })
     .toEqual([d, x]);
 }
@@ -27,15 +27,16 @@ test("threshold study", async ({ page }) => {
     page.screenshot({ path: "docs/review/" + name + ".jpg", quality: 88 });
   await page.waitForTimeout(1800);
   await shot("approach");
-  await page
-    .locator("canvas")
-    .screenshot({
-      path: "test-results/threshold.jpg",
-      quality: 85,
-      style: "aside,footer{visibility:hidden}",
-    });
+  await page.locator("canvas").screenshot({
+    path: "test-results/threshold.jpg",
+    quality: 85,
+    style: "aside,footer{visibility:hidden}",
+  });
   await page.mouse.move(400, 300);
   await page.mouse.wheel(300, 0);
+  await at(page, 0, 2.6);
+  await page.mouse.wheel(-260, 0);
+  await at(page, 0);
   await scroll(page, 4);
   await at(page, 16);
   await shot("court");
@@ -64,6 +65,8 @@ test("threshold study", async ({ page }) => {
   await at(page, 38, -3.5);
   await page.mouse.wheel(400, 0);
   await at(page, 38, 0.5);
+  await page.mouse.wheel(-50, 0);
+  await at(page, 38);
   await page.getByText("Enable sound").click();
   await page.getByText("Mute").click();
   await page.getByText("Settings").click();
@@ -139,4 +142,43 @@ test("missing district stops travel and can retry", async ({ page }) => {
   await page.mouse.move(300, 300);
   await scroll(page, 3);
   await at(page, 32);
+});
+
+test("change height, drag to look and move sideways beyond the gate", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await at(page, 0);
+  await page.mouse.move(420, 310);
+  await page.keyboard.down("Alt");
+  await page.mouse.wheel(0, -400);
+  await expect.poll(async () => (await profile(page)).lift).toBe(1);
+  await page.mouse.wheel(0, 400);
+  await page.keyboard.up("Alt");
+  await expect.poll(async () => (await profile(page)).lift).toBe(0);
+  await page.mouse.down();
+  await page.mouse.move(540, 210, { steps: 6 });
+  await page.mouse.up();
+  await expect
+    .poll(async () => (await profile(page)).pitch)
+    .toBeGreaterThan(0.35);
+  expect((await profile(page)).yaw).toBeLessThan(-0.4);
+  await at(page, 0);
+  await page.screenshot({ path: "docs/review/look.jpg" });
+  await scroll(page, 16);
+  await at(page, 64);
+  await page.mouse.wheel(-200, 0);
+  await at(page, 64, -1.4);
+  const session = await page.context().newCDPSession(page);
+  for (const [type, y] of [
+    ["touchStart", 390],
+    ["touchMove", 190],
+    ["touchEnd", 0],
+  ] as const)
+    await session.send("Input.dispatchTouchEvent", {
+      type,
+      touchPoints: y ? [{ x: 795, y }] : [],
+    });
+  await expect.poll(async () => (await profile(page)).lift).toBe(1);
+  await at(page, 64, -1.4);
 });

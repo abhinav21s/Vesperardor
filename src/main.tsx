@@ -114,8 +114,10 @@ function Controls() {
             />
           </label>
           <small>
-            Scroll or swipe to travel. At the overlook, scroll sideways or use
-            Shift + wheel.
+            Scroll to travel. Shift + wheel moves sideways. Alt + wheel raises
+            or lowers the camera. Drag to look around. On touch screens, swipe
+            sideways to move across or swipe vertically along the right edge to
+            change height.
           </small>
         </section>
       </details>
@@ -186,7 +188,18 @@ function App() {
           Loading {first.data ? "Ember Avenue" : "entrance"}…
         </footer>
       ) : (
-        <footer className="hint">Scroll or swipe to explore</footer>
+        <footer className="hint">
+          <span className="desktop">
+            Scroll to travel · Shift + wheel to move sideways
+            <br />
+            Alt + wheel for height · Drag to look around
+          </span>
+          <span className="mobile">
+            Swipe to travel or move sideways
+            <br />
+            Swipe up or down at the right edge for height
+          </span>
+        </footer>
       )}
     </>
   );

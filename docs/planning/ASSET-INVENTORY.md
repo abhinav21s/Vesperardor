@@ -83,3 +83,4 @@ Original project code and renders authored by Codex for this workspace. No exter
 | TEST-03 | src/wind.ts, three seconds of filtered random noise generated in memory on activation | No audio download. Replace with AUD-01–03 after mastering and rights review. |
 | TEST-04 | src/route.ts, src/stream.ts, public/entrance.json (48 B), public/ember-avenue.json (51 B) | Required station data per chunk. Replace with full TECH-01 manifests and calibrated clearance volumes. |
 | TEST-05 | public/threshold.jpg, 49,328 B, 900 × 540 JPEG from Playwright canvas capture | Static WebGL fallback only. Replace after art review. Six additional UI review captures in docs/review are outside runtime. |
+| TEST-06 | docs/review/look.jpg and refreshed review frames, original local Edge captures | D-014 camera evidence only. No new runtime art. |
