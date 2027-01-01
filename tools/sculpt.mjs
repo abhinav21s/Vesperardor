@@ -141,6 +141,33 @@ function studio(name) {
           [0.8, 0.18, 0.23, s * 0.57, 0.14 - i * 0.18],
         ]);
     }
+    if (name === "gardener") {
+      oval(
+        0x7a3f38,
+        0,
+        y - 0.47 * k,
+        0.825 * k,
+        0.3 * k,
+        0.059 * k,
+        0.055 * k,
+        b,
+      );
+      for (let i = 0; i < 12; i++) {
+        oval(
+          beard,
+          0.028 * sin(i * 2),
+          y + 0.025 - i * 0.049,
+          -0.134 - 0.041 * sin(i * 0.25),
+          0.072 - 0.002 * i,
+          0.065,
+          0.057,
+          b,
+        );
+        if (i % 5 === 0)
+          oval(brass, 0, y - i * 0.049, -0.16, 0.068, 0.012, 0.055, b);
+      }
+      return;
+    }
     for (let i = -5; i <= 5; i++) {
       const a = i / 5;
       sculpt(beard, [
@@ -183,6 +210,7 @@ function studio(name) {
     const mesh = new T.SkinnedMesh(g, mat);
     mesh.name = name;
     mesh.add(root);
+    mesh.updateMatrixWorld(true);
     mesh.bind(new T.Skeleton(bones));
     const scene = new T.Scene();
     scene.add(mesh);
@@ -313,8 +341,8 @@ for (const side of [-1, 1]) {
   ]);
   await save();
 }
-{
-  const { loft, face, oval, save, bone, root } = studio("weaver");
+for (const name of ["weaver", "gardener"]) {
+  const { loft, face, oval, save, bone, root } = studio(name);
   const chest = bone("chest", 0, 1, 0, root);
   loft(
     0x983e2c,
@@ -338,13 +366,67 @@ for (const side of [-1, 1]) {
     ],
     chest,
   );
+  if (name === "gardener") {
+    loft(
+      0x275458,
+      [
+        [0.082, 0.37, 0.325],
+        [0.17, 0.36, 0.315],
+        [0.56, 0.31, 0.2],
+        [0.92, 0.22, 0.14],
+      ],
+      root,
+      0.064,
+      64,
+    );
+    loft(
+      brass,
+      [
+        [0.12, 0.38, 0.338],
+        [0.158, 0.38, 0.338],
+      ],
+      root,
+      0.05,
+      64,
+    );
+    loft(
+      0x37968e,
+      [
+        [0.66, 0.357, 0.236],
+        [0.81, 0.295, 0.212],
+        [0.99, 0.257, 0.19],
+        [1.4, 0.335, 0.178],
+        [1.49, 0.155, 0.127],
+      ],
+      chest,
+      0.036,
+      48,
+      (v) => {
+        v[1] += 0.095 * v[0];
+      },
+    );
+  }
+  for (let i = -8; i <= 8; i++)
+    oval(
+      brass,
+      0.036 * i,
+      0.558,
+      0.241 * Math.sqrt(1 - (i * i) / 102),
+      0.012,
+      0.022,
+      0.013,
+      chest,
+      6,
+    );
+  for (let i = 0; i < 5; i++)
+    oval(brass, 0, 1.12 + i * 0.068, 0.165, 0.013, 0.013, 0.014, chest, 8);
   oval(skin, 0, 1.48, 0, 0.1, 0.11, 0.09, chest);
   face(1.636, 0.142, skin, hair, chest);
   oval(hair, 0, 1.73, -0.006, 0.128, 0.08, 0.14, chest);
   for (const s of [-1, 1]) {
     const leg = bone("hip" + s, s * 0.122, 0.86, 0, root),
       shin = bone("knee" + s, 0, -0.42, 0, leg),
-      arm = bone("arm" + s, s * 0.27, 1.37, 0, chest);
+      arm = bone("arm" + s, s * 0.27, 0.37, 0, chest);
     loft(
       0x313142,
       [
@@ -371,12 +453,12 @@ for (const side of [-1, 1]) {
   }
   await save();
 }
-for (const flying of [false, true]) {
-  const { loft, oval, save, bone, root } = studio(
-    flying ? "aetherwing" : "varkhen",
-  );
-  const hide = 0x34545a,
-    scute = 0x466769;
+for (const kind of ["varkhen", "aetherwing", "elder"]) {
+  const elder = kind === "elder",
+    flying = kind === "aetherwing";
+  const { loft, oval, save, bone, root } = studio(kind);
+  const hide = elder ? 0x706d92 : 0x34545a,
+    scute = elder ? 0xb0b9bc : 0x466769;
   const neck = bone("neck", 0, 1.16, 0.65, root),
     tail = bone("tail", 0, 1, -0.95, root);
   oval(hide, 0, 1.08, 0, 0.535, 0.57, 1.36, root, 24);
@@ -416,6 +498,24 @@ for (const flying of [false, true]) {
       neck,
     );
   for (const s of [-1, 1]) {
+    for (let j = 0; j < 6; j++) {
+      const y = 1.18 + j * 0.145;
+      for (let i = 0; i < 5; i++) {
+        const a = i * 0.47 - 0.78;
+        oval(
+          (i + j) % 3 ? scute : 0x587b74,
+          s * (0.48 - j * 0.045) * cos(a),
+          y + 0.028 * (i % 2),
+          0.75 + j * 0.084 + (0.51 - 0.042 * j) * sin(a),
+          0.055,
+          0.102,
+          0.09,
+          neck,
+          7,
+        );
+      }
+    }
+    oval(0x2a2523, 0.298 * s, 2.144, 1.68, 0.027, 0.052, 0.015, neck);
     oval(0xe1a343, 0.265 * s, 2.14, 1.66, 0.048, 0.059, 0.081, neck);
     loft(
       brass,
@@ -459,7 +559,67 @@ for (const flying of [false, true]) {
         ],
         thigh,
       );
+      for (let k = -1; k <= 1; k++)
+        loft(
+          0xbaa37d,
+          [
+            [0.02, 0.002, 0.01, s * 0.37 + k * 0.074, f * 0.79 + 0.395],
+            [0.069, 0.035, 0.07, s * 0.37 + k * 0.074, f * 0.79 + 0.29],
+            [0.12, 0.021, 0.069, s * 0.37 + k * 0.074, f * 0.79 + 0.22],
+          ],
+          foot,
+          0,
+          8,
+        );
       oval(shade, s * 0.37, 0.095, f * 0.79 + 0.069, 0.142, 0.095, 0.24, foot);
+    }
+    if (elder) {
+      const wing = bone("mantle" + s, s * 0.37, 1.36, 0, root);
+      for (let j = 0; j < 6; j++) {
+        const a = j * 0.07;
+        loft(
+          j % 2 ? 0x405876 : 0x616887,
+          [
+            [1.02 + j * 0.14, 0.018, 0.016, s * (0.55 + a), -2.52 + j * 0.24],
+            [1.22 + j * 0.13, 0.092, 0.95, s * (0.57 + a), -0.9],
+            [1.51 + j * 0.095, 0.16, 1.05, s * (0.46 + a), -0.51],
+            [1.71 + j * 0.103, 0.072, 0.31, s * (0.43 + a), 0.13],
+            [1.93 + j * 0.083, 0.005, 0.01, s * (0.41 + a), -0.24],
+          ],
+          wing,
+          0.071,
+          18,
+        );
+      }
+      for (let j = 0; j < 4; j++) {
+        const x = s * (0.26 + j * 0.018);
+        loft(
+          0xcabfa7,
+          [
+            [1.91 + j * 0.097, 0.09, 0.18, x, 1.49],
+            [2.03 + j * 0.127, 0.103, 0.14, x * 1.7, 1.14],
+            [2.07 + j * 0.19, 0.071, 0.1, x * 2.1, 0.78],
+            [2.13 + j * 0.26, 0.005, 0.008, x * 2.52, 0.42],
+          ],
+          neck,
+          0.09,
+          16,
+        );
+      }
+      for (let i = 0; i < 12; i++) {
+        const a = i * 0.056;
+        oval(
+          i % 2 ? 0xe9d1aa : scute,
+          s * (0.3 - 0.14 * a),
+          2.21 - 0.16 * a,
+          1.47 + a,
+          0.044,
+          0.072,
+          0.063,
+          neck,
+          10,
+        );
+      }
     }
     if (flying) {
       const wing = bone("wing" + s, s * 0.37, 1.36, 0, root);
@@ -483,14 +643,14 @@ for (const flying of [false, true]) {
         24,
         (p) => {
           const [h, u, z] = p;
-          p[0] = s * (0.3 + u);
-          p[1] = 1.4 + h + 0.41 * sin(u * 1.6);
+          p[0] = s * (0.3 + u * 1.39);
+          p[1] = 1.4 + h + 0.56 * sin(u * 1.6);
           p[2] = z + 0.34 - u * 0.39;
         },
       );
     }
   }
-  if (!flying) {
+  if (!flying && !elder) {
     oval(0x874339, 0, 1.528, 0, 0.51, 0.18, 0.49);
     bone("saddle", 0, 1.65, 0, root);
   }

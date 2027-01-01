@@ -1,3 +1,5 @@
+import { City } from "./city";
+import { level } from "./geography";
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as T from "three";
@@ -5,7 +7,10 @@ import { Travel, gesture, opening } from "./route";
 import { avenue } from "./study";
 import { exterior, tunnel, leaf } from "./exterior";
 import { weather } from "./surface";
-import { Fire, Cloth, Sky } from "./elements";
+import { Fire, type Hearth } from "./fire";
+import { escarpment } from "./geology";
+import { ribs, vaultWidth } from "./exterior";
+import { Cloth, Sky } from "./elements";
 import { Population, type Cast } from "./cast";
 import { duration, sequence } from "./sequence";
 
@@ -100,6 +105,23 @@ export function World({
   travel: Travel;
 }) {
   const gl = useThree((s) => s.gl);
+  const cliffs = useMemo(() => escarpment(cast.cliff), [cast]);
+  const fires = useMemo(
+    () =>
+      [-1, 1].flatMap((s) =>
+        first.map((z) => [s * 5.14, 22.49, z, 1.12] as Hearth),
+      ),
+    [first],
+  );
+  const torch = useMemo(
+    () =>
+      [-1, 1].flatMap((s) =>
+        ribs.map(
+          (i) => [s * (vaultWidth(i) - 1.31), 2.1, -i - 0.5, 0.82] as Hearth,
+        ),
+      ),
+    [],
+  );
   const hall = useMemo(() => exterior(first), [first]);
   const city = useMemo(() => next && weather(avenue(next)), [next]);
   const doors = useMemo(() => [leaf(-1), leaf(1)], []);
@@ -137,21 +159,36 @@ export function World({
       reveal = smooth(d, 54, 66);
     outdoors.current.visible = d < 36;
     passage.visible = d < 69;
-    if (city) city.visible = d > 44;
+    const s = travel.station;
+    if (city) city.visible = d > 44 && s < 210;
+    const secret = smooth(s, 374, 393) - smooth(s, 440, 458);
+    const lake = smooth(s, 440, 458) - smooth(s, 556, 591);
+    const treeView = smooth(s, 450, 458) - smooth(s, 464, 477);
+    const later = smooth(s, 64, 100);
     const fog = scene.fog as T.Fog;
     fog.near = 10 - 8 * inside + 7 * reveal;
     const shade = smooth(d, 20, 32);
-    fog.far = 136 - 112 * shade + 154 * reveal;
+    fog.far = 136 - 112 * shade + 154 * reveal - 85 * later - 63 * secret;
     fog.color
       .set(0xc78473)
       .lerp(new T.Color(0x19131a), shade)
-      .lerp(new T.Color(0x684859), reveal);
+      .lerp(new T.Color(0x544e65), reveal)
+      .lerp(new T.Color(0x161526), secret)
+      .lerp(new T.Color(0x418a99), lake);
     (scene.background as T.Color).copy(fog.color);
-    sun.current.target.position.z = -80 * reveal;
+    sun.current.target.position.set(
+      camera.position.x,
+      level(s),
+      T.MathUtils.lerp(0, camera.position.z - 21, reveal),
+    );
     sun.current.target.updateMatrixWorld();
-    sun.current.position.z = 24 - 80 * reveal;
-    sun.current.intensity = 3.4 * (1 - inside) + 1.8 * reveal;
-    ambient.current.intensity = 1.62 - 1.41 * inside + 0.98 * reveal;
+    sun.current.position.z = 24 + sun.current.target.position.z;
+    sun.current.position.x = camera.position.x - 38;
+    sun.current.intensity = 3.4 * (1 - inside) + 2.1 * reveal - 1.86 * secret;
+    ambient.current.intensity =
+      1.62 - 1.41 * inside + 2.22 * reveal - 1.97 * secret;
+    ambient.current.color.set(0xffeeee).lerp(new T.Color(0x8beaff), lake);
+    lamp.current.color.set(0xff993f).lerp(new T.Color(0x89faff), lake);
     const tilt = reduced
       ? 0
       : 0.16 +
@@ -160,18 +197,35 @@ export function World({
         0.47 * smooth(d, 28, 35) +
         0.56 * smooth(d, 55, 64) -
         0.14 * smooth(d, 64, 70) +
-        0.12 * smooth(d, 77, 88);
+        0.12 * smooth(d, 77, 88) -
+        0.06 * later +
+        0.75 * Math.atan((level(s + 2) - level(s - 2)) / 4);
     camera.rotation.set(
-      tilt + travel.pitch + (reduced ? 0 : travel.height * 0.23),
-      travel.yaw + 0.31 * approach,
+      tilt +
+        0.21 * treeView +
+        travel.pitch +
+        (reduced ? 0 : travel.height * 0.23),
+      travel.bearing -
+        0.53 * treeView -
+        0.53 * smooth(s, 698, 715) +
+        travel.yaw +
+        0.31 * approach,
       0,
       "YXZ",
     );
     const gap = intro ? cue.opening : opening(d);
     doors.forEach((o, i) => (o.position.x = (i ? 1 : -1) * 4.35 * gap));
-    lamp.current.position.set(0, camera.position.y + 2, camera.position.z - 3);
+    lamp.current.position.set(
+      camera.position.x - Math.sin(travel.bearing) * 3,
+      camera.position.y + 2,
+      camera.position.z - Math.cos(travel.bearing) * 3,
+    );
     lamp.current.intensity =
-      60 + 80 * inside + (reduced ? 0 : 4 * Math.sin(m.time * 3));
+      60 +
+      80 * inside -
+      78 * reveal +
+      7 * secret +
+      (reduced ? 0 : 4 * Math.sin(m.time * 3));
     m.frames.push(delta * 1000);
     if (m.frames.length > 240) m.frames.shift();
     if (m.time - m.last > 0.25) {
@@ -179,6 +233,9 @@ export function World({
       const samples = [...m.frames].sort((a, b) => a - b);
       gl.domElement.dataset.profile = JSON.stringify({
         d,
+        station: s,
+        district: travel.district,
+        branch: travel.branch,
         intro,
         seconds: timer.current,
         gap,
@@ -233,18 +290,34 @@ export function World({
         />
       ))}
       <Model object={passage} />
+      <group position={[0, 20, -8]} rotation-x={-Math.atan2(16, 30)}>
+        <Fire sites={torch} />
+        {torch
+          .filter((_, i) => [1, 3, 9, 12].includes(i))
+          .map(([x, y, z], i) => (
+            <pointLight
+              key={i}
+              position={[x, y + 0.63, z]}
+              color="#ff983c"
+              intensity={105}
+              distance={10}
+            />
+          ))}
+      </group>
       <group ref={outdoors}>
         <Sky />
         <Model object={hall} />
         <primitive object={cast.watcher} position={[-10.7, 21.84, -3]} />
         <primitive object={cast.keeper} position={[10.7, 21.84, -3]} />
-        <Fire stations={first} />
+        <primitive object={cliffs} />
+        <Fire sites={fires} />
         {doors.map((o) => (
           <Model key={o.uuid} object={o} />
         ))}
       </group>
       {city && next && (
         <>
+          <City travel={travel} cast={cast} />
           <Model object={city} />
           <Cloth stations={next} />
         </>

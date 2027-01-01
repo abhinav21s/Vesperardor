@@ -123,8 +123,10 @@ test("all exported models carry indexed geometry and required joints", () => {
     watcher: 1,
     keeper: 1,
     weaver: 8,
+    gardener: 8,
     varkhen: 12,
     aetherwing: 13,
+    elder: 13,
   })) {
     const bytes = readFileSync("public/" + name + ".glb");
     assert.equal(bytes.toString("ascii", 0, 4), "glTF");
@@ -143,5 +145,86 @@ test("all exported models carry indexed geometry and required joints", () => {
       "TEXCOORD_0",
     ])
       assert.ok(key in mesh.attributes);
+  }
+});
+
+import { cityStart, limit } from "../src/route";
+import {
+  cityPoint,
+  level,
+  stops,
+  zone,
+  width,
+  endStation,
+} from "../src/geography";
+import { terraces } from "../src/terraces";
+import { Raycaster } from "three";
+test("both galleries have unbroken floors at both lateral limits across the lake and return", () => {
+  const deck = terraces();
+  const ray = new Raycaster();
+  for (const [id, c, y] of stops) {
+    assert.equal(zone(c), id);
+    assert.equal(level(c), y);
+  }
+  for (const branch of [-1, 1])
+    for (const side of [-1, 1]) {
+      for (let s = 96.05; s < endStation; s += 0.42) {
+        const point = cityPoint(s, width(s) * side, branch);
+        point.y += 1;
+        ray.set(point, new Vector3(0, -1, 0));
+        assert.ok(
+          ray
+            .intersectObject(deck)
+            .some((hit) => Math.abs(hit.distance - 1) < 0.06),
+          "Missing floor at " + s,
+        );
+      }
+    }
+});
+test("the fork locks on entry, reverses down the chosen path and returns to the palace", () => {
+  for (const branch of [-1, 1]) {
+    const t = new Travel(),
+      p = new Vector3();
+    t.ready = true;
+    function go(s: number) {
+      t.move({ horizontal: false, meters: s - 72 + cityStart - t.goal });
+      for (let i = 0; i < 130; i++) t.tick(1 / 60, p);
+    }
+    go(401);
+    t.move(gesture(100 * branch, 0));
+    go(432);
+    assert.equal(t.branch, branch);
+    assert.ok(branch * p.x >= 6);
+    t.move(gesture(-100 * branch, 0));
+    go(800);
+    assert.equal(t.distance, limit);
+    assert.ok(Math.abs(p.x - 40) < 0.001);
+    assert.equal(t.district, "royal-palace");
+    assert.equal(t.bearing, -Math.PI);
+    go(432);
+    assert.equal(p.x, 6 * branch);
+    go(72);
+    assert.ok(Math.abs(p.z + 72) < 0.001);
+  }
+});
+
+import { buildZone } from "../src/districts";
+import { Mesh } from "three";
+test("static district vertices keep clear of the camera envelope in both galleries", () => {
+  for (const [id, c, y] of stops) {
+    const { object } = buildZone(id);
+    object.traverse((mesh) => {
+      if (!(mesh instanceof Mesh)) return;
+      const p = mesh.geometry.getAttribute("position");
+      for (let i = 0; i < p.count; i++) {
+        const s = c - p.getZ(i);
+        const h = y + p.getY(i) - level(s);
+        if (h < 0.75 || h > 3.42) continue;
+        const x = Math.abs(p.getX(i)),
+          mid = cityPoint(s, 0, 1).x;
+        if (Math.abs(x - mid) < width(s) + 0.18)
+          assert.fail(id + " obstruction at " + [x, h, s].join(","));
+      }
+    });
   }
 });

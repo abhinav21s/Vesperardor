@@ -2,7 +2,7 @@
 
 ## Current state
 
-**Working scale prototype, 2027-01-01.** Phase 0 remains open for art review. Foundation and navigation work below exercises the blockout under the first-session instructions. No production asset approvals or deployment.
+**Connected district prototype, 2027-01-01.** The [latest brief](../step-impl.md) extends the study through the lake and back to the palace. Phase 0 art approval and Phase 3 visual quality remain open. No production asset approvals or deployment.
 
 ## Milestone status
 
@@ -10,17 +10,17 @@
 |---|---|---|
 | 0 — Preproduction | Scale study ready for review | Concept/scale/asset availability review |
 | 1 — Engine foundation | Prototype tested | Extend resource and fallback tests |
-| 2 — Navigation/streaming | Two-chunk prototype tested | Curved junctions, eviction and device tests |
+| 2 — Navigation/streaming | Connected route and fork tested | Network streaming, eviction and device tests |
 | 3 — Entrance vertical slice | Exterior and animation study in review | Actual walkthrough and measured profile |
-| 4 — Population/creatures | Not started | Rig/animation and performance review |
-| 5 — Living city | Not started | Connected district walk-through |
-| 6 — Sanctuary/temple/palace | Not started | Visual/functional review |
-| 7 — Hidden world/return | Not started | Two branch test and complete return |
+| 4 — Population/creatures | Seven GLB studies | Rig/animation and performance review |
+| 5 — Living city | Traversable study | Complete side streets and performances |
+| 6 — Sanctuary/temple/palace | Traversable study | Visual/functional review |
+| 7 — Hidden world/return | Both paths and return in review | Creature, lake and skyline review |
 | 8 — Release/refinement | Not started | Test matrix, provenance, profile, deployment |
 
 ## Next action
 
-Review the scale and framing sheet below, refine the guardian silhouettes, approve material swatches and model turnarounds, then validate the first Blender-to-compressed-GLB export in place. Keep the polished slice gate open.
+Finish the Phase 3 entrance benchmark, especially guardian sculpting, distinct volcanic strata, cast animation and lighting. Profile the assembly cost at the market and homes before increasing detail further.
 
 ## Work log template (append per milestone/session)
 
@@ -82,3 +82,17 @@ npm run lint, npm test (7/7), strict build (large JS warning) and npm run e2e (3
 - npm run lint, npm test (9/9), strict npm run build and npm run e2e -- --reporter=line (4/4) passed. Vite warns about a 1.21 MB minified JS chunk, 339.98 kB gzip. Checks cover model structure, passage and lane clearance, natural handoff, skip, reduced motion, separate JSON and GLB retries, context loss, sound UI, stopping and reversing, wheel, drag and emulated touch. Fixed arc length rounding and waited for damping in the drag assertion. git diff --check passed for implementation files excluding the user's CRLF brief.
 - Local cold transfer 1,225,486 B. Headless Edge 159, Windows Intel UHD Graphics via D3D11, low preset stationary at route metre 92, 585 × 351 buffer. Rolling 240 frames averaged 6.94 ms, p95 7.70 ms, 12 calls, 79,396 triangles, 19 geometries and 12 textures. No full-route GPU timing or measured memory. Other browsers, physical touch and high preset unverified.
 - Original orchestral take could not be saved locally by the Sound helper. No score was integrated or auditioned. Wind remains temporary. The real-time scene is unfinished. Next refine the cliff and guardian sculpts, materials, wing and walk cycles, rider attachment, district streaming and lighting before expanding beyond this slice.
+
+
+## 2027-01-01 · Connected city and hidden route · development review
+
+[Brief](../step-impl.md) · [D-016](DECISIONS.md) · [Asset sources](ASSET-INVENTORY.md) · [Review directory](../review/)
+
+- Changed README, docs 03 and 07, these three planning logs, .gitignore, package.json and lock, tools/{sculpt.mjs,import-stone.py,stone.mjs}, public/{weaver,gardener,varkhen,aetherwing,elder}.glb, public/stone, src/{geography,geology,districts,terraces,exterior,route,study,surface}.ts, src/{city,world,cast,fire,lake,elements}.tsx, tests/{core.test,world.spec}.ts and docs/review JPGs. The user's changes to step-impl remain intact.
+- The [approach](../review/approach.jpg) and [gate](../review/court.jpg) now use a simplified scanned cliff, structural pillars and animated fire. Compared against the [concept](../review/concept.webp), the entrance has stronger surface detail and scale. Repaired quantization overflow and daylight behind the statues. The [descent](../review/descent.jpg) has changing widths, arches, inscriptions, relief and torchlight. The guardians still have stiff hands, simplified faces and matching silhouettes.
+- The [overlook](../review/overlook.jpg) and [street](../review/street.jpg) lead under a crossing to the [market](../review/marketplace.jpg), [home](../review/sitting-room.jpg), [recreation](../review/recreation.jpg), [workshops](../review/artisans.jpg), [crops](../review/gardens.jpg) and [transport](../review/transportation.jpg). Corrected the arm joint offset and broken irrigation surface after the first captures. The public spine still looks too straight. Facade lighting, foliage, faces, hand contact, rider seating and motion loops need closer work.
+- The [nesting grounds](../review/dragon-sanctuary.jpg), [temple](../review/ancient-temple.jpg), [throne hall](../review/royal-palace.jpg) and [council](../review/council.jpg) precede the [secret chamber](../review/secret-chamber.jpg). The [left](../review/forbidden-passages.jpg) and [right](../review/ruin-gallery.jpg) galleries merge in the [Forgotten Realm](../review/forgotten-realm.jpg). A physical [lake bend](../review/lake-bend.jpg) and [ascent](../review/ascent.jpg) lead to the [balcony](../review/final-overlook.jpg). Moved the cliff that blocked the final view. Palace rooms, civic activity, species diversity, vistas, age variation, tree and water effects are preliminary. Some adjoining spaces are views only.
+- Headless Edge 159 on Windows via ANGLE Intel UHD Graphics D3D11. Local cold preview transfer 4,097,126 B in the full browser run. Low preset at route distance 92, 585 × 351 drawing buffer, last 240 intervals averaged 9.95 ms, p95 13.3 ms, 34 calls, 258,262 triangles, 51 geometries and 24 textures. Medium route samples exceeded the 16.7 ms desktop target in several areas, including 40.8 ms at the market. These rolling intervals include movement and construction. No GPU timings, memory bytes, sustained load, mobile hardware, Firefox, Safari, audio listening or high-preset assessment.
+- Remaining production work includes hero model and material passes, regional rooms and side lanes, lightmaps, real district file streaming, animation cleanup, original soundtrack and ambient sound. The existing wind is unchanged. No visual signoff or deployment.
+- Verification passed npm run lint, npm test (12/12), npm run build including strict TypeScript, and npm run e2e -- --reporter=line (5/5 in 2 minutes). Vite flagged the roughly 1.23 MB minified JS bundle. After the full run, the new static vertex check caught a council table corner at the lowest eye height. Narrowed the exit earlier, moved intersecting pillars, supported the lake ruins and adjusted the Elder pose and waterfall ledge. Repeated lint, unit tests, build and the affected connected browser test with a lowest-height council return (1/1, 55 seconds). The final market p95 was 37.2 ms, the council 16.5 ms, the lake bend 19.4 ms and the balcony 16.6 ms. The vertex and floor checks do not establish complete triangle-level or moving-actor clearance.
+- 29 review JPGs cover the intro, near and distant views, height/drag and horizontal travel, districts, both branches and the return. The browser checks also cover stopping, rapid reversal, reduced motion, wheel, simulated touch, skip, retries and context loss. See the [Elder](../review/elder.jpg) and [lake exit](../review/return-passage.jpg). Further refine limb placement, tree crown detail, distant rock seams and the visible masonry around the return. git diff --check excludes the user-edited brief.

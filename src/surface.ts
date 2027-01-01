@@ -61,6 +61,36 @@ function mineral() {
     roughnessMap: tex("rough"),
   };
 }
+const photometry = new Map<
+  string,
+  {
+    map: T.Texture;
+    normalMap: T.Texture;
+    aoMap: T.Texture;
+    roughnessMap: T.Texture;
+  }
+>();
+export async function stoneMaps() {
+  const loader = new T.TextureLoader();
+  await Promise.all(
+    ["rock_face", "monastery_stone_floor", "byzantine_stone_wall"].map(
+      async (name) => {
+        if (photometry.has(name)) return;
+        const [map, normalMap, arm] = await Promise.all(
+          ["Diffuse", "nor_gl", "arm"].map((k) =>
+            loader.loadAsync("/stone/" + name + "_" + k + ".webp"),
+          ),
+        );
+        for (const t of [map, normalMap, arm]) {
+          t.wrapS = t.wrapT = T.RepeatWrapping;
+          t.anisotropy = 4;
+        }
+        map.colorSpace = T.SRGBColorSpace;
+        photometry.set(name, { map, normalMap, aoMap: arm, roughnessMap: arm });
+      },
+    ),
+  );
+}
 let atlas: ReturnType<typeof mineral> | undefined;
 export function weather<TModel extends T.Object3D>(group: TModel) {
   atlas ??= mineral();
@@ -70,7 +100,16 @@ export function weather<TModel extends T.Object3D>(group: TModel) {
       !(o.material instanceof T.MeshStandardMaterial)
     )
       return;
-    Object.assign(o.material, atlas);
+    const maps = photometry.get(o.name);
+    Object.assign(o.material, maps ?? atlas);
+    if (maps) {
+      o.material.color.setRGB(2.1, 2.12, 2.28);
+      o.material.aoMapIntensity = 1.2;
+    }
+    if (o.name === "metal") {
+      o.material.metalness = 0.51;
+      o.material.roughness = 0.47;
+    }
     o.castShadow = true;
     o.receiveShadow = true;
   });

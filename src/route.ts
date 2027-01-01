@@ -1,3 +1,4 @@
+import { cityPoint, endStation, width, heading, zone, fork } from "./geography";
 import { Vector3, LineCurve3, MathUtils as M } from "three";
 
 const nodes = {
@@ -72,9 +73,10 @@ export function gesture(
   };
 }
 export const junction = graph[0].length + graph[1].length;
-const limit = graph
+export const cityStart = graph
   .filter((e) => e.axis === "y")
   .reduce((a, b) => a + b.length, 0);
+export const limit = cityStart + endStation - 72;
 function ease(a: number, b: number, dt: number) {
   const v = M.damp(a, b, 12, dt);
   return Math.abs(b - v) < 0.001 ? b : v;
@@ -83,6 +85,7 @@ function ease(a: number, b: number, dt: number) {
 // Keep clear of the braziers, open gate jambs and moving mount lane.
 // The terrace widens to the authored west/east endpoints.
 export function halfWidth(d: number) {
+  if (d > cityStart) return width(72 + d - cityStart);
   const terrace = graph[4].length;
   return (
     2.6 +
@@ -92,6 +95,14 @@ export function halfWidth(d: number) {
 }
 export class Travel {
   distance = 0;
+  branch = -1;
+  bearing = 0;
+  get station() {
+    return this.distance - cityStart + 72;
+  }
+  get district() {
+    return this.distance < junction ? "entrance" : zone(this.station);
+  }
   goal = 0;
   side = 0;
   private lane = 0;
@@ -104,6 +115,9 @@ export class Travel {
   private targetPitch = 0;
   ready = false;
   move({ horizontal, meters }: ReturnType<typeof gesture>) {
+    if (horizontal && this.station >= 396 && this.station <= 407 && meters) {
+      this.branch = Math.sign(meters);
+    }
     if (horizontal) {
       this.desiredLane = M.clamp(
         this.desiredLane + meters / halfWidth(this.distance),
@@ -130,6 +144,15 @@ export class Travel {
     this.height = ease(this.height, this.desiredHeight, dt);
     this.yaw = ease(this.yaw, this.targetYaw, dt);
     this.pitch = ease(this.pitch, this.targetPitch, dt);
+    const s = this.station;
+    this.bearing =
+      -heading(s) -
+      Math.atan(((fork(s + 0.2) - fork(s - 0.2)) * this.branch) / 0.4);
+    if (this.distance > cityStart) {
+      cityPoint(s, this.side, this.branch, point);
+      point.y += 1.7 + this.height;
+      return point;
+    }
     let d = this.distance;
     for (const e of graph) {
       if (e.axis !== "y") continue;

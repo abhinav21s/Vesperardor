@@ -4,15 +4,21 @@ import { useFrame } from "@react-three/fiber";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { clone } from "three/addons/utils/SkeletonUtils.js";
-import { weather } from "./surface";
+import { cliffAsset } from "./geology";
+import { weather, stoneMaps } from "./surface";
 export const names = [
   "watcher",
   "keeper",
   "weaver",
+  "gardener",
   "varkhen",
   "aetherwing",
+  "elder",
 ] as const;
-export type Cast = Record<(typeof names)[number], T.Group>;
+export type Cast = Record<(typeof names)[number], T.Group> & {
+  cliff: T.Mesh;
+  distant: T.Mesh;
+};
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 export function disposeModel(group: T.Object3D) {
   group.traverse((o) => {
@@ -30,6 +36,19 @@ export async function loadCast(signal: AbortSignal) {
     () => Object.values(models).forEach(disposeModel),
     { once: true },
   );
+  await Promise.all([
+    stoneMaps(),
+    cliffAsset(signal, true).then((c) => {
+      if (signal.aborted) disposeModel(c);
+      else models.distant = c;
+    }),
+    cliffAsset(signal).then((c) => {
+      if (signal.aborted) disposeModel(c);
+      else models.cliff = c;
+    }),
+  ]);
+  if (signal.aborted) return models;
+  models.distant.material = models.cliff.material;
   await Promise.all(
     names.map(async (name) => {
       const response = await fetch("/" + name + ".glb", { signal });
@@ -42,15 +61,7 @@ export async function loadCast(signal: AbortSignal) {
         disposeModel(scene);
         return;
       }
-      if (name === "keeper" || name === "watcher") weather(scene);
-      else
-        scene.traverse((o) => {
-          if (o instanceof T.Mesh) {
-            o.castShadow = true;
-            o.receiveShadow = true;
-          }
-        });
-      models[name] = scene;
+      models[name] = weather(scene);
     }),
   );
   return models;
@@ -58,7 +69,7 @@ export async function loadCast(signal: AbortSignal) {
 function joint(group: T.Object3D, id: string) {
   return group.getObjectByName(id)!;
 }
-function dressed(source: T.Group, cloth: number, blond: boolean) {
+export function dressed(source: T.Group, cloth: number, blond: boolean) {
   const copy = clone(source);
   copy.traverse((o) => {
     if (!(o instanceof T.SkinnedMesh)) return;
@@ -112,20 +123,24 @@ export function Population({ cast }: { cast: Cast }) {
     const outside = camera.position.z > -9;
     aetherwing.visible = outside;
     if (outside) {
-      const a = 0.15 * t;
+      const a = 0.14 * t - 0.42;
       aetherwing.position.set(
         -34 + 29 * sin(a),
-        37 + 2 * cos(a * 2),
-        -6 + 15 * cos(a),
+        39 + 4 * cos(a * 2),
+        12 + 9 * cos(a),
       );
       aetherwing.rotation.y = Math.PI / 2 + a;
-      aetherwing.scale.setScalar(1.8);
+      aetherwing.scale.setScalar(1.12);
+      aetherwing.rotation.z = 0.24 * cos(a);
       for (const s of [-1, 1])
         joint(aetherwing, "wing" + s).rotation.z =
-          s * (0.1 + 0.41 * sin(t * 2.7));
+          s * (0.16 + 0.51 * sin(t * 2.2) * (0.55 + 0.45 * cos(t * 0.71)));
+      for (const s of [-1, 1])
+        for (const f of [-1, 1])
+          joint(aetherwing, "haunch" + s + "f" + f).rotation.x = 1.22;
       joint(aetherwing, "tail").rotation.y = 0.23 * sin(t * 2);
     }
-    varkhen.visible = camera.position.z < -27;
+    varkhen.visible = camera.position.z < -27 && camera.position.z > -120;
     people.forEach((p) => (p.visible = varkhen.visible));
     if (!varkhen.visible) return;
     for (const [i, o] of [...people, varkhen].entries()) {

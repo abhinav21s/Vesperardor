@@ -100,3 +100,30 @@ All rows are authored studies for review, pending production approval. Codex gen
 | docs/review/concept.png and concept.webp | review only | — | OpenAI ImageGen original exterior study and WebP copy. Never loaded by the app |
 
 TEST-01 entrance, TEST-02 primitive figures and TEST-05 static fallback are retired from rendering. TEST-01 avenue still uses simplified architectural masses. TEST-03 temporary wind remains. TEST-04 layout files and route changed under D-015. Review captures are test output. No production-approved models, sound masters, vegetation, waterfall or interior packages in this pass.
+
+
+## D-016 · Connected study · 2027-01-01
+
+Current runtime files supersede the earlier study counts. All are development assets. The seven skin files use original [section profiles](../../tools/sculpt.mjs), Meshopt and runtime joints. Sizes are on-disk bytes.
+
+| Runtime file | Bytes | Triangles | Notes |
+|---|---:|---:|---|
+| public/watcher.glb and keeper.glb | 256440 and 256436 | 13576 each | Existing guardians, one static root |
+| public/weaver.glb | 177984 | 10016 | 8 joints, corrected shoulder pivots, trims, rider variant |
+| public/gardener.glb | 211972 | 11800 | 8 joints, layered dress and braid |
+| public/varkhen.glb | 239752 | 13696 | 12 joints, saddle, neck plates and claws |
+| public/aetherwing.glb | 250184 | 14368 | 13 joints, extended wings |
+| public/elder.glb | 357864 | 19840 | 13 joints, horn crown, mantle and resting pose, shares base anatomy |
+| public/stone/basalt.glb and basalt-far.glb | 512156 and 31084 | 15087 and 2452 | Simplified [Coastal Cliff 02](https://polyhaven.com/a/coastal_cliff_02), second mesh reuses near textures |
+
+All four sources in public/stone are Poly Haven [CC0 assets](https://polyhaven.com/license). The cliff is a coastal formation used for scale and erosion detail. Its filename describes the intended setting. Each surface has 1K WebP diffuse, OpenGL normal and packed AO/roughness/metallic maps, in that order.
+
+| Source and public/stone prefix | Bytes per map |
+|---|---|
+| [rock_face](https://polyhaven.com/a/rock_face) | 121438, 261106, 25366 |
+| [monastery_stone_floor](https://polyhaven.com/a/monastery_stone_floor) | 157596, 224886, 60152 |
+| [byzantine_stone_wall](https://polyhaven.com/a/byzantine_stone_wall) | 275706, 266478, 50688 |
+
+Optional offline preparation uses Python 3 to run [tools/import-stone.py](../../tools/import-stone.py) with network access. Then run **node tools/stone.mjs** with FFmpeg on PATH. Source downloads stay in the ignored tools/stone-source directory. Hosting serves local derivatives only.
+
+Original runtime meshes and effects live in src/{districts,terraces,geology,study,exterior,surface}.ts and src/{city,fire,lake,elements}.tsx. Review JPGs are local Playwright output only. Pending assets include hero guardian refinements, volcanic wall variants, regional architecture and furniture, finished clothing/skin textures, work and gait clips, distinct non-mount species including Aquarak, baked indirect lightmaps, mature vegetation, score and environmental audio. No audio changes this session.

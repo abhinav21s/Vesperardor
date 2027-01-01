@@ -28,6 +28,8 @@ The following layout is an authored proposal to be block-tested and refined, not
 
 The default forward journey is exterior causeway → mountain gate → underground passage → overlook → avenue → market → residential → recreation → artisans → gardens → transportation → sanctuary → temple → palace → secret chamber → forbidden passages → Forgotten Realm → return → palace courtyard/final overlook. Horizontal branches add adjacent lanes, courtyards and interiors; the route graph may revisit junctions. A single connected spatial world is required even when chunks stream separately.
 
+The [connected study](../src/geography.ts) follows this order with 32 m between district centers, an eastward turn around the lake and a second, rising path to the palace balcony. The public districts presently share a straight spine. The diagram's additional lateral links and full palace program remain goals. See [D-016](planning/DECISIONS.md).
+
 ## District connections
 
 | District ID | Main outgoing progression | Lateral connections / views |

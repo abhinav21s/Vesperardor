@@ -68,3 +68,12 @@ User requested left/right and up/down camera movement beyond forward/back. Super
 | 98.4 | (0, 1.7, −72) | Current end |
 
 Blender was unavailable. Use reproducible original lofted meshes, GLTFExporter, glTF Transform and Meshopt for this pass. Runtime joint rotations drive the skins. Architecture uses merged surfaces, an instanced flame mesh, moving cloth, shared procedural material maps and directional shadows. The five small GLBs are loaded as one required set with abort and retry. Future production exports need artist review, per-district residency, multiple LODs and dedicated material maps.
+
+
+## D-016 · 2027-01-01 · Connected district study
+
+The user revised [step-impl](../step-impl.md) to request all districts alongside the entrance reconstruction. Extend the working route in geography order now. Keep the Phase 3 production gate open. Scope, spacing and residency below are implementation choices pending visual and performance review.
+
+- D-015's former endpoint is now the handoff to the city spine at station 72. [Geography](../../src/geography.ts) owns route centers and levels. The route and ground mesh sample the same function. Horizontal bounds open into the residential sitting rooms and palace bays. The concealed disk panels slide from station 377 to 385 before the crossing at 386. The branch locks after 407, rejoins at 457 and stays selected for reverse. The 20 m radius return bend leads to a ramp and the balcony at (40, 13, −355).
+- The two JSON layouts still control startup. Additional districts use typed local definitions. The runtime constructs their static meshes within 112 m of the sampled camera position and releases them beyond that radius. Near people and the denser cliff appear within 37 m. The floor, original approach resources and shared models remain resident. This saves render work but does not provide per-district network streaming. Revisit residency and visible transitions before release.
+- Use a licensed cliff scan as an interim geological source and Poly Haven material sets. The environment still needs volcanic art direction. Bake a limited static fire contribution into vertex colors when assembling the district. The remaining light uses material AO and dynamic lights. Authored indirect lightmaps, KTX2 and final sculpt/animation work remain open.

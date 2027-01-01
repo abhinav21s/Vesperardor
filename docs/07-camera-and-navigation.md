@@ -6,9 +6,11 @@ The visitor is a camera, not a character. Vertical scroll advances/reverses forw
 
 A natural small camera turn, upward reveal, downward descent or lateral pan may be authored along a route. The visitor never needs to manually rotate the camera. Do not force continuing movement after a stop. Reduced-motion mode shortens and softens transitions, avoids dramatic tilts and provides stable horizon; avoid camera bob and fast rotation.
 
-### Entrance and avenue prototype controls
+### Connected prototype controls
 
 Scroll to travel forward and back. Scroll horizontally or hold Shift while scrolling to move sideways anywhere. Hold Alt and scroll up or down to raise or lower the camera. Drag with the left mouse button to look around. On touch screens, swipe vertically to travel, sideways to move across, or vertically in the rightmost fifth to adjust height.
+
+The [current route](../src/geography.ts) has wider lateral bounds in the homes and the palace. At stations 396–407, horizontal input also chooses the left reptile gallery or right ruins gallery. Left is the default. The choice persists while crossing and reversing. The paths rejoin at station 457 and the lake bend turns the route toward the east balcony. See [D-016](planning/DECISIONS.md).
 
 Travel follows the same lateral fraction of the available width through transitions. Mouse drag changes orientation only. Optional height and viewing adjustments are bounded and require no extra controls for the default tour.
 

@@ -202,3 +202,112 @@ test("required GLB failure can recover with reduced motion", async ({
   await at(page, 64);
   expect((await profile(page)).intro).toBe(false);
 });
+
+import { stops, endStation, straight } from "../src/geography";
+test("connected districts, fork, reverse and palace return", async ({
+  page,
+}) => {
+  test.setTimeout(200000);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await at(page, 64);
+  await page.mouse.move(410, 290);
+  async function travel(station: number, name?: string) {
+    const meters = station - (await profile(page)).station;
+    await page.locator("canvas").evaluate((el, delta) => {
+      while (Math.abs(delta) > 0.0001) {
+        const n = Math.max(-4, Math.min(4, delta));
+        el.dispatchEvent(
+          new WheelEvent("wheel", { deltaY: n * 100, cancelable: true }),
+        );
+        delta -= n;
+      }
+    }, meters);
+    await expect
+      .poll(async () => Math.abs((await profile(page)).station - station), {
+        timeout: 12500,
+      })
+      .toBeLessThan(0.0001);
+    if (name) {
+      await page.screenshot({
+        path: "docs/review/" + name + ".jpg",
+        quality: 89,
+      });
+      const p = await profile(page);
+      console.log(
+        name,
+        p.district,
+        p.p95,
+        p.calls,
+        p.triangles,
+        p.geometries,
+        p.textures,
+      );
+    }
+  }
+  for (const [id, c] of stops) {
+    await travel(c - 8, id);
+    expect((await profile(page)).district).toBe(id);
+    if (id === "royal-palace") {
+      await travel(372);
+      await page.mouse.wheel(400, 0);
+      await page.mouse.wheel(300, 0);
+      await expect
+        .poll(async () => (await profile(page)).x)
+        .toBeGreaterThan(6.99);
+      await travel(372, "council");
+      await page.keyboard.down("Alt");
+      await page.mouse.wheel(0, 300);
+      await page.keyboard.up("Alt");
+      await expect.poll(async () => (await profile(page)).lift).toBe(-0.75);
+      await travel(374.6);
+      expect((await profile(page)).x).toBeLessThan(3);
+      await travel(372);
+      await page.keyboard.down("Alt");
+      await page.mouse.wheel(0, -300);
+      await page.keyboard.up("Alt");
+      await expect.poll(async () => (await profile(page)).lift).toBe(0);
+      await page.mouse.wheel(-400, 0);
+      await page.mouse.wheel(-300, 0);
+      await expect
+        .poll(async () => Math.abs((await profile(page)).x))
+        .toBeLessThan(0.01);
+    }
+    if (id === "forgotten-realm") await travel(462, "elder");
+    if (id === "residential") {
+      await travel(c);
+      await page.mouse.wheel(-400, 0);
+      await page.mouse.wheel(-400, 0);
+      await expect
+        .poll(async () => (await profile(page)).x)
+        .toBeLessThan(-7.99);
+      await travel(c, "sitting-room");
+      await page.mouse.wheel(400, 0);
+      await page.mouse.wheel(400, 0);
+      await expect
+        .poll(async () => Math.abs((await profile(page)).x))
+        .toBeLessThan(0.01);
+    }
+    if (id === "forbidden-passages") {
+      expect((await profile(page)).x).toBeLessThan(-5);
+      await travel(402);
+      await page.mouse.wheel(80, 0);
+      await expect.poll(async () => (await profile(page)).branch).toBe(1);
+      await travel(425, "ruin-gallery");
+      expect((await profile(page)).x).toBeGreaterThan(5);
+    }
+  }
+  await travel(531, "lake-bend");
+  await travel(straight + 54, "ascent");
+  await travel(endStation, "final-overlook");
+  expect((await profile(page)).district).toBe("royal-palace");
+  await travel(432);
+  expect((await profile(page)).x).toBeGreaterThan(5);
+  await travel(112);
+  expect(errors).toEqual([]);
+});

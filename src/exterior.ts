@@ -6,7 +6,7 @@ const rock = 0x454151,
   black = 0x211f29,
   bronze = 0xaf6736,
   edge = 0xedb269;
-function crag(w: number, h: number, seed: number) {
+export function crag(w: number, h: number, seed: number) {
   const columns = 36,
     rows = 24,
     vs = [],
@@ -50,6 +50,7 @@ function crag(w: number, h: number, seed: number) {
   g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
   g.setIndex(idx);
   g.computeVertexNormals();
+  g.name = "rock_face";
   return g;
 }
 export function exterior(stations: number[]) {
@@ -58,18 +59,6 @@ export function exterior(stations: number[]) {
   b(black, 0, 37, -13, 14, 6, 10);
   // The cavern continues behind the descending vault. Its back wall occludes daylight.
   b(0x19131e, 0, 0, -66, 52, 57, 4);
-  for (let i = -4; i <= 4; i++)
-    add(crag(10, 46 + sin(i * 3) * 14, i + 26), rock, i * 8, 33, -18);
-  for (let i = -10; i <= 10; i++) {
-    const h = 35 + 12 * sin(i * 13.7) + 9 * cos(i * 2.7);
-    add(
-      crag(4.2, h, i),
-      i % 2 ? rock : 0x514954,
-      i * 2.1,
-      39 - Math.abs(i) * 0.76,
-      -9.7 + sin(i) * 1.2,
-    );
-  }
   for (let i = 0; i < 7; i++)
     b(i % 2 ? bronze : rock, 0, 34.5 + i * 0.72, -8.5, 13 - i * 1.3, 0.68, 1);
   b(rock, 0, 30, -11, 10, 8, 5);
@@ -93,33 +82,34 @@ export function exterior(stations: number[]) {
         1.484,
       );
   for (const s of [-1, 1]) {
-    for (const [i, x] of [35, 46, 57, 68, 78, 94, 119].entries()) {
+    for (let i = 0; i < 6; i++)
       add(
-        crag(14 + i, 92 + sin(i * 3 + s) * 25 - i * 5, i + s),
-        i % 2 ? 0x5d5360 : rock,
-        s * x,
-        -27,
-        -35 - i * 2,
+        crag(31 + i * 4, 48 + Math.cos(i * 5) * 15 + i * 5, i + 2),
+        0x887478,
+        s * (63 + i * 19),
+        -29,
+        -88 + i * 25,
       );
-      add(
-        crag(22, 43 + 17 * cos(i + s), i),
-        0x684e53,
-        s * (x + 36),
-        -25,
-        -4 + sin(i) * 29,
-      );
+    for (const x of [5.95, 15.48]) {
+      p(0x827478, s * x, 29, -6.32, 0.73, 1, 20);
+      for (const y of [21, 22, 23, 34, 37, 38, 39])
+        p(y === 34 ? bronze : rock, s * x, y, -6.32, 1.16, 1.13, 0.46);
+      for (let i = 0; i < 11; i++) {
+        const a = (i * PI) / 10;
+        p(
+          0x524752,
+          s * x + 0.82 * cos(a),
+          28,
+          -6.32 + 0.84 * sin(a),
+          0.083,
+          0.1,
+          10,
+        );
+      }
+      p(bronze, s * x, 40.2, -6.32, 0.03, 0.95, 2.2);
     }
-    for (let i = 0; i < 18; i++) {
-      const x = 8.6 + i * 1.52;
-      add(
-        crag(2.3 + i * 0.23, 76 + 14 * cos(i * 7 + s), i),
-        i % 3 ? 0x504954 : 0x6d5f60,
-        s * x,
-        -16,
-        -12 + i * 0.28,
-      );
-    }
-    b(black, s * 14, 21, -13, 19, 28, 9);
+    b(black, s * 14, 25, -13, 19, 36, 9);
+    b(rock, s * 10.7, 37, -8, 12, 7, 1.6);
     b(rock, s * 10.7, 18.4, -3, 10.8, 5.5, 8);
     for (let j = 0; j < 4; j++)
       b(
@@ -154,47 +144,182 @@ export function exterior(stations: number[]) {
       b(bronze, s * 5.14, 21.97, z, 1.46, 0.14, 1.46);
       p(black, s * 5.14, 22.22, z, 0.67, 0.29, 0.5);
       p(edge, s * 5.14, 22.47, z, 0.71, 0.68, 0.09);
+      for (let f = 0; f < 12; f++) {
+        const a = (f * PI) / 6;
+        p(
+          bronze,
+          s * 5.14 + 0.59 * cos(a),
+          22.45,
+          z + 0.59 * sin(a),
+          0.015,
+          0.078,
+          0.68,
+        );
+      }
     }
     for (let i = 0; i < 30; i++) {
       const z = 53 - 1.8 * i;
-      b(rock, s * 5.17, 20.43, z, 0.76, 0.86, 1.77);
+      b(rock, s * 5.17, 20.11, z, 0.76, 0.22, 1.78);
+      for (const f of [-0.74, 0, 0.74])
+        p(0x72656a, s * 5.17, 20.52, z + f, 0.13, 0.2, 0.71);
+      for (const k of [-1, 1])
+        add(
+          new T.BoxGeometry(0.1, 0.1, 0.81).rotateX(k * 0.76),
+          bronze,
+          s * 5.17,
+          20.55,
+          z + k * 0.37,
+        );
       b(0x98827b, s * 5.17, 20.93, z, 0.89, 0.15, 1.79);
       b(bronze, s * 3.58, 20.008, z, 0.05, 0.016, 1.8);
     }
   }
   return weather(finish());
 }
+export const ribs = [1, 5, 10, 17, 23, 28, 33];
+export const vaultWidth = (i: number) =>
+  5.38 + 2.2 * Math.sin((i * Math.PI) / 32) ** 2;
 export function tunnel() {
-  const { box: b, pillar: p, finish } = kit();
-  // 16 m drop in 30 m of run. The descending vault hides the lower terrace.
+  const { box: b, pillar: p, add, finish } = kit();
   const root = new T.Group();
   for (let i = 0; i < 34; i++) {
-    const z = -i - 0.5;
-    b(i % 2 ? rock : 0x554c50, 0, -0.2, z, 15, 0.4, 0.985);
-    b(black, 0, 9, z, 15, 2, 1.02);
+    const z = -i - 0.5,
+      w = vaultWidth(i);
+    for (let j = -3; j <= 3; j++)
+      b(
+        (i + j) % 3 ? 0x756a62 : 0x615965,
+        2.26 * j,
+        -0.2,
+        z,
+        2.245,
+        0.4,
+        0.992,
+      );
+    b(black, 0, 11, z, 20, 2, 1.03);
     for (const s of [-1, 1]) {
-      b(rock, s * 6.5, 4, z, 1.5, 10, 1.02);
-      b(bronze, s * 3, 0.01, z, 0.05, 0.02, 1);
-      if (i % 4 === 0) {
-        b(black, s * 5.38, 2.3, z, 0.83, 5.5, 0.93);
-        p(bronze, s * 4.73, 2.15, z, 0.38, 0.23, 0.52);
-        p(0xffb757, s * 4.73, 2.67, z, 0.075, 0.25, 0.63);
-        for (let j = 0; j < 10; j++) {
-          const a = ((j + 0.5) * PI) / 20;
+      b(rock, s * (w + 1.27), 4, z, 1.65, 13, 1.18);
+      for (const x of [2.95, 3.16])
+        b(bronze, s * x, 0.009, z, 0.06, 0.018, 0.99);
+      if (i % 3 === 0)
+        add(
+          crag(1.25, 5 + sin(i) * 2, i + s),
+          0x928c86,
+          s * (w + 0.42),
+          -0.28,
+          z,
+        );
+      if (i % 6 === 3)
+        for (let k = 0; k < 8; k++)
+          p(
+            k % 2 ? 0x467878 : 0x3c5869,
+            s * (w - 1.21 + k * 0.14),
+            0.86,
+            z + sin(k),
+            0.04,
+            0.24,
+            2 + sin(k),
+            s * cos(k) * 0.33,
+          );
+      if (!ribs.includes(i)) continue;
+      p(0x817567, s * w, 2.64, z, 0.57, 0.77, 5.3);
+      for (const h of [0.23, 0.58, 1.05, 4.52, 4.88, 5.2])
+        p(
+          h === 1.05 || h === 4.52 ? bronze : rock,
+          s * w,
+          h,
+          z,
+          0.92,
+          0.93,
+          0.22,
+        );
+      for (let k = 0; k < 8; k++)
+        p(
+          bronze,
+          s * w + 0.63 * cos((k * PI) / 4),
+          2.8,
+          z + 0.63 * sin((k * PI) / 4),
+          0.045,
+          0.085,
+          3.6,
+        );
+      b(black, s * (w - 0.71), 1.7, z, 1.46, 0.25, 0.46);
+      p(bronze, s * (w - 1.31), 1.94, z, 0.48, 0.19, 0.43);
+      for (let j = 0; j < 15; j++) {
+        const a = ((j + 0.5) * PI) / 30;
+        b(
+          j % 2 ? 0x837166 : rock,
+          s * w * cos(a),
+          5.1 + 4.7 * sin(a),
+          z,
+          1,
+          (Math.hypot(w * sin(a), 4.7 * cos(a)) * PI) / 30 - 0.016,
+          1.15,
+          s * a,
+        );
+        for (const f of [-1, 1])
           b(
-            j % 2 ? 0x71615b : rock,
-            s * 5.4 * cos(a),
-            4 + 4.1 * sin(a),
-            z,
-            0.7,
-            0.84,
-            0.96,
+            bronze,
+            s * (w - 0.38) * cos(a),
+            5.1 + 4.3 * sin(a),
+            z + f * 0.58,
+            0.14,
+            0.75,
+            0.07,
             s * a,
           );
-        }
       }
     }
   }
+  // Relief of the first crossing: a winged serpent above three ancestral boats.
+  for (const s of [-1, 1])
+    for (const z of [-14, -21]) {
+      const x = s * 6.5;
+      b(0x344251, x, 3.6, z, 0.24, 4.3, 4.3);
+      for (const y of [1.5, 5.7]) b(bronze, x, y, z, 0.45, 0.14, 4.48);
+      const line = (
+        u: number,
+        v: number,
+        a: number,
+        c: number,
+        color: number,
+        r = 0.043,
+      ) => {
+        const path = new T.LineCurve3(
+          new T.Vector3(x - s * 0.19, v, z + u),
+          new T.Vector3(x - s * 0.19, c, z + a),
+        );
+        add(new T.TubeGeometry(path, 1, r, 6), color, 0, 0, 0);
+      };
+      for (let j = 0; j < 28; j++) {
+        const q = j / 28;
+        line(
+          q * 3.6 - 1.8,
+          4 + 0.37 * sin(7 * q),
+          ((j + 1) / 28) * 3.6 - 1.8,
+          4 + 0.37 * sin((7 * (j + 1)) / 28),
+          edge,
+          0.075,
+        );
+        if (j < 9)
+          line(
+            -0.6 + j * 0.12,
+            4.23,
+            -1.8 + j * 0.19,
+            5.38 - 0.3 * sin(j * 0.4),
+            bronze,
+          );
+      }
+      for (const a of [-1, 0, 1]) {
+        line(a - 0.43, 3.16, a, 2.77, bronze);
+        line(a, 2.77, a + 0.43, 3.16, bronze);
+        line(a, 2.78, a, 3.52, edge);
+      }
+      for (let j = 0; j < 10; j++) {
+        const q = -1.8 + j * 0.39;
+        line(q, 1.94, q + 0.12, 2.3, edge, 0.025);
+        line(q + 0.12, 2.3, q + 0.24, 2 + (j % 3) * 0.1, edge, 0.025);
+      }
+    }
   const g = finish();
   g.rotation.x = -Math.atan2(16, 30);
   g.position.set(0, 20, -8);

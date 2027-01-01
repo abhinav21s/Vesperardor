@@ -10,6 +10,10 @@ const stone = 0x4a4755,
 export function kit() {
   const solids: T.BufferGeometry[] = [],
     lights: T.BufferGeometry[] = [];
+  const pavement: T.BufferGeometry[] = [],
+    masonry: T.BufferGeometry[] = [],
+    metal: T.BufferGeometry[] = [],
+    rock: T.BufferGeometry[] = [];
   function add(
     g: T.BufferGeometry,
     c: number,
@@ -23,7 +27,32 @@ export function kit() {
     const colors = new Float32Array(g.attributes.position.count * 3);
     for (let i = 0; i < colors.length; i += 3) color.toArray(colors, i);
     g.setAttribute("color", new T.BufferAttribute(colors, 3));
-    (c === light ? lights : solids).push(g);
+    const set =
+      c === light
+        ? lights
+        : g.name === "rock_face"
+          ? rock
+          : g.name === "floor"
+            ? pavement
+            : g.name === "wall"
+              ? masonry
+              : [trim, gold, 0xaf6736, 0xedb269].includes(c)
+                ? metal
+                : solids;
+    if (set === masonry || set === pavement) {
+      const { position: P, normal: N, uv } = g.attributes;
+      const scale = set === masonry ? 0.36 : 0.32;
+      for (let i = 0; i < P.count; i++) {
+        uv.setXY(
+          i,
+          (Math.abs(N.getX(i)) > 0.65 ? P.getZ(i) : P.getX(i)) * scale,
+          (Math.abs(N.getY(i)) > 0.7 ? P.getZ(i) : P.getY(i)) * scale,
+        );
+        const a = 1.85 + 0.35 * N.getY(i);
+        for (let j = 0; j < 3; j++) colors[i * 3 + j] *= a;
+      }
+    }
+    set.push(g);
   }
   function box(
     c: number,
@@ -35,7 +64,10 @@ export function kit() {
     d: number,
     r = 0,
   ) {
-    add(new T.BoxGeometry(w, h, d), c, x, y, z, r);
+    const g = new T.BoxGeometry(w, h, d);
+    if (w >= 1.1 && d >= 0.82 && h <= 0.41) g.name = "floor";
+    else if (h >= 1.4 && Math.max(w, d) > 2.4) g.name = "wall";
+    add(g, c, x, y, z, r);
   }
   function pillar(
     c: number,
@@ -51,7 +83,7 @@ export function kit() {
   }
   function finish() {
     const group = new T.Group();
-    for (const set of [solids, lights]) {
+    for (const set of [solids, lights, rock, pavement, masonry, metal]) {
       if (!set.length) continue;
       group.add(
         new T.Mesh(
@@ -64,6 +96,17 @@ export function kit() {
               }),
         ),
       );
+      const mesh = group.children.at(-1)!;
+      mesh.name =
+        set === rock
+          ? "rock_face"
+          : set === masonry
+            ? "byzantine_stone_wall"
+            : set === pavement
+              ? "monastery_stone_floor"
+              : set === metal
+                ? "metal"
+                : "";
     }
     return group;
   }
@@ -104,8 +147,8 @@ export function avenue(stations: number[]) {
   }
   const ramp = new T.BoxGeometry(16, 0.6, Math.hypot(20, 4) + 0.14);
   ramp.rotateX(-Math.atan(0.2)).translate(0, 1.7, -48);
-  b(dark, 0, -0.54, -87, 22, 1, 58);
-  for (let row = 0; row < 29; row++) {
+  b(dark, 0, -0.54, -77, 22, 1, 38);
+  for (let row = 0; row < 19; row++) {
     for (let j = -3; j <= 3; j++)
       b(
         (row + j) % 3 ? stone : 0x444250,
@@ -119,34 +162,14 @@ export function avenue(stations: number[]) {
   }
   for (const s of [-1, 1]) {
     for (const x of [1.55, 1.75, 6.5])
-      b(trim, s * x, 0.006, -87, 0.065, 0.012, 58);
-    for (const [x, h] of [
-      [8, 8],
-      [14, 14],
-      [19, 20],
-      [23, 16],
-      [28, 30],
-      [32, 24],
-      [38, 36],
-      [47, 21],
-    ])
-      p(dark, s * x, 60 - h / 2, -102 + x * 0.4, 7, 0.35, h, s * 0.12);
-    for (const z of [60, 70, 80, 90, 100]) {
+      b(trim, s * x, 0.006, -77, 0.065, 0.012, 38);
+    for (const z of [60, 80, 90]) {
       p(dark, s * 7, 1.65, -z, 0.08, 0.17, 3.3);
       p(trim, s * 7, 3.31, -z, 0.37, 0.13, 0.22);
       p(light, s * 7, 3.78, -z, 0.21, 0.33, 0.72);
       p(trim, s * 7, 4.33, -z, 0, 0.36, 0.39);
     }
   }
-  for (let i = 0; i < 32; i++)
-    b(stone, 0, i * 0.5 - 0.25, -111 - i * 0.84, 15, 0.55, 0.88);
-  for (const s of [-1, 1])
-    for (let i = 0; i < 6; i++) {
-      const h = 3 + i * 2.6;
-      b(dark, s * 9, h / 2, -111 - i * 5, 3, h, 5);
-      b(trim, s * 9, h, -111 - i * 5, 3.2, 0.25, 5);
-      b(light, s * 9, h + 0.55, -111 - i * 5, 0.6, 1, 0.6);
-    }
   b(0x372636, 0, -11, -105, 240, 2, 140);
   b(0x413a50, 0, 62, -108, 240, 8, 180);
   for (const s of [-1, 1]) {
@@ -156,7 +179,50 @@ export function avenue(stations: number[]) {
     }
     b(light, s * 10, -9.94, -50, 1.8, 0.2, 28);
     for (const [i, z] of stations.entries()) {
-      const h = [11, 8, 15, 10, 18][s > 0 ? i : 4 - i];
+      if (i === 4) continue;
+      if ((s === 1 && i === 1) || (s === -1 && i === 2)) {
+        b(0x88796a, s * 19, -0.14, -z, 20, 0.28, 10);
+        for (let j = 0; j < 15; j++)
+          b(stone, s * (10 + j * 0.54), j * 0.14, -z - 2, 0.56, 0.3, 4);
+        for (const x of [10, 17]) {
+          p(0x61444b, s * x, 1.4, -z + 2, 0.54, 0.8, 2.8);
+          p(trim, s * x, 2.85, -z + 2, 1, 0.6, 0.3);
+          p(light, s * x, 3.22, -z + 2, 0.45, 0.58, 0.55);
+        }
+        continue;
+      }
+      const h = [8, 13, 18, 10, 14][s > 0 ? i : 4 - i];
+      if ((s === 1 && i === 0) || i === 3) {
+        p(stone, s * 13, h + 1, -z, 3.6, 4, 2);
+        add(
+          new T.SphereGeometry(
+            3.9,
+            32,
+            16,
+            0,
+            Math.PI * 2,
+            0,
+            Math.PI / 2,
+          ).scale(1, 0.78, 1),
+          0x397476,
+          s * 13,
+          h + 2,
+          -z,
+        );
+        p(gold, s * 13, h + 5.3, -z, 0.04, 0.39, 2);
+      }
+      for (let y = 2; y < h - 0.9; y += 3) {
+        for (const dx of [-2, 0, 2]) {
+          const x = s * 13 + dx;
+          b(dark, x, y, -z + 4.91, 1.55, 2.52, 0.23);
+          b((y + dx) % 3 ? light : 0x3b6871, x, y, -z + 5.05, 1.16, 2, 0.08);
+          for (let k = -2; k <= 2; k++)
+            b(0x593330, x + 0.24 * k, y, -z + 5.12, 0.075, 2, 0.1);
+          for (const u of [-1, 0.35, 1])
+            b(trim, x, y + u, -z + 5.16, 1.35, 0.09, 0.1);
+        }
+        if (y === 5) b(stone, s * 13, y - 1.2, -z + 5.37, 7, 0.28, 1.2);
+      }
       b(i % 2 ? stone : 0x63565c, s * 13, h / 2, -z, 8, h, 9.8);
       for (const [w, y] of [
         [9.2, h - 0.4],
@@ -217,17 +283,18 @@ export function avenue(stations: number[]) {
     for (const x of [32, 74, 101])
       p(dark, s * x, 24, -x - 24, 8, 6, 72, s * 0.08);
   }
-  // Royal terraces and stepped spires.
-  for (let i = 0; i < 5; i++)
-    b(stone, 0, -6 + i * 5, -149, 88 - i * 10, 5, 38 - i * 3);
-  for (const x of [-20, -12, 0, 12, 20]) {
-    const h = 40 - Math.abs(x) * 0.68;
-    p(stone, x, h / 2, -147, 4, 6, h);
-    for (let j = 0; j < 4; j++) p(trim, x, h + j * 2, -147, 4 - j, 6 - j, 2);
-    p(gold, x, h + 10, -147, 0, 0.46, 6);
-    for (let j = -1; j <= 1; j++) b(light, x + j * 2, h - 5, -143, 1, 6, 0.8);
+  // Gallery crossing from the archive to the dye house.
+  b(stone, 0, 8, -93, 20, 1.2, 3.8);
+  for (const s of [-1, 1]) {
+    for (let i = 0; i < 6; i++)
+      b(0x836959, s * (7.7 - i * 0.56), 4.7 + i * 0.48, -93, 1.24, 0.58, 3.5);
+    for (let i = -9; i <= 9; i++)
+      p(trim, i, 9.12, -93 + s * 1.8, 0.075, 0.15, 1.2);
+    b(trim, 0, 9.7, -93 + s * 1.8, 19, 0.16, 0.18);
   }
+  ramp.name = "floor";
+  add(ramp, 0x827672, 0, 0, 0);
   const g = finish();
-  g.add(new T.Mesh(ramp, new T.MeshStandardMaterial({ color: stone })));
+
   return g;
 }
