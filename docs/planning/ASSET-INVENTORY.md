@@ -127,3 +127,14 @@ All four sources in public/stone are Poly Haven [CC0 assets](https://polyhaven.c
 Optional offline preparation uses Python 3 to run [tools/import-stone.py](../../tools/import-stone.py) with network access. Then run **node tools/stone.mjs** with FFmpeg on PATH. Source downloads stay in the ignored tools/stone-source directory. Hosting serves local derivatives only.
 
 Original runtime meshes and effects live in src/{districts,terraces,geology,study,exterior,surface}.ts and src/{city,fire,lake,elements}.tsx. Review JPGs are local Playwright output only. Pending assets include hero guardian refinements, volcanic wall variants, regional architecture and furniture, finished clothing/skin textures, work and gait clips, distinct non-mount species including Aquarak, baked indirect lightmaps, mature vegetation, score and environmental audio. No audio changes this session.
+
+## ARC-01 · Pillar of the First Flame · 2027-01-01
+
+Original temple column created for Vesperardor in Blender 5.3.1 through the local MCP add-on. [Model construction and texture synthesis](../../tools/pillar.py) use original profiles, relief outlines and deterministic mineral noise. No third-party images, meshes or external texture URLs. The two materials each contain base color, tangent-space normal and packed occlusion, roughness and metallic channels. Basalt uses 1024², aged bronze 512².
+
+| Asset | Bytes | Scope |
+|---|---:|---|
+| [Editable Blender source](../../art/temple/Ancient%20Basalt%20Pillar.blend) | 6,511,826 | Packed textures, bevels, cutters, radial array, separate studio and camera |
+| [Self-contained GLB](../../public/stone/ancient-basalt-pillar.glb) | 11,867,132 | 23 named mesh components, 40,480 triangles, 6 PNGs. No lights, camera, cutters or backdrop |
+
+Status is validated as a standalone interchange asset. The uncompressed model has no far LOD, collision proxy, baked scene lighting or runtime placement yet. Preserve this master when building lighter variants for the temple.

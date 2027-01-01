@@ -1,0 +1,43 @@
+2027-01-02 | Blender MCP | inspection only
+Blender 5.3.1 | add-on 2.12 | protocol 23, expected 23
+Material viewport capture in blender.png
+get_scene_info
+
+Scene 'Vesperardor | Pillar of the First Flame' | 1 camera, 1 empty, 5 light, 27 mesh | active 01 | Foundation | selected 01 | Foundation, 02 | Plinth step, 03 | Foot bell, 04 | Lower binding, 05 | Inscribed drum +18 more | mode OBJECT
+(unsaved) | engine CYCLES | frames 1-250 (now 1) at 24 fps | 800x1320 | camera Pillar | portrait | HDRI none | unit scale 1.0
+
+Showing 34 of 34 (name | type | location | size | materials | animation | hidden):
+01 | Foundation | mesh | at (0.0, 0.0, 0.0) | size 2.58x2.58x0.39 | mat 01 | Blue-black basalt
+02 | Plinth step | mesh | at (0.0, 0.0, 0.0) | size 2.4x2.4x0.27 | mat 01 | Blue-black basalt
+03 | Foot bell | mesh | at (0.0, 0.0, 0.0) | size 2.27x2.27x0.35 | mat 01 | Blue-black basalt
+04 | Lower binding | mesh | at (0.0, 0.0, 0.0) | size 2.0x2.0x0.07 | mat 02 | Patinated Bronze
+05 | Inscribed drum | mesh | at (0.0, 0.0, 0.0) | size 1.87x1.87x0.99 | mat 01 | Blue-black basalt
+06 | Base collar | mesh | at (0.0, 0.0, 0.0) | size 1.94x1.94x0.28 | mat 01 | Blue-black basalt
+07 | Bronze fillet | mesh | at (0.0, 0.0, 0.0) | size 1.82x1.82x0.05 | mat 02 | Patinated Bronze
+08.1 | Fluted shaft | mesh | at (0.0, 0.0, 0.0) | size 1.74x1.74x1.72 | mat 01 | Blue-black basalt
+08.2 | Fluted shaft | mesh | at (0.0, 0.0, 0.0) | size 1.73x1.72x1.87 | mat 01 | Blue-black basalt
+08.3 | Fluted shaft | mesh | at (0.0, 0.0, 0.0) | size 1.68x1.68x1.74 | mat 01 | Blue-black basalt
+08.4 | Fluted shaft | mesh | at (0.0, 0.0, 0.0) | size 1.61x1.61x2.08 | mat 01 | Blue-black basalt
+09 | Necking | mesh | at (0.0, 0.0, 0.0) | size 1.79x1.79x0.29 | mat 01 | Blue-black basalt
+10 | Upper binding | mesh | at (0.0, 0.0, 0.0) | size 1.73x1.73x0.09 | mat 02 | Patinated Bronze
+11 | Rising calyx | mesh | at (0.0, 0.0, 0.0) | size 2.19x2.19x0.52 | mat 01 | Blue-black basalt
+12 | Wing frieze | mesh | at (0.0, 0.0, 0.0) | size 2.25x2.25x0.88 | mat 01 | Blue-black basalt
+13 | Cornice | mesh | at (0.0, 0.0, 0.0) | size 2.33x2.33x0.18 | mat 01 | Blue-black basalt
+14 | Head fillet | mesh | at (0.0, 0.0, 0.0) | size 2.27x2.27x0.06 | mat 02 | Patinated Bronze
+15 | Abacus | mesh | at (0.0, 0.0, 0.0) | size 2.62x2.62x0.36 | mat 01 | Blue-black basalt
+16 | Folded wings | mesh | at (0.0, 0.0, 0.0) | size 2.46x2.46x0.64 | mat 01 | Blue-black basalt
+17 | Sun seal | mesh | at (0.0, 0.0, 0.0) | size 2.53x2.53x0.55 | mat 02 | Patinated Bronze
+18 | Drum relief | mesh | at (0.0, 0.0, 0.0) | size 1.87x1.87x0.53 | mat 01 | Blue-black basalt
+19 | Script of the springs | mesh | at (0.0, 0.0, 0.0) | size 1.85x1.85x0.49 | mat 02 | Patinated Bronze
+20 | Calyx ribs | mesh | at (0.0, 0.0, 0.0) | size 2.37x2.37x0.52 | mat 01 | Blue-black basalt
+Calyx | angular pitch | empty | at (0.0, 0.0, 0.0) | hidden
+Warm raking light | light | at (-4.2, -5.4, 12.75)
+Cool skylight | light | at (3.2, 2.45, 11.0)
+Fill | light | at (5.0, -6.4, 5.0)
+Ember | light | at (-3.7, -2.5, 2.62)
+Top | light | at (-1.0, 2.1, 16.0)
+Cyclorama | mesh | at (0.0, 0.0, 0.0) | size 90.0x44.0x40.01 | mat Backdrop | slate
+Pillar | portrait | camera | at (9.55, -23.95, 7.85)
+Spall cutter 01 | | mesh | at (0.0, 0.0, 0.0) | size 2.2x0.73x0.34 | hidden
+Spall cutter 02 | | mesh | at (0.0, 0.0, 0.0) | size 0.33x0.12x0.14 | hidden
+Spall cutter 15 | | mesh | at (0.0, 0.0, 0.0) | size 1.52x0.16x0.29 | hidden
