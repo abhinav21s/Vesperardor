@@ -1,4 +1,15 @@
 node_modules/
+.env
+.env.*
+!.env.example
+.vercel/
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.blend1
+*.blend2
 dist/
 test-results/
 playwright-report/
