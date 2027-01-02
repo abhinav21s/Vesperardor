@@ -3,3 +3,9 @@ dist/
 test-results/
 playwright-report/
 tools/stone-source/
+tools/__pycache__/
+art/architecture/ashwing*.glb
+art/architecture/*.blend1
+art/actors/*-raw.glb
+art/actors/*.blend1
+art/entrance/*-raw.glb

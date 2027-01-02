@@ -32,3 +32,11 @@ Camera route: approach spline → guardian focal tilt → gate centerline → va
 Hero paired guardian GLBs + LOD, animated gate, stone mechanism, volcanic mountain, causeway, tunnel rock, ceremonial paving, arches/pillars, lanterns, far city models, flight/rider assets, localized sound and original opening score. Validate silhouette/readability, gate alignment and reverse travel, skip and sound behavior, streaming readiness and skyline consistency. This must be the vertical slice's visual benchmark.
 
 Shared: [art](../02-art-direction.md), [architecture](../04-architecture-and-buildings.md), [dragons](../06-dragon-ecosystem.md), [navigation](../07-camera-and-navigation.md), [performance](../10-performance-optimization.md).
+
+## Stage 07 review coordinates
+
+The bridge deck stands at Y 17.84 m. Twelve 180 mm steps climb between Z 8.15 and 1.55 to the Y 20 landing. The doors pivot at X ±4.24, Z −7.045 and swing toward the causeway. The existing descent begins at Z −8. The manual camera waits at Z −2 for clearance. Its X range is ±2.6. [Exterior evidence](../../reviews/stage-07/README.md).
+
+## Stage 08 · The Crossing
+
+Six stone ribs frame the descent between Z −8 and −38. The wider middle bay holds a relief of a drake above three boats on both sides. The stairs drop 16 m to the existing Y 4 terrace. [Route](../07-camera-and-navigation.md) · [review](../../reviews/stage-08/README.md). The city beyond the final arch remains the prior study pending Stage 09.

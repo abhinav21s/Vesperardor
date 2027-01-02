@@ -1,7 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { Vector3 } from "three";
-import { Travel, gesture, graph, validate, opening } from "../src/route";
+import {
+  Travel,
+  gesture,
+  graph,
+  validate,
+  opening,
+  bend,
+  halfWidth,
+} from "../src/route";
 import { Cache, validateDistricts, districts, load } from "../src/stream";
 import { readFileSync } from "node:fs";
 test("graph and manifest rejection", () => {
@@ -92,8 +100,13 @@ test("lateral and vertical limits hold through the full route in both directions
       for (let i = 0; i < 1600; i++) {
         t.tick(1 / 1000, point);
         const z = -point.z;
-        assert.ok(point.x * sign > 1.39);
-        assert.ok(Math.abs(point.x) <= (z <= 32 ? 2.6 : z >= 58 ? 1.41 : 5));
+        const offset = point.x - bend((z - 8) / 30);
+        assert.ok(offset * sign > 1.39);
+        assert.ok(Math.abs(offset) <= halfWidth(t.distance) + 1e-6);
+        assert.ok(
+          Math.abs(point.x) <=
+            (z < 8 ? 2.6 : z <= 38 ? 6.32 : z >= 58 ? 1.41 : 5),
+        );
         assert.ok(point.y - ground(-z) > 0.94);
       }
     }
@@ -102,6 +115,7 @@ test("lateral and vertical limits hold through the full route in both directions
 });
 
 function ground(z: number) {
+  if (z >= -8) return 20 - 2.16 * Math.max(0, Math.min(1, (z - 1.55) / 6.6));
   return (
     Math.min(4, Math.max(0, (58 + z) / 5)) +
     Math.min(16, Math.max(0, ((38 + z) * 16) / 30))
@@ -188,7 +202,14 @@ test("the fork locks on entry, reverses down the chosen path and returns to the 
     t.ready = true;
     function go(s: number) {
       t.move({ horizontal: false, meters: s - 72 + cityStart - t.goal });
-      for (let i = 0; i < 130; i++) t.tick(1 / 60, p);
+      // Include the bounded travel time as well as the ease-out at the destination.
+      const frames = Math.ceil(Math.abs(t.goal - t.distance) / 4) + 130;
+      for (let i = 0; i < frames; i++) {
+        const previous = t.distance;
+        t.tick(1 / 60, p);
+        assert.ok(Math.abs(t.distance - previous) <= 4);
+      }
+      assert.equal(t.distance, t.goal);
     }
     go(401);
     t.move(gesture(100 * branch, 0));

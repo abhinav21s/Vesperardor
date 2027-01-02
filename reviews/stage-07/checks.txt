@@ -1,0 +1,244 @@
+Stage 07 gate packing (log excerpt)
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+prune: Removed types... Accessor (16)
+public/assets/gate.glb 5638116 bytes 8 primitives 117126 triangles
+basalt_normal [ 512, 512 ] 69068
+basalt_orm [ 512, 512 ] 116924
+basalt_color [ 512, 512 ] 77332
+Bronze_normal [ 512, 512 ] 21406
+Bronze_orm [ 512, 512 ] 111496
+Bronze_color [ 512, 512 ] 90358
+wing_trim_normal [ 512, 512 ] 15576
+wing_trim_orm [ 512, 512 ] 15962
+wing_trim_color [ 512, 512 ] 54902
+
+00:02.594  blend            | Read blend: "art\entrance\gate.blend"
+Gate collections and pieces 29 1695
+Packed images 9
+Closed 0.0 0.0
+Open 1.5 -1.5
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+src/cast.tsx 202ms
+src/world.tsx 156ms (unchanged)
+All checks passed!
+
+> lint
+> eslint src tests
+
+
+> test
+> tsx --test tests/*.test.ts
+
+TAP version 13
+# {
+#   min: 0.0019786903681154877,
+#   max: 0.0019786903681154877,
+#   edge: 0.23007836169588414,
+#   lamp: 0.10169835080797487,
+#   slip: 2.9524418711792076e-14,
+#   grip: 0.0005459150359021655
+# }
+# {
+#   min: 0.0019563492513661185,
+#   max: 0.0019563492513661185,
+#   edge: 0.23014336279492387,
+#   lamp: 0.10177684191953815,
+#   slip: 2.9524418711792076e-14,
+#   grip: 0.0005459150359021655
+# }
+# Subtest: contact and lane
+ok 1 - contact and lane
+  ---
+  duration_ms: 2000.4271
+  type: 'test'
+  ...
+# Subtest: contact and lane -far
+ok 2 - contact and lane -far
+  ---
+  duration_ms: 814.5372
+  type: 'test'
+  ...
+# Subtest: citizen variants share rig controls and deliver seven finite clips
+ok 3 - citizen variants share rig controls and deliver seven finite clips
+  ---
+  duration_ms: 184.259
+  type: 'test'
+  ...
+# Subtest: graph and manifest rejection
+ok 4 - graph and manifest rejection
+  ---
+  duration_ms: 2.2899
+  type: 'test'
+  ...
+# Subtest: required files
+ok 5 - required files
+  ---
+  duration_ms: 47.0881
+  type: 'test'
+  ...
+# Subtest: wheel units and dominant axis
+ok 6 - wheel units and dominant axis
+  ---
+  duration_ms: 0.8415
+  type: 'test'
+  ...
+# Subtest: branch return, clamps and reverse
+ok 7 - branch return, clamps and reverse
+  ---
+  duration_ms: 3.7634
+  type: 'test'
+  ...
+# Subtest: eye line and moving lane clearance
+ok 8 - eye line and moving lane clearance
+  ---
+  duration_ms: 4.6233
+  type: 'test'
+  ...
+# Subtest: shared load survives one release, evicts on last release
+ok 9 - shared load survives one release, evicts on last release
+  ---
+  duration_ms: 1.4266
+  type: 'test'
+  ...
+# Subtest: lateral and vertical limits hold through the full route in both directions
+ok 10 - lateral and vertical limits hold through the full route in both directions
+  ---
+  duration_ms: 32.5315
+  type: 'test'
+  ...
+# Subtest: the camera crosses fully open doors before reaching the underground handoff
+ok 11 - the camera crosses fully open doors before reaching the underground handoff
+  ---
+  duration_ms: 8.6217
+  type: 'test'
+  ...
+# Subtest: all exported models carry indexed geometry and required joints
+ok 12 - all exported models carry indexed geometry and required joints
+  ---
+  duration_ms: 13.7651
+  type: 'test'
+  ...
+# Subtest: both galleries have unbroken floors at both lateral limits across the lake and return
+ok 13 - both galleries have unbroken floors at both lateral limits across the lake and return
+  ---
+  duration_ms: 10520.0892
+  type: 'test'
+  ...
+# Subtest: the fork locks on entry, reverses down the chosen path and returns to the palace
+ok 14 - the fork locks on entry, reverses down the chosen path and returns to the palace
+  ---
+  duration_ms: 2.1592
+  type: 'test'
+  ...
+# Subtest: static district vertices keep clear of the camera envelope in both galleries
+ok 15 - static district vertices keep clear of the camera envelope in both galleries
+  ---
+  duration_ms: 408.6016
+  type: 'test'
+  ...
+# Subtest: matching socket transforms and all regional dependencies
+ok 16 - matching socket transforms and all regional dependencies
+  ---
+  duration_ms: 2022.109
+  type: 'test'
+  ...
+# Subtest: overlook sweep clears the actual sloping tunnel and brackets
+ok 17 - overlook sweep clears the actual sloping tunnel and brackets
+  ---
+  duration_ms: 1153.9645
+  type: 'test'
+  ...
+# Subtest: preload deduplicates, evicts and guards both directions
+ok 18 - preload deduplicates, evicts and guards both directions
+  ---
+  duration_ms: 1.2115
+  type: 'test'
+  ...
+# Subtest: late completion after cancellation cannot replace the new lease
+ok 19 - late completion after cancellation cannot replace the new lease
+  ---
+  duration_ms: 3.8431
+  type: 'test'
+  ...
+# { lip: 0.8576750252723828, clearance: 0.5081146912137573 }
+# Subtest: production gate sweep, landing, twelve treads and camera corridor
+ok 20 - production gate sweep, landing, twelve treads and camera corridor
+  ---
+  duration_ms: 631.5611
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11891.351
+
+> build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 84 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                 0.51 kB │ gzip:   0.34 kB
+dist/assets/basis_transcoder-o4Hde_L7.js       57.53 kB
+dist/assets/basis_transcoder-VXdx5NbI.wasm    527.33 kB │ gzip: 247.62 kB
+dist/assets/index-BcD5NkE4.css                  1.39 kB │ gzip:   0.75 kB
+dist/assets/actors-D6bj7X-6.js                  5.48 kB │ gzip:   2.74 kB
+dist/assets/benchmark-D4mhwm-a.js               5.64 kB │ gzip:   2.63 kB
+dist/assets/index-BOSMZJtL.js               1,301.05 kB │ gzip: 379.56 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 5.93s
+
+> e2e
+> playwright test gate.spec.ts world.spec.ts --workers=1 --reporter=line -g gate recovers|cinematic starts|missing district|GLB failure
+
+[WebServer] (node:22188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[WebServer] (node:2984) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:24176) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/4] tests\gate.spec.ts:4:1 › gate recovers, waits, opens under burst input and reverses across the landing
+tests\gate.spec.ts:4:1 › gate recovers, waits, opens under burst input and reverses across the landing
+wide
+
+west
+
+east
+
+middle
+
+stairs
+
+close
+
+beyond
+
+return
+
+[2/4] tests\gate.spec.ts:117:1 › cinematic starts outside and shows the bridge
+[3/4] tests\world.spec.ts:141:1 › missing district stops travel and can retry
+[4/4] tests\world.spec.ts:200:1 › required GLB failure can recover with reduced motion
+  4 passed (1.0m)

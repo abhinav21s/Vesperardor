@@ -35,3 +35,7 @@ Music is non-spatial and crossfades smoothly between zone tracks or stems (e.g.,
 World audio continues when scroll pauses. Pause or reduce audio on hidden tab based on accessible user preference, and dispose of emitters safely during unloading. Test repeated zone crossing, reverse navigation, mute persistence, enable-after-load, asset failure and mobile audio restrictions. Avoid startling spikes; maintain comfortable sound defaults.
 
 See [07 camera zones](07-camera-and-navigation.md), [09 audio system](09-technical-architecture.md), [10 budgets](10-performance-optimization.md), [11 audio deliverables](11-asset-requirements.md) and each district.
+
+## Stage 08 acoustic study
+
+[Wind](../src/wind.ts) stays behind audio activation. The same unpitched source continues through the door, with a lower cutoff under stone and two early reflections at 47 and 114 ms that recede at the overlook. The mix follows route position in either direction. This is a temporary acoustic study. The score and complete entrance soundscape remain outstanding.

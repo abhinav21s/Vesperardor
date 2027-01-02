@@ -1,8 +1,24 @@
 import { cityPoint, endStation, width, heading, zone, fork } from "./geography";
 import { Vector3, LineCurve3, MathUtils as M } from "three";
 
+class Causeway extends LineCurve3 {
+  override getPointAt(u: number, target?: Vector3) {
+    const p = super.getPointAt(u, target);
+    p.y = 21.7 - 2.16 * M.clamp((p.z - 1.55) / 6.6, 0, 1);
+    return p;
+  }
+}
+export const bend = (u: number) =>
+  1.85 * Math.sin(Math.PI * M.clamp(u, 0, 1)) ** 2;
+class Descent extends LineCurve3 {
+  override getPointAt(u: number, target?: Vector3) {
+    const p = super.getPointAt(u, target);
+    p.x = bend(u);
+    return p;
+  }
+}
 const nodes = {
-  start: [0, 21.7, 22],
+  start: [0, 19.54, 22],
   threshold: [0, 21.7, -8],
   overlook: [0, 5.7, -38],
   west: [-5, 5.7, -38],
@@ -12,11 +28,19 @@ const nodes = {
 } as const;
 type NodeId = keyof typeof nodes;
 function edge(from: NodeId, to: NodeId, axis: "x" | "y" = "y") {
-  const curve = new LineCurve3(
+  const Segment =
+    from === "start" ? Causeway : from === "threshold" ? Descent : LineCurve3;
+  const curve = new Segment(
     new Vector3(...nodes[from]),
     new Vector3(...nodes[to]),
   );
-  return { from, to, axis, curve, length: curve.v1.distanceTo(curve.v2) };
+  return {
+    from,
+    to,
+    axis,
+    curve,
+    length: from === "start" ? 30 : curve.v1.distanceTo(curve.v2),
+  };
 }
 export const graph = [
   edge("start", "threshold"),
@@ -86,6 +110,14 @@ function ease(a: number, b: number, dt: number) {
 // The terrace widens to the authored west/east endpoints.
 export function halfWidth(d: number) {
   if (d > cityStart) return width(72 + d - cityStart);
+  // Shelter the two side lanes between lamp brackets in the Crossing gallery.
+  if (d >= 30 && d < 56)
+    return (
+      2.6 -
+      0.24 * M.smoothstep(d, 30, 31) +
+      0.24 * M.smoothstep(d, 53, 56) +
+      2.1 * (M.smoothstep(d, 42, 45) - M.smoothstep(d, 47, 50))
+    );
   const terrace = graph[4].length;
   return (
     2.6 +
@@ -137,8 +169,10 @@ export class Travel {
     this.targetYaw = M.clamp(this.targetYaw - dx * 0.004, -0.95, 0.95);
     this.targetPitch = M.clamp(this.targetPitch - dy * 0.004, -0.65, 0.8);
   }
-  tick(dt: number, point: Vector3) {
-    this.distance = ease(this.distance, this.goal, dt);
+  tick(dt: number, point: Vector3, safeGoal = this.goal) {
+    // Even a burst of wheel events must sample the intervening gates and districts.
+    const next = ease(this.distance, safeGoal, dt);
+    this.distance = M.clamp(next, this.distance - 4, this.distance + 4);
     this.lane = ease(this.lane, this.desiredLane, dt);
     this.side = this.lane * halfWidth(this.distance);
     this.height = ease(this.height, this.desiredHeight, dt);
@@ -158,6 +192,12 @@ export class Travel {
       if (e.axis !== "y") continue;
       if (d <= e.length + 1e-6) {
         e.curve.getPointAt(Math.min(1, d / e.length), point);
+        if (e.from === "threshold") {
+          const u = M.clamp(d / e.length, 0, 1);
+          this.bearing =
+            -Math.atan((bend(u + 0.02) - bend(u - 0.02)) / 1.2) *
+            Math.sin(Math.PI * u) ** 0.5;
+        }
         point.x += this.side;
         point.y += this.height;
         return point;
@@ -167,4 +207,4 @@ export class Travel {
     throw Error("Route overflow");
   }
 }
-export const opening = (s: number) => M.smoothstep(s, 20, 28);
+export const opening = (s: number) => M.smootherstep(s, 16, 24);

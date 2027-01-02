@@ -27,7 +27,7 @@ test("threshold study", async ({ page }) => {
   await page.goto("/");
   await page.getByText("Skip intro").waitFor();
   const shot = async (name: string) =>
-    page.screenshot({ path: "docs/review/" + name + ".jpg", quality: 88 });
+    page.screenshot({ path: "reviews/stage-01/" + name + ".jpg", quality: 88 });
   const afterSecond = async (n: number) =>
     expect
       .poll(async () => (await profile(page)).seconds, { timeout: 30000 })
@@ -47,6 +47,14 @@ test("threshold study", async ({ page }) => {
   await afterSecond(27);
   await at(page, 64);
   await shot("overlook");
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 3; i++) await page.mouse.wheel(400 * side, 0);
+    await at(page, 64, 5 * side);
+    await shot(side < 0 ? "overlook-left" : "overlook-right");
+  }
+  await page.mouse.wheel(-400, 0);
+  await page.mouse.wheel(-100, 0);
+  await at(page, 64);
   await page.keyboard.down("Shift");
   await page.mouse.wheel(0, -350);
   await page.keyboard.up("Shift");
@@ -171,7 +179,7 @@ test("change height, drag to look and move sideways beyond the gate", async ({
     .toBeGreaterThan(0.35);
   await expect.poll(async () => (await profile(page)).yaw).toBeLessThan(-0.4);
   await at(page, 0);
-  await page.screenshot({ path: "docs/review/look.jpg" });
+  await page.screenshot({ path: "reviews/stage-01/look.jpg" });
   await scroll(page, 23);
   await at(page, 92);
   await page.mouse.wheel(-200, 0);
@@ -235,7 +243,7 @@ test("connected districts, fork, reverse and palace return", async ({
       .toBeLessThan(0.0001);
     if (name) {
       await page.screenshot({
-        path: "docs/review/" + name + ".jpg",
+        path: "reviews/stage-01/" + name + ".jpg",
         quality: 89,
       });
       const p = await profile(page);
@@ -305,8 +313,10 @@ test("connected districts, fork, reverse and palace return", async ({
   await travel(531, "lake-bend");
   await travel(straight + 54, "ascent");
   await travel(endStation, "final-overlook");
+  expect((await profile(page)).regionalModels).toBe(0);
   expect((await profile(page)).district).toBe("royal-palace");
   await travel(432);
+  await expect.poll(async () => (await profile(page)).regionalModels).toBe(2);
   expect((await profile(page)).x).toBeGreaterThan(5);
   await travel(112);
   expect(errors).toEqual([]);

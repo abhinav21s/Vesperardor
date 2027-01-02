@@ -1,0 +1,445 @@
+2027-01-02 | Stage 01
+Blender 5.3.1 background export, neutral render and import
+Round trip OK 14 meshes 159472 bytes
+node tools/pack-foundation.mjs
+public/assets/route-test.glb 38664 bytes 648 unique triangles
+glTF Transform Meshopt decode verification
+socket_east [ 5, 0, 0 ]
+socket_entry [ 0, 0, 1 ]
+socket_exit [ 0, 0, -1 ]
+17 nodes, 6 unique meshes, test_slate and test_bronze, 1512 placed triangles
+POSITION, NORMAL, TANGENT, TEXCOORD_0 finite
+
+npm run lint && npm test
+
+> lint
+> eslint src tests
+
+
+> test
+> tsx --test tests/*.test.ts
+
+TAP version 13
+# Subtest: graph and manifest rejection
+ok 1 - graph and manifest rejection
+  ---
+  duration_ms: 5.1949
+  type: 'test'
+  ...
+# Subtest: required files
+ok 2 - required files
+  ---
+  duration_ms: 116.7212
+  type: 'test'
+  ...
+# Subtest: wheel units and dominant axis
+ok 3 - wheel units and dominant axis
+  ---
+  duration_ms: 2.6514
+  type: 'test'
+  ...
+# Subtest: branch return, clamps and reverse
+ok 4 - branch return, clamps and reverse
+  ---
+  duration_ms: 10.5746
+  type: 'test'
+  ...
+# Subtest: eye line and moving lane clearance
+ok 5 - eye line and moving lane clearance
+  ---
+  duration_ms: 10.0986
+  type: 'test'
+  ...
+# Subtest: shared load survives one release, evicts on last release
+ok 6 - shared load survives one release, evicts on last release
+  ---
+  duration_ms: 14.2155
+  type: 'test'
+  ...
+# Subtest: lateral and vertical limits hold through the full route in both directions
+ok 7 - lateral and vertical limits hold through the full route in both directions
+  ---
+  duration_ms: 50.293
+  type: 'test'
+  ...
+# Subtest: the camera crosses fully open doors before reaching the underground handoff
+ok 8 - the camera crosses fully open doors before reaching the underground handoff
+  ---
+  duration_ms: 24.0572
+  type: 'test'
+  ...
+# Subtest: all exported models carry indexed geometry and required joints
+ok 9 - all exported models carry indexed geometry and required joints
+  ---
+  duration_ms: 26.7911
+  type: 'test'
+  ...
+# Subtest: both galleries have unbroken floors at both lateral limits across the lake and return
+ok 10 - both galleries have unbroken floors at both lateral limits across the lake and return
+  ---
+  duration_ms: 18791.7153
+  type: 'test'
+  ...
+# Subtest: the fork locks on entry, reverses down the chosen path and returns to the palace
+ok 11 - the fork locks on entry, reverses down the chosen path and returns to the palace
+  ---
+  duration_ms: 19.6911
+  type: 'test'
+  ...
+# Subtest: static district vertices keep clear of the camera envelope in both galleries
+ok 12 - static district vertices keep clear of the camera envelope in both galleries
+  ---
+  duration_ms: 1863.858
+  type: 'test'
+  ...
+# Subtest: matching socket transforms and all regional dependencies
+ok 13 - matching socket transforms and all regional dependencies
+  ---
+  duration_ms: 5318.3633
+  type: 'test'
+  ...
+# Subtest: overlook sweep clears the actual sloping tunnel and brackets
+ok 14 - overlook sweep clears the actual sloping tunnel and brackets
+  ---
+  duration_ms: 2272.1756
+  type: 'test'
+  ...
+# Subtest: preload deduplicates, evicts and guards both directions
+ok 15 - preload deduplicates, evicts and guards both directions
+  ---
+  duration_ms: 6.2658
+  type: 'test'
+  ...
+# Subtest: late completion after cancellation cannot replace the new lease
+ok 16 - late completion after cancellation cannot replace the new lease
+  ---
+  duration_ms: 29.6339
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23706.3398
+
+npm run build && npm run e2e -- --workers=1 --reporter=line
+District columns: capture, zone, rolling p95 ms, calls, triangles, geometries, textures
+
+> build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 79 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                 0.51 kB │ gzip:   0.34 kB
+dist/assets/basis_transcoder-o4Hde_L7.js       57.53 kB
+dist/assets/basis_transcoder-VXdx5NbI.wasm    527.33 kB │ gzip: 247.62 kB
+dist/assets/index-BcD5NkE4.css                  1.39 kB │ gzip:   0.75 kB
+dist/assets/index-D3DJSZ1J.js               1,296.98 kB │ gzip: 377.74 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 6.95s
+
+> e2e
+> playwright test --workers=1 --reporter=line
+
+
+[WebServer] (node:27156) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:19220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 7 tests using 1 worker
+
+(node:5216) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/7] tests\foundation.spec.ts:3:1 › Blender sockets, lateral limits and paused activity
+tests\foundation.spec.ts:3:1 › Blender sockets, lateral limits and paused activity
+fixture-far {
+  d: 64,
+  station: 37.603921945628855,
+  district: 'ember-avenue',
+  branch: -1,
+  intro: false,
+  seconds: 0.33190000000596054,
+  gap: 1,
+  cityVisible: true,
+  x: 0,
+  lift: 0,
+  pitch: 0.08000000000000013,
+  yaw: 0,
+  time: 2.616999999999999,
+  p95: 38,
+  mean: 37.903676470632064,
+  calls: 52,
+  triangles: 334886,
+  geometries: 50,
+  textures: 24,
+  width: 900,
+  height: 540,
+  regionalModels: 1,
+  districts: 2,
+  calibration: true,
+  chunks: 2
+}
+
+left-limit {
+  d: 64,
+  station: 37.603921945628855,
+  district: 'ember-avenue',
+  branch: -1,
+  intro: false,
+  seconds: 0.33190000000596054,
+  gap: 1,
+  cityVisible: true,
+  x: -5,
+  lift: 0,
+  pitch: 0.08000000000000013,
+  yaw: 0,
+  time: 3.6494000000059574,
+  p95: 32.19999998807907,
+  mean: 31.567857142917966,
+  calls: 52,
+  triangles: 334886,
+  geometries: 50,
+  textures: 24,
+  width: 900,
+  height: 540,
+  regionalModels: 1,
+  districts: 2,
+  calibration: true,
+  chunks: 2
+}
+
+right-limit {
+  d: 64,
+  station: 37.603921945628855,
+  district: 'ember-avenue',
+  branch: -1,
+  intro: false,
+  seconds: 0.33190000000596054,
+  gap: 1,
+  cityVisible: true,
+  x: 5,
+  lift: 0,
+  pitch: 0.08000000000000013,
+  yaw: 0,
+  time: 4.955599999994035,
+  p95: 21.599999994039536,
+  mean: 17.0579166666915,
+  calls: 52,
+  triangles: 334886,
+  geometries: 50,
+  textures: 24,
+  width: 900,
+  height: 540,
+  regionalModels: 1,
+  districts: 2,
+  calibration: true,
+  chunks: 2
+}
+
+fixture-mid {
+  d: 76,
+  station: 49.603921945628855,
+  district: 'ember-avenue',
+  branch: -1,
+  intro: false,
+  seconds: 0.33190000000596054,
+  gap: 1,
+  cityVisible: true,
+  x: -1.6105087085611836e-16,
+  lift: 0,
+  pitch: -0.05999999999999989,
+  yaw: 0,
+  time: 6.491599999994037,
+  p95: 21.700000017881393,
+  mean: 17.108749999975164,
+  calls: 47,
+  triangles: 263862,
+  geometries: 50,
+  textures: 24,
+  width: 900,
+  height: 540,
+  regionalModels: 1,
+  districts: 2,
+  calibration: true,
+  chunks: 2
+}
+
+fixture-near {
+  d: 80,
+  station: 53.603921945628855,
+  district: 'ember-avenue',
+  branch: -1,
+  intro: false,
+  seconds: 0.33190000000596054,
+  gap: 1,
+  cityVisible: true,
+  x: -1.0293549277697439e-16,
+  lift: 0,
+  pitch: -0.03809166040570988,
+  yaw: 0,
+  time: 7.788299999982113,
+  p95: 21.799999982118607,
+  mean: 16.8375,
+  calls: 37,
+  triangles: 262782,
+  geometries: 50,
+  textures: 24,
+  width: 900,
+  height: 540,
+  regionalModels: 1,
+  districts: 2,
+  calibration: true,
+  chunks: 2
+}
+
+pause-a {
+  d: 88,
+  station: 61.603921945628855,
+  district: 'ember-avenue',
+  branch: -1,
+  intro: false,
+  seconds: 0.33190000000596054,
+  gap: 1,
+  cityVisible: true,
+  x: -7.771561172376095e-17,
+  lift: 0,
+  pitch: 0.06000000000000011,
+  yaw: 0,
+  time: 9.075799999982106,
+  p95: 21.80000001192093,
+  mean: 15.88125,
+  calls: 32,
+  triangles: 261290,
+  geometries: 50,
+  textures: 24,
+  width: 900,
+  height: 540,
+  regionalModels: 1,
+  districts: 2,
+  calibration: true,
+  chunks: 2
+}
+
+pause-b {
+  d: 88,
+  station: 61.603921945628855,
+  district: 'ember-avenue',
+  branch: -1,
+  intro: false,
+  seconds: 0.33190000000596054,
+  gap: 1,
+  cityVisible: true,
+  x: -7.771561172376095e-17,
+  lift: 0,
+  pitch: 0.06000000000000011,
+  yaw: 0,
+  time: 19.412400000005963,
+  p95: 21.30000001192093,
+  mean: 15.750416666766007,
+  calls: 32,
+  triangles: 261290,
+  geometries: 50,
+  textures: 24,
+  width: 900,
+  height: 540,
+  regionalModels: 1,
+  districts: 2,
+  calibration: true,
+  chunks: 2
+}
+
+[2/7] tests\foundation.spec.ts:43:1 › failed regional model holds a burst and retries without jumping
+[3/7] tests\world.spec.ts:21:1 › threshold study
+tests\world.spec.ts:21:1 › threshold study
+PROFILE {
+  d: 92,
+  station: 65.60392194562885,
+  district: 'ember-avenue',
+  branch: -1,
+  intro: false,
+  seconds: 30.007699999988425,
+  gap: 1,
+  cityVisible: true,
+  x: 1.1657341758564142e-16,
+  lift: 0,
+  pitch: 0,
+  yaw: 0,
+  time: 53.909900000007106,
+  p95: 10.600000023841858,
+  mean: 7.884166666616996,
+  calls: 36,
+  triangles: 281974,
+  geometries: 51,
+  textures: 24,
+  width: 585,
+  height: 351,
+  regionalModels: 1,
+  districts: 3,
+  calibration: false,
+  chunks: 2
+} [
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0',
+  'ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  3765115
+]
+
+[4/7] tests\world.spec.ts:141:1 › missing district stops travel and can retry
+[5/7] tests\world.spec.ts:158:1 › change height, drag to look and move sideways beyond the gate
+[6/7] tests\world.spec.ts:200:1 › required GLB failure can recover with reduced motion
+[7/7] tests\world.spec.ts:215:1 › connected districts, fork, reverse and palace return
+tests\world.spec.ts:215:1 › connected districts, fork, reverse and palace return
+marketplace marketplace 25 38 333345 49 26
+
+residential residential 21.099999994039536 47 548659 64 33
+
+sitting-room residential 21.30000001192093 51 487827 70 33
+
+recreation recreation 21.599999994039536 55 447954 70 28
+
+artisans artisans 22 49 357130 76 29
+
+gardens gardens 22.30000001192093 47 339954 74 26
+
+transportation transportation 21.900000005960464 47 282774 73 27
+
+dragon-sanctuary dragon-sanctuary 24.19999998807907 47 321031 75 30
+
+ancient-temple ancient-temple 21.599999994039536 44 247792 71 26
+
+royal-palace royal-palace 20.19999998807907 44 258740 71 26
+
+council royal-palace 19 42 277701 71 27
+
+secret-chamber secret-chamber 14.900000005960464 32 226364 68 25
+
+forbidden-passages forbidden-passages 13.599999994039536 27 190970 60 25
+
+ruin-gallery forbidden-passages 13.900000005960464 29 250448 61 27
+
+forgotten-realm forgotten-realm 18.299999982118607 27 264741 59 27
+
+elder forgotten-realm 19.19999998807907 26 264693 59 27
+
+return-passage return-passage 16.30000001192093 21 222477 54 24
+
+lake-bend return-passage 15.099999994039536 15 168135 49 22
+
+ascent return-passage 19.200000017881393 34 110614 54 21
+
+final-overlook royal-palace 16.5 32 138966 63 21
+
+  7 passed (2.7m)

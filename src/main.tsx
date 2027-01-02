@@ -1,11 +1,19 @@
-import { Component, useEffect, useState, useRef, type ReactNode } from "react";
+import {
+  Component,
+  lazy,
+  Suspense,
+  useEffect,
+  useState,
+  useRef,
+  type ReactNode,
+} from "react";
 import { createRoot } from "react-dom/client";
 import { Canvas } from "@react-three/fiber";
 import { create } from "zustand";
 import { loadCast, type Cast } from "./cast";
 import { Travel, junction } from "./route";
 import { Cache, districts, load, type District } from "./stream";
-import { World } from "./world";
+import { World, type LoadNotice } from "./world";
 import { wind } from "./wind";
 import "./style.css";
 
@@ -45,7 +53,7 @@ const useSettings = create(() => ({
   quality: "Medium" as keyof typeof levels,
   reduced: matchMedia("(prefers-reduced-motion: reduce)").matches,
 }));
-function Controls() {
+function Controls({ travel }: { travel: Travel }) {
   const { quality, reduced } = useSettings();
   const audio = useRef<ReturnType<typeof wind> | null>(null);
   const [on, toggle] = useState(false),
@@ -66,7 +74,7 @@ function Controls() {
   );
   async function sound() {
     try {
-      if (!on) await (audio.current ??= wind()).resume();
+      if (!on) await (audio.current ??= wind(() => travel.distance)).resume();
       toggle(!on);
     } catch {
       fail(true);
@@ -80,7 +88,7 @@ function Controls() {
       <details>
         <summary>Settings</summary>
         <section>
-          <small>Mountain approach · temporary wind</small>
+          <small>Mountain wind and cavern reflections</small>
           <label>
             Volume
             <input
@@ -147,8 +155,11 @@ class Boundary extends Component<{ children: ReactNode }> {
   }
 }
 function App() {
+  const [notice, notify] = useState<LoadNotice | null>(null);
   const [travel] = useState(() => new Travel());
-  const [intro, showIntro] = useState(true);
+  const [intro, showIntro] = useState(
+    !new URLSearchParams(location.search).has("gate"),
+  );
   const [cast, setCast] = useState<Cast>();
   const [failed, setFailed] = useState(false);
   const [tries, setTries] = useState(0);
@@ -201,6 +212,7 @@ function App() {
           }
         >
           <World
+            notify={notify}
             cast={cast}
             intro={intro}
             finish={finish}
@@ -211,7 +223,7 @@ function App() {
           />
         </Canvas>
       )}
-      <Controls />
+      <Controls travel={travel} />
       {failed ? (
         <footer role="alert">
           Model loading failed{" "}
@@ -233,6 +245,15 @@ function App() {
         <footer role="status">
           Loading {first.data ? "Ember Avenue" : "entrance"}…
         </footer>
+      ) : notice ? (
+        notice.retry ? (
+          <footer role="alert">
+            District model unavailable{" "}
+            <button onClick={notice.retry}>Retry</button>
+          </footer>
+        ) : (
+          <footer role="status">Loading nearby district…</footer>
+        )
       ) : intro ? (
         <button className="skip" onClick={finish}>
           Skip intro
@@ -254,8 +275,23 @@ function App() {
     </>
   );
 }
+const Benchmark = lazy(() => import("./benchmark"));
+const Actors = lazy(() => import("./actors"));
+const params = new URLSearchParams(location.search);
 createRoot(document.getElementById("root")!).render(
   <Boundary>
-    <App />
+    {params.has("varkhen") || params.has("citizens") ? (
+      <Suspense fallback={null}>
+        <Actors />
+      </Suspense>
+    ) : params.has("benchmark") ? (
+      <Suspense
+        fallback={<footer role="status">Loading material study…</footer>}
+      >
+        <Benchmark />
+      </Suspense>
+    ) : (
+      <App />
+    )}
   </Boundary>,
 );

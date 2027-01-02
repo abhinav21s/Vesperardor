@@ -1,3 +1,4 @@
+import { manifests } from "./residency";
 import { LakeAir } from "./lake";
 import { useState, useMemo, useEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
@@ -26,14 +27,16 @@ function Occupant({
   const [kind, x, z, yaw, size, y = 0] = pose;
   const person = kind === "weaver" || kind === "gardener";
   const flying = kind === "aetherwing";
+  const source = cast[kind];
   const model = useMemo(() => {
+    if (!source) throw Error("Missing regional model " + kind);
     const obj = person
       ? dressed(
-          cast[kind] as T.Group,
+          source,
           [0x99734c, 0x406685, 0xb14536, 0x633461][index % 4],
           index % 3 === 1,
         )
-      : clone(cast[kind]);
+      : clone(source);
     obj.getObjectByName("saddle")?.clear();
     obj.traverse((b) => {
       if (b instanceof T.Bone) b.rotation.set(0, 0, 0);
@@ -42,7 +45,7 @@ function Occupant({
     obj.rotation.set(0, yaw, 0);
     obj.scale.setScalar(size);
     return obj;
-  }, [cast, kind, person, index, size, yaw]);
+  }, [source, kind, person, index, size, yaw]);
   useEffect(
     () => () =>
       model.traverse((o) => {
@@ -131,14 +134,16 @@ function Static({ object }: { object: T.Group }) {
 
 function District({
   stop,
+  root,
   cast,
   near,
 }: {
   stop: (typeof stops)[number];
+  root: [number, number, number];
   cast: Cast;
   near: boolean;
 }) {
-  const [id, c, y] = stop;
+  const [id, c] = stop;
   const { object, residents, fires } = useMemo(() => buildZone(id), [id]);
   const wall = useMemo(() => {
     const cliff = near ? cast.cliff : cast.distant;
@@ -181,7 +186,7 @@ function District({
     [wall],
   );
   return (
-    <group position={[0, y, -c]}>
+    <group name={"district:" + id} position={root}>
       <Static object={object} />
       <primitive object={wall} />
       {near &&
@@ -277,14 +282,20 @@ export function City({ travel, cast }: { travel: Travel; cast: Cast }) {
   });
   const pt = cityPoint(sample, 0, travel.branch);
   return (
-    <group visible={sample >= 30}>
+    <group name="districts" visible={sample >= 30}>
       <Static object={deck} />
       {sample < 170 && <primitive object={vista} />}
-      {stops.map((stop) => {
-        const dist = Math.hypot(pt.x, pt.z + stop[1]);
+      {manifests.map(({ root, id }, index) => {
+        const dist = Math.hypot(pt.x, pt.z - root[2]);
         return (
           dist < 112 && (
-            <District key={stop[0]} stop={stop} cast={cast} near={dist < 37} />
+            <District
+              key={id}
+              root={root}
+              stop={stops[index]}
+              cast={cast}
+              near={dist < 37}
+            />
           )
         );
       })}

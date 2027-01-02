@@ -56,13 +56,57 @@ export function Sky() {
  void main(){
  vec3 p=normalize(dir);
  float d=distance(p,normalize(vec3(-.73,.13,-.58)));
- vec3 c=mix(vec3(1.1,.38,.16),vec3(.095,.07,.16),smoothstep(-.09,.55,p.y));
- c+=vec3(1.,.51,.18)*(.06/(.04+d*d)+3.*(1.-smoothstep(.036,.04,d)));
+ vec3 c=mix(vec3(.46,.36,.39),vec3(.065,.135,.26),smoothstep(-.09,.55,p.y));
+ c+=vec3(.68,.57,.55)*(.025/(.12+d*d));
  gl_FragColor=vec4(c,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`}
       />
     </mesh>
+  );
+}
+
+// Small light-catching motes drift within the lantern bays on the world clock.
+export function Dust({ reduced }: { reduced: boolean }) {
+  const geometry = useMemo(() => {
+    const g = new T.BufferGeometry(),
+      pos = [];
+    for (let i = 0; i < 270; i++) {
+      const t = 2 + 26 * ((i * 0.618034) % 1);
+      pos.push(
+        1.1 + 3.36 * Math.sin(132 * i),
+        20 - (t * 16) / 30 + 0.45 + 4.6 * ((i * 0.38177) % 1),
+        -8 - t,
+      );
+    }
+    g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
+    return g;
+  }, []);
+  const uniforms = useMemo(() => ({ seconds: { value: 0 } }), []);
+  useFrame(({ clock }) => {
+    uniforms.seconds.value = reduced ? 0 : clock.elapsedTime;
+  });
+  return (
+    <points geometry={geometry}>
+      <shaderMaterial
+        uniforms={uniforms}
+        transparent
+        depthWrite={false}
+        blending={T.AdditiveBlending}
+        vertexShader={`uniform float seconds;
+varying float light;
+void main(){
+vec3 p=position;
+p.x+=.19*sin(seconds*.27+p.z*8.);
+p.y+=.28*sin(seconds*.42+p.x*23.);
+vec4 eye=modelViewMatrix*vec4(p,1.);
+light=smoothstep(1.,3.,-eye.z)*(1.-smoothstep(5.,12.,-eye.z))*(.13+.10*sin(p.y*14.+seconds*.4));
+gl_Position=projectionMatrix*eye;gl_PointSize=clamp(12./max(1.,-eye.z),1.,3.);
+}`}
+        fragmentShader={`varying float light;
+void main(){gl_FragColor=vec4(1.,.72,.43,light*(1.-smoothstep(.1,.5,length(gl_PointCoord-.5))));}`}
+      />
+    </points>
   );
 }

@@ -1,0 +1,281 @@
+varkhen 408280 bytes 19576 triangles 2 maps 19 bones Walk Idle Turn Start Stop
+varkhen-far 188424 bytes 6762 triangles 2 maps 19 bones Walk Idle Turn Start Stop
+citizen0 317012 bytes 15920 triangles 2 maps 14 bones Idle Walk Talk Carry Sit Work Ride
+citizen0-far 158760 bytes 7002 triangles 2 maps 14 bones Idle Walk Talk Carry Sit Work Ride
+citizen1 331728 bytes 16116 triangles 2 maps 14 bones Idle Walk Talk Carry Sit Work Ride
+citizen1-far 173832 bytes 7426 triangles 2 maps 14 bones Idle Walk Talk Carry Sit Work Ride
+citizen2 306652 bytes 13916 triangles 2 maps 14 bones Idle Walk Talk Carry Sit Work Ride
+citizen2-far 161128 bytes 6532 triangles 2 maps 14 bones Idle Walk Talk Carry Sit Work Ride
+citizen3 327728 bytes 15864 triangles 2 maps 14 bones Idle Walk Talk Carry Sit Work Ride
+citizen3-far 161920 bytes 6978 triangles 2 maps 14 bones Idle Walk Talk Carry Sit Work Ride
+citizen4 336208 bytes 16500 triangles 2 maps 14 bones Idle Walk Talk Carry Sit Work Ride
+citizen4-far 179076 bytes 7672 triangles 2 maps 14 bones Idle Walk Talk Carry Sit Work Ride
+citizen5 315216 bytes 15460 triangles 2 maps 14 bones Idle Walk Talk Carry Sit Work Ride
+citizen5-far 170144 bytes 7646 triangles 2 maps 14 bones Idle Walk Talk Carry Sit Work Ride
+citizen6 312384 bytes 14804 triangles 2 maps 14 bones Idle Walk Talk Carry Sit Work Ride
+citizen6-far 157816 bytes 6652 triangles 2 maps 14 bones Idle Walk Talk Carry Sit Work Ride
+citizen7 345092 bytes 16232 triangles 2 maps 14 bones Idle Walk Talk Carry Sit Work Ride
+citizen7-far 184596 bytes 7420 triangles 2 maps 14 bones Idle Walk Talk Carry Sit Work Ride
+pilot 276380 bytes 15920 triangles 2 maps 14 bones Ride
+
+> lint
+> eslint src tests
+
+
+> test
+> tsx --test tests/*.test.ts
+
+TAP version 13
+# {
+#   min: 0.0019786903681154877,
+#   max: 0.0019786903681154877,
+#   edge: 0.23007836169588414,
+#   lamp: 0.10169835080797487,
+#   slip: 2.9524418711792076e-14,
+#   grip: 0.0005459150359021655
+# }
+# {
+#   min: 0.0019563492513661185,
+#   max: 0.0019563492513661185,
+#   edge: 0.23014336279492387,
+#   lamp: 0.10177684191953815,
+#   slip: 2.9524418711792076e-14,
+#   grip: 0.0005459150359021655
+# }
+# Subtest: contact and lane
+ok 1 - contact and lane
+  ---
+  duration_ms: 1997.0163
+  type: 'test'
+  ...
+# Subtest: contact and lane -far
+ok 2 - contact and lane -far
+  ---
+  duration_ms: 682.0281
+  type: 'test'
+  ...
+# Subtest: citizen variants share rig controls and deliver seven finite clips
+ok 3 - citizen variants share rig controls and deliver seven finite clips
+  ---
+  duration_ms: 181.8269
+  type: 'test'
+  ...
+# Subtest: graph and manifest rejection
+ok 4 - graph and manifest rejection
+  ---
+  duration_ms: 1.8381
+  type: 'test'
+  ...
+# Subtest: required files
+ok 5 - required files
+  ---
+  duration_ms: 29.6022
+  type: 'test'
+  ...
+# Subtest: wheel units and dominant axis
+ok 6 - wheel units and dominant axis
+  ---
+  duration_ms: 0.3777
+  type: 'test'
+  ...
+# Subtest: branch return, clamps and reverse
+ok 7 - branch return, clamps and reverse
+  ---
+  duration_ms: 2.1144
+  type: 'test'
+  ...
+# Subtest: eye line and moving lane clearance
+ok 8 - eye line and moving lane clearance
+  ---
+  duration_ms: 3.6405
+  type: 'test'
+  ...
+# Subtest: shared load survives one release, evicts on last release
+ok 9 - shared load survives one release, evicts on last release
+  ---
+  duration_ms: 1.2158
+  type: 'test'
+  ...
+# Subtest: lateral and vertical limits hold through the full route in both directions
+ok 10 - lateral and vertical limits hold through the full route in both directions
+  ---
+  duration_ms: 18.072
+  type: 'test'
+  ...
+# Subtest: the camera crosses fully open doors before reaching the underground handoff
+ok 11 - the camera crosses fully open doors before reaching the underground handoff
+  ---
+  duration_ms: 5.5611
+  type: 'test'
+  ...
+# Subtest: all exported models carry indexed geometry and required joints
+ok 12 - all exported models carry indexed geometry and required joints
+  ---
+  duration_ms: 5.7517
+  type: 'test'
+  ...
+# Subtest: both galleries have unbroken floors at both lateral limits across the lake and return
+ok 13 - both galleries have unbroken floors at both lateral limits across the lake and return
+  ---
+  duration_ms: 11205.5523
+  type: 'test'
+  ...
+# Subtest: the fork locks on entry, reverses down the chosen path and returns to the palace
+ok 14 - the fork locks on entry, reverses down the chosen path and returns to the palace
+  ---
+  duration_ms: 3.8529
+  type: 'test'
+  ...
+# Subtest: static district vertices keep clear of the camera envelope in both galleries
+ok 15 - static district vertices keep clear of the camera envelope in both galleries
+  ---
+  duration_ms: 392.7404
+  type: 'test'
+  ...
+# Subtest: matching socket transforms and all regional dependencies
+ok 16 - matching socket transforms and all regional dependencies
+  ---
+  duration_ms: 1866.8911
+  type: 'test'
+  ...
+# Subtest: overlook sweep clears the actual sloping tunnel and brackets
+ok 17 - overlook sweep clears the actual sloping tunnel and brackets
+  ---
+  duration_ms: 1127.2282
+  type: 'test'
+  ...
+# Subtest: preload deduplicates, evicts and guards both directions
+ok 18 - preload deduplicates, evicts and guards both directions
+  ---
+  duration_ms: 2.1458
+  type: 'test'
+  ...
+# Subtest: late completion after cancellation cannot replace the new lease
+ok 19 - late completion after cancellation cannot replace the new lease
+  ---
+  duration_ms: 4.2994
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12332.4665
+
+> build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 84 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                 0.51 kB │ gzip:   0.34 kB
+dist/assets/basis_transcoder-o4Hde_L7.js       57.53 kB
+dist/assets/basis_transcoder-VXdx5NbI.wasm    527.33 kB │ gzip: 247.62 kB
+dist/assets/index-BcD5NkE4.css                  1.39 kB │ gzip:   0.75 kB
+dist/assets/actors-DP6Oe9fp.js                  5.48 kB │ gzip:   2.73 kB
+dist/assets/benchmark-0R5ljPbb.js               5.64 kB │ gzip:   2.63 kB
+dist/assets/index-lAuGGEbw.js               1,301.51 kB │ gzip: 379.78 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 6.06s
+
+> e2e
+> playwright test actors.spec.ts world.spec.ts -g study (pilot|rider|far|activity|lineup|distant)|portraits|paused activity video|missing district|GLB failure --workers=1 --reporter=line
+
+[WebServer] (node:15092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:11052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 10 tests using 1 worker
+
+(node:26852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/10] tests\actors.spec.ts:12:3 › study pilot
+tests\actors.spec.ts:12:3 › study pilot
+pilot {"t":2.0055999999940375,"lit":false,"radius":6.700000000000001,"angle":1.15,"height":1.35,"x":0,"actors":2,"frames":106,"p95":23.299999982118607,"mean":17.520754717149824,"geometries":12,"textures":16,"calls":12,"triangles":35498,"pose":[-0.005427810231570337,1.641492791791668,-0.0058772823541709445]}
+
+pilot-later {"t":3.8331999999880737,"lit":false,"radius":6.7,"angle":1.15,"height":1.35,"x":0,"actors":2,"frames":180,"p95":20.399999976158142,"mean":11.183888888855774,"geometries":12,"textures":16,"calls":12,"triangles":35498,"pose":[-0.010936626918415937,1.6229730053686624,0.006233262298988875]}
+
+pilot-front {"t":5.803199999988072,"lit":false,"radius":6.699999999999999,"angle":0.23001238553115622,"height":1.35,"x":0,"actors":2,"frames":180,"p95":18.400000005960464,"mean":11.358888888855775,"geometries":12,"textures":16,"calls":12,"triangles":35498,"pose":[-0.003980328063106261,1.6455422615692576,0.004330629793323788]}
+
+pilot-rear {"t":7.204199999988073,"lit":false,"radius":6.700000000000001,"angle":2.9899265236521697,"height":1.35,"x":0,"actors":2,"frames":180,"p95":17.400000005960464,"mean":11.098888888955116,"geometries":12,"textures":16,"calls":12,"triangles":35498,"pose":[-0.006038782260482803,1.639692546767852,-0.006323906765757407]}
+
+pilot-near {"t":8.804199999988064,"lit":false,"radius":4.145865958176866,"angle":1.3570050048727735,"height":1.35,"x":0,"actors":2,"frames":180,"p95":18.299999982118607,"mean":11.699444444477558,"geometries":12,"textures":16,"calls":12,"triangles":35498,"pose":[0.00501870788435353,1.642638075688269,-0.005440165745441285]}
+
+pilot-reverse {"t":10.204099999994014,"lit":false,"radius":10.827647372552976,"angle":1.3570000000010272,"height":1.35,"x":0,"actors":2,"frames":180,"p95":19.5,"mean":11.631111111077997,"geometries":12,"textures":16,"calls":12,"triangles":35498,"pose":[-0.011951852310771576,1.6158197333728777,-0.0032375129369788557]}
+
+pilot-warm {"t":12.007799999982083,"lit":true,"radius":10.827698494692266,"angle":1.3569999999999998,"height":1.35,"x":0,"actors":2,"frames":180,"p95":18.299999982118607,"mean":12.497777777744664,"geometries":12,"textures":16,"calls":12,"triangles":35498,"pose":[-0.0006177659797555435,1.649047797115273,0.0006746191431146986]}
+
+[2/10] tests\actors.spec.ts:12:3 › study rider
+tests\actors.spec.ts:12:3 › study rider
+rider {"t":1.6067000000178804,"lit":false,"radius":6.699999999999999,"angle":1.15,"height":1.35,"x":0,"actors":2,"frames":126,"p95":18.599999994039536,"mean":11.23015873015873,"geometries":12,"textures":16,"calls":12,"triangles":35498,"pose":[-0.0018505663023320024,1.6483131802285516,0.0020208599037117173]}
+
+rider-later {"t":2.804300000011918,"lit":false,"radius":6.700000000000001,"angle":1.15,"height":1.35,"x":0,"actors":2,"frames":180,"p95":17.900000005960464,"mean":10.65333333330022,"geometries":12,"textures":16,"calls":12,"triangles":35498,"pose":[-0.011229912274393686,1.6208757606756299,0.00543389886034474]}
+
+rider-front {"t":4.201599999994035,"lit":false,"radius":6.7,"angle":0.23005860552346477,"height":1.35,"x":0,"actors":2,"frames":180,"p95":15.599999994039536,"mean":9.452777777777778,"geometries":12,"textures":16,"calls":12,"triangles":35498,"pose":[0,1.6494140625,0]}
+
+rider-rear {"t":5.60590000000595,"lit":false,"radius":6.7,"angle":2.9898960888489525,"height":1.35,"x":0,"actors":2,"frames":180,"p95":15.900000005960466,"mean":9.96777777771155,"geometries":12,"textures":16,"calls":12,"triangles":35498,"pose":[0.009667374236017219,1.6277114836091493,-0.006741038966690501]}
+
+rider-near {"t":7.207499999999983,"lit":false,"radius":4.145894848968419,"angle":1.3570124414268925,"height":1.35,"x":0,"actors":2,"frames":180,"p95":17.400000005960464,"mean":11.114999999933772,"geometries":12,"textures":16,"calls":12,"triangles":35498,"pose":[-0.005814749782466225,1.6403909978777484,-0.006249233338739251]}
+
+rider-reverse {"t":8.609700000017853,"lit":false,"radius":10.827658735934344,"angle":1.35700000000249,"height":1.35,"x":0,"actors":2,"frames":180,"p95":16.900000005960464,"mean":11.156666666766007,"geometries":12,"textures":16,"calls":12,"triangles":35498,"pose":[0.01229161079725772,1.6142681928202485,0.0013232242085286336]}
+
+rider-warm {"t":10.602300000011862,"lit":true,"radius":10.827698494692374,"angle":1.3569999999999998,"height":1.35,"x":0,"actors":2,"frames":180,"p95":16.099999994039536,"mean":11.069999999966885,"geometries":12,"textures":16,"calls":12,"triangles":35498,"pose":[0.009659864734868252,1.6277395144117053,0.006744043240067754]}
+
+[3/10] tests\actors.spec.ts:12:3 › study far
+tests\actors.spec.ts:12:3 › study far
+far {"t":1.403400000005958,"lit":false,"radius":6.699999999999999,"angle":1.15,"height":1.35,"x":0,"actors":2,"frames":138,"p95":14.100000023841858,"mean":9.163768115898836,"geometries":12,"textures":16,"calls":12,"triangles":13766,"pose":[0.011244234687238189,1.6207720197223574,-0.005393984129051808]}
+
+far-later {"t":2.8087000000178755,"lit":false,"radius":6.700000000000001,"angle":1.15,"height":1.35,"x":0,"actors":2,"frames":180,"p95":12.5,"mean":7.960000000066227,"geometries":12,"textures":16,"calls":12,"triangles":13766,"pose":[-0.011329436334598066,1.6201548180151706,0.005156538397228173]}
+
+far-warm {"t":4.400900000005949,"lit":true,"radius":6.700000000000001,"angle":1.15,"height":1.35,"x":0,"actors":2,"frames":180,"p95":13.900000005960464,"mean":9.219444444444445,"geometries":12,"textures":16,"calls":12,"triangles":13766,"pose":[0.01152999857800969,1.6187015109360918,0.004597601126105756]}
+
+[4/10] tests\actors.spec.ts:12:3 › study lineup
+tests\actors.spec.ts:12:3 › study lineup
+lineup {"t":1.6080999999940369,"lit":false,"radius":7.85,"angle":0,"height":1,"x":0,"actors":8,"frames":92,"p95":19.799999982118607,"mean":14.234782608630864,"geometries":69,"textures":85,"calls":69,"triangles":124814,"pose":[-3.1112109663097405,1.5005892542163886,-0.002082358596879285]}
+
+lineup-later {"t":2.8045999999940348,"lit":false,"radius":7.85,"angle":0,"height":1,"x":0,"actors":8,"frames":180,"p95":18,"mean":12.465555555456215,"geometries":69,"textures":85,"calls":69,"triangles":124814,"pose":[-3.1154207425483937,1.5072129116731665,0.00316248433069223]}
+
+lineup-side {"t":4.408800000011916,"lit":false,"radius":4.857472040816554,"angle":0,"height":1,"x":1.7199749083568452,"actors":8,"frames":180,"p95":18.400000005960464,"mean":13.566666666666666,"geometries":69,"textures":85,"calls":69,"triangles":124814,"pose":[-3.113478887779324,1.4996598645277643,0.0006769380242640682]}
+
+lineup-warm {"t":5.811200000017874,"lit":true,"radius":7.8499898249758004,"angle":0,"height":1,"x":0.00000412651668892346,"actors":8,"frames":180,"p95":16.400000005960464,"mean":11.970000000132455,"geometries":69,"textures":85,"calls":69,"triangles":124814,"pose":[-3.1150625831718988,1.5072162445772168,0.002694829078558069]}
+
+[5/10] tests\actors.spec.ts:12:3 › study activity
+tests\actors.spec.ts:12:3 › study activity
+activity {"t":1.6096999999880781,"lit":false,"radius":7.85,"angle":0,"height":1,"x":0,"actors":8,"frames":99,"p95":24.900000005960464,"mean":13.655555555615763,"geometries":76,"textures":85,"calls":77,"triangles":125858,"pose":[-3.11483674260265,1.5047755152708577,-0.006090797284848777]}
+
+activity-later {"t":2.803299999982117,"lit":false,"radius":7.85,"angle":0,"height":1,"x":0,"actors":8,"frames":180,"p95":19.400000005960464,"mean":12.01777777771155,"geometries":76,"textures":85,"calls":77,"triangles":125858,"pose":[-3.1106294822655065,1.5020560452763525,0.00877155334640274]}
+
+activity-warm {"t":4.201699999988075,"lit":true,"radius":7.85,"angle":0,"height":1,"x":0,"actors":8,"frames":180,"p95":20.19999998807907,"mean":11.647777777744665,"geometries":76,"textures":85,"calls":77,"triangles":125858,"pose":[-3.114135481309315,1.5064762728139274,-0.003127281380397475]}
+
+[6/10] tests\actors.spec.ts:12:3 › study distant
+tests\actors.spec.ts:12:3 › study distant
+distant {"t":1.6021999999880783,"lit":false,"radius":7.85,"angle":0,"height":1,"x":0,"actors":8,"frames":83,"p95":21.80000001192093,"mean":15.842168674770608,"geometries":69,"textures":85,"calls":69,"triangles":57330,"pose":[-3.111259147707099,1.5005540083963056,-0.0020261124606928116]}
+
+distant-later {"t":2.8131999999880786,"lit":false,"radius":7.85,"angle":0,"height":1,"x":0,"actors":8,"frames":171,"p95":20,"mean":14.771345029274622,"geometries":69,"textures":85,"calls":69,"triangles":57330,"pose":[-3.115508340321997,1.5072119719253179,0.0032773581334188226]}
+
+distant-warm {"t":4.405099999994035,"lit":true,"radius":7.85,"angle":0,"height":1,"x":0,"actors":8,"frames":180,"p95":18.600000023841858,"mean":13.636666666633554,"geometries":69,"textures":85,"calls":69,"triangles":57330,"pose":[-3.1135172900188364,1.4996505310748403,0.00072480245892]}
+
+[7/10] tests\actors.spec.ts:67:1 › portraits
+[8/10] tests\actors.spec.ts:93:1 › paused activity video and avenue
+tests\actors.spec.ts:93:1 › paused activity video and avenue
+avenue {"d":92,"station":65.60392194562885,"district":"ember-avenue","branch":-1,"intro":false,"seconds":0.36040000000596056,"gap":1,"cityVisible":true,"x":1.4,"lift":0,"pitch":0.05965331186116405,"yaw":-0.64,"time":5.8467999999821165,"p95":27.400000005960464,"mean":21.979166666666668,"calls":43,"triangles":284922,"geometries":62,"textures":37,"width":1120,"height":740,"regionalModels":1,"districts":3,"calibration":false,"chunks":2}
+
+avenue-later {"d":92,"station":65.60392194562885,"district":"ember-avenue","branch":-1,"intro":false,"seconds":0.36040000000596056,"gap":1,"cityVisible":true,"x":1.4,"lift":0,"pitch":0.05965331186116405,"yaw":-0.64,"time":8.711899999976152,"p95":27.799999982118607,"mean":22.002499999975164,"calls":43,"triangles":284922,"geometries":62,"textures":37,"width":1120,"height":740,"regionalModels":1,"districts":3,"calibration":false,"chunks":2}
+
+[9/10] tests\world.spec.ts:141:1 › missing district stops travel and can retry
+[10/10] tests\world.spec.ts:200:1 › required GLB failure can recover with reduced motion
+  10 passed (1.8m)

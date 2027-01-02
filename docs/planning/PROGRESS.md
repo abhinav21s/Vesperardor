@@ -2,7 +2,11 @@
 
 ## Current state
 
-**Connected district prototype, 2027-01-01.** The [latest brief](../step-impl.md) extends the study through the lake and back to the palace. Phase 0 art approval and Phase 3 visual quality remain open. No production asset approvals or deployment.
+**Stage 08 · In progress · 2027-01-02.** [Descent](../../reviews/stage-08/README.md) connects the existing gate and overlook. The user approved Stage 07 with temporary guardian and flying dragon studies. Stages 03 and 04 remain open. No Stage 09 work.
+
+## Previous state
+
+**Stages 05 and 06 · Ready for review · 2027-01-02.** [Mounted pair](../../reviews/stage-05/README.md) · [Citizen Kit](../../reviews/stage-06/README.md) · [Tracker](../../reviews/STAGE-TRACKER.md). Stage 02 remains in review. Stages 03 and 04 remain open.
 
 ## Milestone status
 
@@ -12,7 +16,7 @@
 | 1 — Engine foundation | Prototype tested | Extend resource and fallback tests |
 | 2 — Navigation/streaming | Connected route and fork tested | Network streaming, eviction and device tests |
 | 3 — Entrance vertical slice | Exterior and animation study in review | Actual walkthrough and measured profile |
-| 4 — Population/creatures | Seven GLB studies | Rig/animation and performance review |
+| 4 — Population/creatures | Eight-person kit and mounted pair in review | Rig/animation and performance review |
 | 5 — Living city | Traversable study | Complete side streets and performances |
 | 6 — Sanctuary/temple/palace | Traversable study | Visual/functional review |
 | 7 — Hidden world/return | Both paths and return in review | Creature, lake and skyline review |
@@ -20,7 +24,7 @@
 
 ## Next action
 
-Finish the Phase 3 entrance benchmark, especially guardian sculpting, distinct volcanic strata, cast animation and lighting. Profile the assembly cost at the market and homes before increasing detail further.
+Review the [mounted Varkhen](../../reviews/stage-05/mounted-blender.png) and [eight portraits](../../reviews/stage-06/portraits.md) before expanding the cast. Confirm the [Stage 02 material board](../../reviews/stage-02/materials.md) before resuming the skipped guardian and flying dragon stages.
 
 ## Work log template (append per milestone/session)
 
@@ -103,3 +107,32 @@ npm run lint, npm test (7/7), strict build (large JS warning) and npm run e2e (3
 - Repaired tangent export by triangulating the evaluated meshes. Replaced an incomplete material output group with the built-in Blender glTF group after the first import test. The separate Blender 5.3.1 process then successfully imported all 23 components, 40,480 triangles, six embedded images, UVs, normals and tangents. Verified the base at zero and top at 12 m. glTF Transform read the attributes with finite values. Ruff passed for both scripts.
 - Reviewed the reimported [portrait](../review/pillar-portrait.png), [wing relief](../review/pillar-capital.png) and [plinth](../review/pillar-base.png). Added UV coordinates to the chip cutters to carry the basalt grain onto the exposed faces. These are studio renders of the exported asset.
 - Only the standalone asset was requested. No web runtime changes or browser performance measurements. Next, derive a lower-detail instancing variant and test clearance and draw cost at temple scale before replacing the current prototype.
+
+## 2027-01-02 · Stage 00 · Ready for review
+
+- Audited all shared and district specs, all four reference images, local runtime, routes, hardware and assets. [Report](../../reviews/stage-00/README.md), 34 current Edge frames, [test output](../../reviews/stage-00/checks.txt), [MCP scene](../../reviews/stage-00/blender.txt) and [material viewport](../../reviews/stage-00/blender.png) accompany the tracker, D-018 and inventory update. Existing docs/review deletions left untouched.
+- Isolated local run passed lint, 12 unit tests, strict production build with large chunk warning, five browser tests and an additional position check. Windows Edge 159 on Intel UHD, 4,097,180 B local transfer. Low stationary street 585 × 351 p95 8.1 ms, 34 calls, 258,262 triangles. Medium residential 900 × 540 p95 28.6 ms. No GPU or memory-byte measurements.
+- Verified independent street movement and physical return. At d 64, x ±5 m both views are obstructed despite passing coordinate checks. Missing production districts, hero art, full streaming, character performances, species and score are detailed in the report. Physical touch, High, cross-browser and deployed checks remain outstanding. No runtime or art edits. Waiting for review.
+
+## 2027-01-02 · Stage 01 · Ready for review
+
+- D-019 and TECH-01 record the Blender scale fixture, compressed delivery, sockets, district leases and three-height clearance sweep. Both five-metre overlook limits now show the avenue. See [changed files and captures](../../reviews/stage-01/README.md).
+- Lint, 16 unit tests, strict build with bundle warning and seven Edge tests passed. [Logs](../../reviews/stage-01/checks.txt) include retries and route profiles. Windows Intel UHD Low street p95 10.6 ms, 36 calls, 281,974 triangles, local transfer 3,765,115 B. Medium market p95 25 ms. Production geometry, KTX2 asset validation, sustained memory and mobile checks remain open.
+
+## 2027-01-02 · Stage 02 · Ready for review
+
+[Editable Ashwing study, controls, evidence and limits](../../reviews/stage-02/README.md) · D-020 · ART-02. Blender 5.3.1 produced both detail levels and nine maps. Lint, strict build with chunk warning, 16 unit tests and two focused Edge tests passed. Intel UHD at 1120 × 740, four main-pass draws, near p95 27.3 ms. Physical mobile and GPU memory remain unmeasured. Awaiting material and motif approval before scaling up.
+
+## 2027-01-02 · Stages 05 and 06 · Ready for review
+
+- D-021 and D-022 document scope, earlier open stages and review boundaries. DRG-01 and HUM-01/02 have [editable scenes](../../art/actors/README.md), two detail levels, rigged actions and browser evidence. The avenue uses the new rider. Other district crowds await review.
+- Replaced the old avenue gait whose lowest vertex dipped 14.2 cm below grade. The new production GLB samples stay about 2 mm above grade and report 0.55 mm maximum hand-to-grip joint error. Earlier checks exposed tail incursions and flattened forearms. Adjusted route, weights, reins, stirrups and skirt coverage. [Checks](../../reviews/stage-05/checks.txt).
+- Ruff, ESLint, strict build with large chunk warning, 19 unit and ten focused Edge tests passed. Repeated portrait test after timing around blinks. Windows at 1120 × 740, mounted studio 17.9 ms p95, avenue 27.8 ms, eight-person activity 19.4 ms. [Video](../../reviews/stage-06/activity.webm). No physical mobile or sustained GPU profiling. Angular hair, cloth overlap and pose variation still need review. No release or mass population.
+
+## 2027-01-02 · Stage 07 · Needs revision
+
+[Architecture, file list, captures and metrics](../../reviews/stage-07/README.md). Built and reopened the packed gate, connected the bridge to the existing vault and checked reversible motion. 20 unit and four targeted Edge tests passed. Intel UHD wide p95 26.4 ms, recorded return 46.3 ms. The single-level gate remains resident. Replace temporary guardians and flyer, review guard motion and profile on mobile before final acceptance.
+
+## 2027-01-02 · Stage 07 narrow-screen pass
+
+Updated tools/gate.py, tools/pack-ashwing.mjs, src/cast.tsx, tests/gate.{test,spec}.ts, the [runtime asset](../../public/assets/gate-compact.glb), [review](../../reviews/stage-07/README.md), tracker, inventory and D-024. Blender 5.3.1 exported a lighter gate. Both detail levels passed clearance tests. Ruff, ESLint, 21 unit tests, TypeScript, Vite and the targeted Edge rotation test passed. Large bundle warning remains. Desktop Edge at 390 × 740 measured 14.5 ms p95. Stage 07 remains open pending review of the temporary assets before starting Stage 08.

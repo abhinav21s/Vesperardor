@@ -83,3 +83,43 @@ The user revised [step-impl](../step-impl.md) to request all districts alongside
 The user requested Blender MCP inspection, a visible pillar and a GLB export. The original startup scene contained the cube, light and camera. Keep it intact and use an independent scene and studio collection. Use the existing [temple](../districts/ancient-temple.md) colonnade's 12 m height as the design scale. The four tapering drums, folded wings and bronze sun echo the gate. Width across the abacus is 2.618 m. The plinth is 2.58 m square before corner cuts. Check radial spacing and adjacent braziers before any substitution in the walkthrough.
 
 Keep the editable source and texture data packed. Use a shared ground-center pivot and apply modifiers and triangulation for portable glTF tangents. Keep studio elements out of the export. The GLB is a full-resolution asset for review. The web app still uses its existing columns.
+
+## D-018 · 2027-01-02 · Stage 00 review protocol
+
+The user's Stage 00 instruction and [production addendum](../PRODUCTION-ADDENDUM.md) govern sequencing. The [ordered index](../../prompts/README.md) divides the roadmap into individually reviewed stages. Preserve D-014 controls, D-016 geography and D-017 source files. Prior prototype coverage grants no production signoff. Stop after each review until explicit approval and the next request.
+
+Use the four [references](../../references/README.md) outside runtime. The newer blue-hour mountain, localized firelight and enclosed river panorama guide the environment. The [character standard](../CHARACTER-DESIGN-STANDARD.md) governs all inhabitants over earlier photographic face descriptions. Only that style direction was previously approved. The [audit](../../reviews/stage-00/README.md) proposes socket names, priorities and acceptance checks pending review. The lateral obstruction is unresolved. No route dimensions changed.
+
+## D-019 · 2027-01-02 · Stage 01 foundation
+
+The user twice directed implementation of Stage 01 after the Stage 00 review. Treat that as authorization to proceed from the audit. Stage 01 retains its own review gate. The [stage brief](../../prompts/01-blender-and-runtime-foundation.md) limits this delivery to foundations.
+
+- Reuse the opening graph, graded city path, smooth fork, arc return and single camera writer. Widen the final vault instead of reducing the five-metre terrace reach. A four-metre per-update cap bounds fast input. Test both sides and heights against tunnel triangles.
+- Use the existing shared lease cache and station-based [regional manifests](../../src/residency.ts). Acquire within 96 m, hold 48 m before missing content, retain to 128 m. The hold exceeds the 37 m actor radius plus 5 m sampling uncertainty. Acquire incoming leases before eviction. Load both sides of the fork from the same regional dependencies. Reassess budgets with production GLBs.
+- Reserve /?foundation for calibration. The neutral Blender blockout and [export convention](../../art/foundation/README.md) provide orientation, naming and scale tests. Initialize the matching Three.js Basis decoder in that test, and on demand for future KTX2 regional assets. Stage 01 proposes no artistic approval of the blockout.
+
+## D-020 · 2027-01-02 · Stage 02 architecture study
+
+The user directed Stage 02 after Stage 01 completion. Keep the [study](../../reviews/stage-02/README.md) at /?benchmark with the shared model loader and gestures so the main journey incurs no portico transfer or route changes. Select one LOD per visit for reproducible comparisons. Preserve individual Blender collections, batch exports by finish and retain repeating UVs. Use embedded WebP and Meshopt for this benchmark. Revisit GPU compression and district batching before wider reuse. The [motif kit](../../reviews/stage-02/materials.md) awaits human review.
+
+## D-021 · 2027-01-02 · Mounted Varkhen
+
+The user explicitly requested Stage 05 and the remaining Stage 06 work together after the prerequisite discussion. This authorizes the two builds out of order. No sign-off inferred for Stages 02–06. Keep the older Varkhen for existing unmounted district studies and tests. Use an independent rig with a seat socket and two rein targets for the avenue pair. Bind only the rider to the seat. Drive the road loop from elapsed simulation time and place each stance foot at one fixed point on the loop. The studio uses the original in-place walk. See [contact tests](../../tests/actors.test.ts).
+
+## D-022 · 2027-01-02 · Citizen sample boundary
+
+Keep eight authored identities in the [review scene](../../src/actors.tsx). A common 14-control rig and named NLA actions support the rider swap. Separate garment and accessory meshes are fitted per identity. Seeded clip phase offsets preserve independent activity. Keep district crowds unchanged until human approval of the representative meshes under the [character standard](../CHARACTER-DESIGN-STANDARD.md). Compare both LODs by URL to isolate cost. Production streaming, automatic LOD transitions and expanded wardrobe combinations remain open.
+
+## D-023 · 2027-01-02 · Exterior assembly and approval boundary
+
+The request for Stage 07 after the 05 and 06 builds authorizes assembling the exterior. Art reviews remain open. Limit new reuse of citizen1 to two sentries. Retain watcher, keeper and aetherwing as removable scale studies pending Stages 03 and 04. Preserve the unsaved live Blender scene and build a separate packed file. Use Ashwing surface maps and shared masonry tooling. Batch fixed geometry and keep the two pivot origins for reversible motion. Blender uses a timeline for review. Browser motion depends on route position and data readiness. Preserve downstream distances by measuring the first leg in horizontal metres. See [entrance](../districts/entrance.md).
+
+## D-024 · 2027-01-02 · Exterior on narrow viewports
+
+At initial cast load on viewports up to 600 CSS pixels wide, select a lighter gate mesh and citizen1-far. Choose once to prevent refetching or replacing animated hinges during rotation. The breakpoint is a review choice, not a hardware capability test. The user requested Stage 08 after completion of Stage 07. Stage 07 still requires a decision on the temporary guardians and flyer under the [approval rules](../PRODUCTION-ADDENDUM.md).
+
+## D-025 · 2027-01-02 · The Crossing
+
+The user approved Stage 07 with the temporary guardians and flyer and requested Stage 08. Keep the handoff at station 64 and the existing overlook. Measure station along the original grade, with a lateral bend and extra room in the carved gallery. This preserves the district manifest, gate cues and reverse path. The stone steps drop 200 mm each. The eye follows a continuous grade to avoid a camera bounce on every tread.
+
+Load the descent as part of the required entrance cast. Use one geometry level per load, matching the gate's initial breakpoint, and reuse gate materials on the GPU. Keep the standalone GLBs textured for review. This duplicates some transfer bytes. The static avenue is prepared behind the threshold, then revealed through the arch and fog. The existing wind source changes filtering and reflections with position. No soundtrack work in this stage.

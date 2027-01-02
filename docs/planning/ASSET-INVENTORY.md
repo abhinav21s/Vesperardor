@@ -138,3 +138,53 @@ Original temple column created for Vesperardor in Blender 5.3.1 through the loca
 | [Self-contained GLB](../../public/stone/ancient-basalt-pillar.glb) | 11,867,132 | 23 named mesh components, 40,480 triangles, 6 PNGs. No lights, camera, cutters or backdrop |
 
 Status is validated as a standalone interchange asset. The uncompressed model has no far LOD, collision proxy, baked scene lighting or runtime placement yet. Preserve this master when building lighter variants for the temple.
+
+## 2027-01-02 · Stage 00 · Ready for review
+
+| Material | Inspection and disposition |
+|---|---|
+| [Four project concepts](../../references/README.md) | Supplied original generated visual references, outside public assets. Sheet 04 sets character style. No mesh or distribution approval inferred. |
+| D-016 studies | Checked GLB metadata against the seven skin and two cliff rows above. Seven skins use Meshopt with zero embedded clips or images. Keep for scale and motion testing. Replace repeated human bases and mount substitutes. Tharok, Sylrake, Aquarak and Nethral still need distinct assets. |
+| ARC-01 | Existing source and 40,480-triangle, six-image master present. [Blender viewport](../../reviews/stage-00/blender.png) and [scene listing](../../reviews/stage-00/blender.txt) show the live unsaved study. No new export or runtime placement. |
+| TEST-03 and AUD-01–03 | Temporary wind only. No score, zone stems or production effect files identified. |
+| [Stage 00 evidence](../../reviews/stage-00/README.md) | Local Playwright captures (34 JPEGs), Blender MCP viewport PNG and inspection logs. Review only. Prior docs/review paths absent in the working tree. No new production assets. |
+
+See the report for district replacements, proposed package order and TECH-01 gaps. All production packages remain subject to visual and technical review.
+
+## TECH-01 · 2027-01-02 · Route calibration · Ready for review
+
+Original project test geometry and materials by Codex. [Blender script](../../tools/foundation.py) and [packing script](../../tools/pack-foundation.mjs) generate a temporary static gauge, shown only in the foundation test view. No third-party art. Three.js supplies the Meshopt decoder and Basis transcoder from the installed dependency.
+
+| Asset | Bytes | Details |
+|---|---:|---|
+| [Editable source](../../art/foundation/route-test.blend) | 96,501 | Blender 5.3.1, 12.8 m wide and 5.8 m high, ground-center origin, metre bands, two constant PBR slots, bevels and neutral studio |
+| [Interchange](../../art/foundation/route-test.glb) | 159,472 | 14 mesh nodes, entry, exit and east sockets, UV0, tangents and normals |
+| [Runtime](../../public/assets/route-test.glb) | 38,664 | Meshopt, 6 unique meshes, 648 unique triangles and 1,512 placed triangles. Test LOD0 only. Static untextured calibration requires no rig or clips. |
+
+[Neutral](../../reviews/stage-01/neutral.png) · [Browser](../../reviews/stage-01/fixture-mid.jpg). Gardener and Elder now load by region. Other shared models and map sets retain D-016 provenance. The calibration piece is temporary. Production architecture, KTX2 material examples, rig performances, original audio and lightmaps remain outstanding.
+
+## ART-02 · Ashwing · 2027-01-02 · In review
+
+Original project geometry and generated textures from [Ashwing](../../tools/ashwing.py) and [shared pillar surfaces](../../tools/stone_materials.py). References 01 and 03 informed palette and craft only. Static architecture, no rig or clips. [Editable Blender source](../../art/architecture/ashwing.blend) has 43 collections. [Nine source maps and motifs](../../reviews/stage-02/materials.md) cover basalt, bronze and woven trim. Amber glass uses material constants. [LOD0](../../public/assets/ashwing-lod0.glb) 6,412,676 B and [LOD1](../../public/assets/ashwing-lod1.glb) 978,880 B use Meshopt and WebP. [Previews and limits](../../reviews/stage-02/README.md). No district placement yet.
+
+## 2027-01-02 · DRG-01 and HUM-01/02 · Review assets
+
+Original project meshes, colors, generated height-gradient normal and roughness maps, weights and keyframes. No external art, scans or reference pixels in the runtime. [Source and rebuild guide](../../art/actors/README.md). [Actor packer](../../tools/pack-actors.mjs) uses Meshopt and WebP. Source relief maps are 512², distant exports use 128². Intermediate raw GLBs are reproducible and ignored.
+
+| Package | Editable | Runtime and usage |
+|---|---|---|
+| DRG-01 | [Varkhen](../../art/actors/varkhen.blend), [mounted pair](../../art/actors/mounted.blend), HideNormal and HideRoughness | [Near](../../public/assets/varkhen.glb) 408,280 B, 19,576 triangles · [Far](../../public/assets/varkhen-far.glb) 188,424 B, 6,762 triangles. 19 bones, Walk, Idle, Turn, Start and Stop. The legacy public/varkhen.glb remains in other districts. |
+| Pilot | [Seat test](../../art/actors/pilot.blend) | [Pilot](../../public/assets/pilot.glb) 276,380 B, 15,920 triangles. Ride only. Superseded by citizen0 on the avenue. |
+| Citizen Kit | [Lineup](../../art/actors/lineup.blend), citizen0–7.blend, WeaveNormal and WeaveRoughness | public/assets/citizen0–7.glb (2,592,020 B combined), corresponding -far.glb (1,347,272 B combined). 14 bones and Idle, Walk, Talk, Carry, Sit, Work and Ride per identity. [Variant board and limits](../../reviews/stage-06/README.md). |
+
+## ARC-07 · Exterior gate and causeway · 2027-01-02
+
+Original Vesperardor geometry from [gate.py](../../tools/gate.py) and [shared masonry](../../tools/masonry.py). [Packed source](../../art/entrance/gate.blend) with 29 collections and nine existing Ashwing maps. [Runtime](../../public/assets/gate.glb) 5,638,116 bytes, eight primitives, 117,126 triangles, Meshopt and nine 512 px WebP maps. One geometry level, two pivot nodes, no embedded animation. The timeline in Blender runs from 1 to 121. Browser motion uses the pivot transforms directly. [Review and dependencies](../../reviews/stage-07/README.md). Two skeleton clones share citizen1. The existing cliff, watcher, keeper and aetherwing assets retain their original provenance. Guardian and flying dragon replacements outstanding.
+
+### ARC-07 compact variant
+
+[gate-compact.glb](../../public/assets/gate-compact.glb) derives from the same gate.py geometry and Ashwing maps. The compact export omits bevels and weighted normals, with nine 256 px WebP maps, eight primitives, 53,162 triangles and 1,658,012 bytes. It shares the original hinge positions. Paired with citizen1-far.glb (173,832 bytes). No additional third-party content.
+
+## ARC-08 · The Crossing · 2027-01-02
+
+Original hewn vault, springers, arches, pillars, calcite deposits, stair and Crossing relief in [descent.blend](../../art/entrance/descent.blend), generated by [descent.py](../../tools/descent.py) with the shared masonry library and nine packed Ashwing maps. [Full GLB](../../public/assets/descent.glb) 3,412,320 bytes, 65,620 triangles. [Narrow GLB](../../public/assets/descent-compact.glb) 900,960 bytes, 27,116 triangles. Each has five primitives, Meshopt and WebP at 512 or 256 px respectively. Static architecture, no rig. Nine fire positions exported to [descent.json](../../src/descent.json). Runtime dust and existing fire shader, original filtered noise with delay taps. No external samples. [Review](../../reviews/stage-08/README.md).

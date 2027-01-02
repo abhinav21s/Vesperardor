@@ -16,6 +16,8 @@ Travel follows the same lateral fraction of the available width through transiti
 
 ## Route graph
 
+Stage 01 keeps the full ±5 m overlook at route distance 64. The last vault bay widens to clear its brackets and mineral deposits. Each travel update advances at most four route metres. Missing regional assets hold the camera 48 station metres before a consuming district center in either direction. A failed request discards travel queued beyond that boundary. After retry, scroll again to continue. See the [sweep and recovery tests](../reviews/stage-01/README.md).
+
 Use a typed, world-space, connected route graph. Nodes represent junctions or points of interest and edges contain authored position spline, orientation targets/quaternions, length, district dependencies, entry/exit transforms, main/lateral travel mapping, movement limits and cinematic cue ranges. Use arc-length sampling on Catmull-Rom curves (or equivalent). Store route progress in meters or normalized edge distance with conversion; use sampled lengths to maintain consistent speed. Do not independently transform adjacent chunks into incompatible coordinate systems.
 
 ```ts
@@ -58,3 +60,11 @@ Opening: darkness → exterior mountain approach → guardian tilt → gate open
 Use an independent world clock for NPC animation, dragon gait/flight, shader motion, sound and particles. Only camera pose and location-driven cues depend on scroll. Test stopping 10 seconds, reversing quickly, horizontal movement, inaccessible side boundary, branch return, touch, rapid wheel, preloading failure, resize and reduced motion. Validate sampled route clearance against static proxy bounds and moving lane envelopes, especially door/stair/bridge routes.
 
 Dependencies: [03 geography](03-world-geography.md), [08 sound](08-music-and-sound.md), [09 technical](09-technical-architecture.md), [10 streaming](10-performance-optimization.md), [12 QA](12-quality-standards.md).
+
+## Gate approach implementation
+
+The camera follows a continuous eye line over the [entrance stairs](districts/entrance.md). The approach uses horizontal station 0–30 m. Manual swing begins at 16 m and reaches full clearance at 24 m. Keep later movement queued until fully open. On reversal keep both leaves open through station 24. A missing avenue layout limits movement to 20 m and holds the gate shut. The cinematic opens from 9.5 to 13 s on its independent timeline.
+
+## Stage 08 grade and lateral gallery
+
+Between stations 30 and 64, u = (station − 30) / 34. The eye follows X = 1.85 sin²(πu), Y = 21.7 − 16u and Z = −8 − 30u before lateral and height input. Width is measured from this curved center. Usable half-width grows from 2.36 m between lamp brackets to 4.46 m at stations 45–47, returning to the existing 5 m terrace reach. See [route](../src/route.ts) and [mesh tests](../tests/foundation.test.ts).

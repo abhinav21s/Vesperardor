@@ -1,0 +1,241 @@
+2027-01-02 | Local Vite production preview, isolated copy of working sources and public files
+npm run lint / npm test / npm run build / npm run e2e -- --reporter=line
+District samples: capture, district, rolling p95 ms, calls, triangles, geometries, textures
+
+> lint
+> eslint src tests
+
+npm notice
+npm notice New major version of npm available! 10.9.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> test
+> tsx --test tests/*.test.ts
+
+TAP version 13
+# Subtest: graph and manifest rejection
+ok 1 - graph and manifest rejection
+  ---
+  duration_ms: 2.2019
+  type: 'test'
+  ...
+# Subtest: required files
+ok 2 - required files
+  ---
+  duration_ms: 52.1521
+  type: 'test'
+  ...
+# Subtest: wheel units and dominant axis
+ok 3 - wheel units and dominant axis
+  ---
+  duration_ms: 0.5024
+  type: 'test'
+  ...
+# Subtest: branch return, clamps and reverse
+ok 4 - branch return, clamps and reverse
+  ---
+  duration_ms: 3.6676
+  type: 'test'
+  ...
+# Subtest: eye line and moving lane clearance
+ok 5 - eye line and moving lane clearance
+  ---
+  duration_ms: 4.4774
+  type: 'test'
+  ...
+# Subtest: shared load survives one release, evicts on last release
+ok 6 - shared load survives one release, evicts on last release
+  ---
+  duration_ms: 0.9516
+  type: 'test'
+  ...
+# Subtest: lateral and vertical limits hold through the full route in both directions
+ok 7 - lateral and vertical limits hold through the full route in both directions
+  ---
+  duration_ms: 27.7814
+  type: 'test'
+  ...
+# Subtest: the camera crosses fully open doors before reaching the underground handoff
+ok 8 - the camera crosses fully open doors before reaching the underground handoff
+  ---
+  duration_ms: 3.0056
+  type: 'test'
+  ...
+# Subtest: all exported models carry indexed geometry and required joints
+ok 9 - all exported models carry indexed geometry and required joints
+  ---
+  duration_ms: 143.2748
+  type: 'test'
+  ...
+# Subtest: both galleries have unbroken floors at both lateral limits across the lake and return
+ok 10 - both galleries have unbroken floors at both lateral limits across the lake and return
+  ---
+  duration_ms: 11779.6312
+  type: 'test'
+  ...
+# Subtest: the fork locks on entry, reverses down the chosen path and returns to the palace
+ok 11 - the fork locks on entry, reverses down the chosen path and returns to the palace
+  ---
+  duration_ms: 2.1744
+  type: 'test'
+  ...
+# Subtest: static district vertices keep clear of the camera envelope in both galleries
+ok 12 - static district vertices keep clear of the camera envelope in both galleries
+  ---
+  duration_ms: 395.5764
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15360.1668
+
+> build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 70 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.51 kB │ gzip:   0.34 kB
+dist/assets/index-BcD5NkE4.css      1.39 kB │ gzip:   0.75 kB
+dist/assets/index-CDn476vA.js   1,233.41 kB │ gzip: 351.64 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 6.17s
+
+> e2e
+> playwright test --reporter=line
+
+
+[WebServer] (node:2976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:14504) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 5 tests using 1 worker
+
+(node:25180) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/5] tests\world.spec.ts:21:1 › threshold study
+tests\world.spec.ts:21:1 › threshold study
+PROFILE {
+  d: 92,
+  station: 65.60392194562885,
+  district: 'ember-avenue',
+  branch: -1,
+  intro: false,
+  seconds: 30.016299999982397,
+  gap: 1,
+  cityVisible: true,
+  x: 1.1657341758564142e-16,
+  lift: 0,
+  pitch: 0,
+  yaw: 0,
+  time: 48.036099999995024,
+  p95: 8.099999994039536,
+  mean: 7.020833333333333,
+  calls: 34,
+  triangles: 258262,
+  geometries: 51,
+  textures: 24,
+  width: 585,
+  height: 351,
+  chunks: 2
+} [
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0',
+  'ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  4097180
+]
+
+[2/5] tests\world.spec.ts:133:1 › missing district stops travel and can retry
+[3/5] tests\world.spec.ts:150:1 › change height, drag to look and move sideways beyond the gate
+[4/5] tests\world.spec.ts:192:1 › required GLB failure can recover with reduced motion
+[5/5] tests\world.spec.ts:207:1 › connected districts, fork, reverse and palace return
+tests\world.spec.ts:207:1 › connected districts, fork, reverse and palace return
+marketplace marketplace 26.099999994039536 38 333345 49 26
+
+residential residential 28.599999994039536 47 548659 64 33
+
+sitting-room residential 23.19999998807907 51 487827 70 33
+
+recreation recreation 18.5 55 447954 70 28
+
+artisans artisans 20.30000001192093 49 357130 76 29
+
+gardens gardens 20.80000001192093 47 339954 74 26
+
+transportation transportation 20.400000005960464 47 282774 73 27
+
+dragon-sanctuary dragon-sanctuary 17.400000005960464 47 321031 75 30
+
+ancient-temple ancient-temple 16.700000017881393 44 247792 71 26
+
+royal-palace royal-palace 16.399999976158142 44 258740 71 26
+
+council royal-palace 15.800000011920927 42 277701 71 27
+
+secret-chamber secret-chamber 14.599999994039536 32 226364 68 25
+
+forbidden-passages forbidden-passages 13.900000005960464 27 190970 60 25
+
+ruin-gallery forbidden-passages 15.899999976158142 29 250448 61 27
+
+forgotten-realm forgotten-realm 18.400000005960464 27 264741 59 27
+
+elder forgotten-realm 19 26 264693 59 27
+
+return-passage return-passage 17.899999976158142 21 222477 54 24
+
+lake-bend return-passage 15.900000005960466 14 153767 49 22
+
+ascent return-passage 15.800000011920927 34 110614 55 21
+
+final-overlook royal-palace 17.599999994039536 32 138966 64 21
+
+  5 passed (2.2m)
+
+
+Supplementary Playwright observation (scratch test on the same preview build). Passing means positions reached. Visual failures at both extremes documented in README.
+
+> e2e
+> playwright test pause.spec.ts --reporter=line
+
+[WebServer] (node:17732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:29564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 1 test using 1 worker
+
+
+(node:26256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/1] pause.spec.ts:2:1 › stage 00 visual checks
+pause.spec.ts:2:1 › stage 00 visual checks
+start {"d":0.13077160352069242,"station":-26.265306450850446,"district":"entrance","branch":-1,"intro":true,"seconds":0.5692999999821187,"gap":0,"cityVisible":false,"x":-10.897105432352589,"lift":0,"pitch":0.1600624295810639,"yaw":0.3071002440026639,"time":0.5692999999821187,"p95":2553.800000011921,"mean":194.52941176470588,"calls":27,"triangles":352876,"geometries":22,"textures":19,"width":900,"height":540,"chunks":2}
+
+left-limit {"d":64,"station":37.603921945628855,"district":"ember-avenue","branch":-1,"intro":false,"seconds":1.0132999999821182,"gap":1,"cityVisible":true,"x":-5,"lift":0,"pitch":0.08000000000000013,"yaw":0,"time":2.6526999999880783,"p95":48.30000001192093,"mean":46.13529411759697,"calls":38,"triangles":333374,"geometries":46,"textures":24,"width":900,"height":540,"chunks":2}
+
+right-limit {"d":64,"station":37.603921945628855,"district":"ember-avenue","branch":-1,"intro":false,"seconds":1.0132999999821182,"gap":1,"cityVisible":true,"x":5,"lift":0,"pitch":0.08000000000000013,"yaw":0,"time":4.192499999999999,"p95":37.599999994039536,"mean":34.80148514854436,"calls":38,"triangles":333374,"geometries":46,"textures":24,"width":900,"height":540,"chunks":2}
+
+pause-a {"d":84,"station":57.603921945628855,"district":"ember-avenue","branch":-1,"intro":false,"seconds":1.0132999999821182,"gap":1,"cityVisible":true,"x":-7.771561172376095e-17,"lift":0,"pitch":0.023936889556724378,"yaw":0,"time":5.747400000005961,"p95":23.900000005960464,"mean":18.615416666741172,"calls":33,"triangles":262350,"geometries":46,"textures":24,"width":900,"height":540,"chunks":2}
+
+pause-b {"d":84,"station":57.603921945628855,"district":"ember-avenue","branch":-1,"intro":false,"seconds":1.0132999999821182,"gap":1,"cityVisible":true,"x":-7.771561172376095e-17,"lift":0,"pitch":0.023936889556724378,"yaw":0,"time":16.08949999999998,"p95":23.399999976158142,"mean":16.579166666666666,"calls":33,"triangles":262350,"geometries":46,"textures":24,"width":900,"height":540,"chunks":2}
+
+  1 passed (25.8s)

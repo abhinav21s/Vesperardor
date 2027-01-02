@@ -8,6 +8,6 @@ export function sequence(t: number) {
   return {
     distance: Math.min(d, junction),
     approach: 1 - mix(0, 10),
-    opening: mix(11, 16),
+    opening: mix(9.5, 13),
   };
 }

@@ -1,0 +1,219 @@
+Done 43 collections
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+prune: Removed types... Accessor (24)
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+prune: Removed types... Accessor (8)
+public/assets/ashwing-lod0.glb 6412676 bytes 4 primitives 104710 triangles
+Vesicular basalt | Normal [ 1024, 1024 ] 385954
+Vesicular basalt | Occlusion Roughness Metal [ 1024, 1024 ] 417692
+Vesicular basalt | Color [ 1024, 1024 ] 422410
+Hammered bronze | Normal [ 512, 512 ] 21406
+Hammered bronze | Occlusion Roughness Metal [ 512, 512 ] 111496
+Hammered bronze | Color [ 512, 512 ] 90358
+Wing atlas Normal [ 1024, 1024 ] 63450
+Wing atlas ORM [ 1024, 1024 ] 41210
+Wing atlas Color [ 1024, 1024 ] 254330
+prune: Removed types... Accessor (24)
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+quantize: Skipping TEXCOORD_0; out of [0,1] range.
+prune: Removed types... Accessor (8)
+public/assets/ashwing-lod1.glb 978880 bytes 4 primitives 35294 triangles
+Vesicular basalt | Normal [ 256, 256 ] 2240
+Vesicular basalt | Occlusion Roughness Metal [ 256, 256 ] 14292
+Vesicular basalt | Color [ 256, 256 ] 6670
+Hammered bronze | Normal [ 256, 256 ] 640
+Hammered bronze | Occlusion Roughness Metal [ 256, 256 ] 11660
+Hammered bronze | Color [ 256, 256 ] 9272
+Wing atlas Normal [ 256, 256 ] 1276
+Wing atlas ORM [ 256, 256 ] 3400
+Wing atlas Color [ 256, 256 ] 9402
+
+tests/benchmark.spec.ts 166ms
+src/benchmark.tsx 116ms (unchanged)
+
+> lint
+> eslint src tests
+
+
+> test
+> tsx --test tests/*.test.ts
+
+TAP version 13
+# Subtest: graph and manifest rejection
+ok 1 - graph and manifest rejection
+  ---
+  duration_ms: 1.887
+  type: 'test'
+  ...
+# Subtest: required files
+ok 2 - required files
+  ---
+  duration_ms: 29.2216
+  type: 'test'
+  ...
+# Subtest: wheel units and dominant axis
+ok 3 - wheel units and dominant axis
+  ---
+  duration_ms: 0.2682
+  type: 'test'
+  ...
+# Subtest: branch return, clamps and reverse
+ok 4 - branch return, clamps and reverse
+  ---
+  duration_ms: 1.9815
+  type: 'test'
+  ...
+# Subtest: eye line and moving lane clearance
+ok 5 - eye line and moving lane clearance
+  ---
+  duration_ms: 2.9333
+  type: 'test'
+  ...
+# Subtest: shared load survives one release, evicts on last release
+ok 6 - shared load survives one release, evicts on last release
+  ---
+  duration_ms: 0.7489
+  type: 'test'
+  ...
+# Subtest: lateral and vertical limits hold through the full route in both directions
+ok 7 - lateral and vertical limits hold through the full route in both directions
+  ---
+  duration_ms: 20.4108
+  type: 'test'
+  ...
+# Subtest: the camera crosses fully open doors before reaching the underground handoff
+ok 8 - the camera crosses fully open doors before reaching the underground handoff
+  ---
+  duration_ms: 5.4175
+  type: 'test'
+  ...
+# Subtest: all exported models carry indexed geometry and required joints
+ok 9 - all exported models carry indexed geometry and required joints
+  ---
+  duration_ms: 4.53
+  type: 'test'
+  ...
+# Subtest: both galleries have unbroken floors at both lateral limits across the lake and return
+ok 10 - both galleries have unbroken floors at both lateral limits across the lake and return
+  ---
+  duration_ms: 10901.7223
+  type: 'test'
+  ...
+# Subtest: the fork locks on entry, reverses down the chosen path and returns to the palace
+ok 11 - the fork locks on entry, reverses down the chosen path and returns to the palace
+  ---
+  duration_ms: 2.075
+  type: 'test'
+  ...
+# Subtest: static district vertices keep clear of the camera envelope in both galleries
+ok 12 - static district vertices keep clear of the camera envelope in both galleries
+  ---
+  duration_ms: 363.4424
+  type: 'test'
+  ...
+# Subtest: matching socket transforms and all regional dependencies
+ok 13 - matching socket transforms and all regional dependencies
+  ---
+  duration_ms: 1955.5141
+  type: 'test'
+  ...
+# Subtest: overlook sweep clears the actual sloping tunnel and brackets
+ok 14 - overlook sweep clears the actual sloping tunnel and brackets
+  ---
+  duration_ms: 1043.6604
+  type: 'test'
+  ...
+# Subtest: preload deduplicates, evicts and guards both directions
+ok 15 - preload deduplicates, evicts and guards both directions
+  ---
+  duration_ms: 1.2604
+  type: 'test'
+  ...
+# Subtest: late completion after cancellation cannot replace the new lease
+ok 16 - late completion after cancellation cannot replace the new lease
+  ---
+  duration_ms: 3.5621
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11957.9796
+
+> build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 82 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                 0.51 kB │ gzip:   0.34 kB
+dist/assets/basis_transcoder-o4Hde_L7.js       57.53 kB
+dist/assets/basis_transcoder-VXdx5NbI.wasm    527.33 kB │ gzip: 247.62 kB
+dist/assets/index-BcD5NkE4.css                  1.39 kB │ gzip:   0.75 kB
+dist/assets/benchmark-BCuxK2tb.js               5.64 kB │ gzip:   2.63 kB
+dist/assets/index-3iiYUfoh.js               1,298.48 kB │ gzip: 378.45 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 6.23s
+
+> e2e
+> playwright test benchmark.spec.ts --workers=1 --reporter=line
+
+[WebServer] (node:27140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:14448) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 2 tests using 1 worker
+
+(node:28308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/2] tests\benchmark.spec.ts:5:3 › Ashwing LOD0 travel and lighting
+tests\benchmark.spec.ts:5:3 › Ashwing LOD0 travel and lighting
+far {"x":0,"pitch":0.085,"z":7.9,"height":1.6600000000000001,"lit":true,"level":0,"width":1120,"heightPx":740,"frames":124,"p95":32.20000001788139,"mean":22.233870967741936,"geometries":4,"textures":11,"calls":4,"triangles":104710}
+
+{"gpu":"ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)","agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0","model":[[627.6999999880791,6412976]]}
+
+mid {"x":0,"pitch":0.08499999999999999,"z":5.820157476848174,"height":1.6600000000000001,"lit":true,"level":0,"width":1120,"heightPx":740,"frames":180,"p95":22.19999998807907,"mean":17.052777777777777,"geometries":4,"textures":11,"calls":4,"triangles":104710}
+
+left {"x":-2.559956196320692,"pitch":0.085,"z":5.8200000000115715,"height":1.6600000000000001,"lit":true,"level":0,"width":1120,"heightPx":740,"frames":180,"p95":22.80000001192093,"mean":17.12833333330022,"geometries":4,"textures":11,"calls":4,"triangles":104710}
+
+right {"x":2.5596864663154433,"pitch":0.08500000000000002,"z":5.82,"height":1.66,"lit":true,"level":0,"width":1120,"heightPx":740,"frames":180,"p95":22.099999994039536,"mean":16.979444444510673,"geometries":4,"textures":11,"calls":4,"triangles":104710}
+
+effects-off {"x":2.559999970776824,"pitch":0.085,"z":5.82,"height":1.66,"lit":false,"level":0,"width":1120,"heightPx":740,"frames":180,"p95":27,"mean":18.608888888855777,"geometries":4,"textures":11,"calls":4,"triangles":104710}
+
+near {"x":0.000021240671617059266,"pitch":0.085,"z":3.740031813109449,"height":1.66,"lit":true,"level":0,"width":1120,"heightPx":740,"frames":180,"p95":27.299999982118607,"mean":17.761111111111113,"geometries":4,"textures":11,"calls":4,"triangles":104710}
+
+door {"x":2.158348360383083e-11,"pitch":0.08500000000000002,"z":2.380034086322569,"height":1.6600000000000001,"lit":true,"level":0,"width":1120,"heightPx":740,"frames":180,"p95":26.099999994039536,"mean":17.12833333330022,"geometries":4,"textures":11,"calls":4,"triangles":104710}
+
+reverse {"x":2.3765594661362823e-17,"pitch":0.085,"z":8.449698789845018,"height":1.66,"lit":true,"level":0,"width":1120,"heightPx":740,"frames":180,"p95":24.099999994039536,"mean":14.288333333366447,"geometries":4,"textures":11,"calls":4,"triangles":104710}
+
+paving {"x":1.625717879380219e-24,"pitch":-0.42499761356121346,"z":8.449999999979397,"height":1.6600000000000001,"lit":true,"level":0,"width":1120,"heightPx":740,"frames":180,"p95":25.900000005960464,"mean":14.17166666669978,"geometries":4,"textures":11,"calls":4,"triangles":104710}
+
+[2/2] tests\benchmark.spec.ts:5:3 › Ashwing LOD1 retry
+tests\benchmark.spec.ts:5:3 › Ashwing LOD1 retry
+lod1 {"x":0,"pitch":0.08499999999999869,"z":7.9,"height":1.66,"lit":true,"level":1,"width":1120,"heightPx":740,"frames":148,"p95":21.900000005960464,"mean":17.445270270109177,"geometries":4,"textures":11,"calls":4,"triangles":35294}
+
+{"gpu":"ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)","agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0","model":[[10.099999994039536,300],[181.40000000596046,979180]]}
+
+  2 passed (25.3s)

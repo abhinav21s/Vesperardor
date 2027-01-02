@@ -62,6 +62,8 @@ Treat this as suggested layout; adjust thoughtfully and log decisions. Store sou
 
 ## Data contracts
 
+The [opening layouts](../src/stream.ts) and [city manifests](../src/residency.ts) share the route coordinate system. City bounds are longitudinal station intervals. Each socket records the floor point, branch, forward tangent, heading and camera half-width. The return terminates on the east palace balcony. Regional leases currently cover gardener and Elder. The main cast, cliff levels and stone maps remain shared startup resources. See the [Blender export convention](../art/foundation/README.md).
+
 Use validated typed configuration (JSON/TS manifests with schema checks) rather than scattering unstructured values. A district manifest owns world transform, bounds, route IDs, model/texture/lightmap/audio dependencies, entry/exit sockets, spawn points, behavior routes, focal cues, lighting config and quality variants.
 
 ```ts
